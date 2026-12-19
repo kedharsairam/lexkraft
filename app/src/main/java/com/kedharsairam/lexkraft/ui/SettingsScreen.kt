@@ -60,12 +60,26 @@ import com.kedharsairam.lexkraft.R
 import com.kedharsairam.lexkraft.ui.theme.LexPalette
 import com.kedharsairam.lexkraft.ui.theme.LexPalettes
 import com.kedharsairam.lexkraft.ui.theme.LocalInstrument
+import androidx.compose.runtime.rememberCoroutineScope
+import com.kedharsairam.lexkraft.core.update.LatestRelease
+import com.kedharsairam.lexkraft.core.update.UpdateChecker
+import com.kedharsairam.lexkraft.core.update.isNewerVersion
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.launch
 
 /**
  * Settings root: grouped sections (Appearance / Language / Support /
  * About) like the other Kraft apps. General, rarely-changed options
  * live here; task-specific choices stay in context on their screens.
  */
+private sealed interface UpdateCheckState {
+    data object Idle : UpdateCheckState
+    data object Checking : UpdateCheckState
+    data class UpToDate(val tag: String) : UpdateCheckState
+    data class Available(val info: LatestRelease) : UpdateCheckState
+    data object Failed : UpdateCheckState
+}
+
 @Composable
 fun SettingsScreen(
     languageMeta: String,
@@ -83,6 +97,33 @@ fun SettingsScreen(
         context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url)))
     }
     var showExitConfirm by remember { mutableStateOf(false) }
+    val exitInteraction = remember { MutableInteractionSource() }
+    val exitPressed by exitInteraction.collectIsPressedAsState()
+    val exitScale by animateFloatAsState(
+        targetValue = if (exitPressed) 0.92f else 1f,
+        animationSpec = spring(dampingRatio = 0.55f, stiffness = 420f),
+        label = "exitPress",
+    )
+    var updateState by remember { mutableStateOf<UpdateCheckState>(UpdateCheckState.Idle) }
+    var updateJob by remember { mutableStateOf<Job?>(null) }
+    val updateScope = rememberCoroutineScope()
+
+    fun startUpdateCheck() {
+        if (updateState is UpdateCheckState.Checking) return
+        updateState = UpdateCheckState.Checking
+        updateJob = updateScope.launch {
+            updateState = UpdateChecker.fetchLatest().fold(
+                onSuccess = { info ->
+                    if (isNewerVersion(info.tag, BuildConfig.VERSION_NAME)) {
+                        UpdateCheckState.Available(info)
+                    } else {
+                        UpdateCheckState.UpToDate(info.tag)
+                    }
+                },
+                onFailure = { UpdateCheckState.Failed },
+            )
+        }
+    }
     Box(
         modifier = Modifier
             .fillMaxSize()
@@ -113,12 +154,16 @@ fun SettingsScreen(
                 modifier = Modifier
                     .size(48.dp)
                     .semantics { contentDescription = "Exit app" }
-                    .clickable { showExitConfirm = true },
+                    .clickable(interactionSource = exitInteraction, indication = null) { showExitConfirm = true },
                 contentAlignment = Alignment.Center,
             ) {
                 Box(
                     modifier = Modifier
                         .size(40.dp)
+                        .graphicsLayer {
+                            scaleX = exitScale
+                            scaleY = exitScale
+                        }
                         .clip(CircleShape)
                         .background(t.card)
                         .border(1.dp, t.rule, CircleShape),
@@ -257,7 +302,7 @@ fun SettingsScreen(
             )
             Hairline(t.rule)
             AboutLinkRow("Check for updates") {
-                openUrl("https://github.com/kedharsairam/lexkraft/releases")
+                startUpdateCheck()
             }
             Hairline(t.rule)
             AboutLinkRow("GitHub") {
@@ -293,6 +338,43 @@ fun SettingsScreen(
                     showExitConfirm = false
                     (context as? ComponentActivity)?.finish()
                 },
+            )
+        }
+        when (val s = updateState) {
+            UpdateCheckState.Idle -> Unit
+            UpdateCheckState.Checking -> CheckingUpdatesDialog(
+                onDismiss = {
+                    updateJob?.cancel()
+                    updateState = UpdateCheckState.Idle
+                },
+            )
+            is UpdateCheckState.UpToDate -> UpdateInfoDialog(
+                title = "You're up to date",
+                body = "LexKraft ${BuildConfig.VERSION_NAME} is the latest version.",
+                confirmLabel = "OK",
+                showCancel = false,
+                onDismiss = { updateState = UpdateCheckState.Idle },
+                onConfirm = { updateState = UpdateCheckState.Idle },
+            )
+            is UpdateCheckState.Available -> UpdateInfoDialog(
+                title = "Update available",
+                body = "Version ${s.info.tag.removePrefix("v")} is available. " +
+                    "You are on ${BuildConfig.VERSION_NAME}.",
+                confirmLabel = "Open release",
+                showCancel = true,
+                onDismiss = { updateState = UpdateCheckState.Idle },
+                onConfirm = {
+                    updateState = UpdateCheckState.Idle
+                    openUrl(s.info.htmlUrl)
+                },
+            )
+            UpdateCheckState.Failed -> UpdateInfoDialog(
+                title = "Couldn't check for updates",
+                body = "Check your connection and try again.",
+                confirmLabel = "Retry",
+                showCancel = true,
+                onDismiss = { updateState = UpdateCheckState.Idle },
+                onConfirm = { startUpdateCheck() },
             )
         }
     }

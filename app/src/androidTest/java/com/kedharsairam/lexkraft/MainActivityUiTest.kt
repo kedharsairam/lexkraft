@@ -287,4 +287,32 @@ class MainActivityUiTest {
         pressBack()
         waitForText("Your trail continues.")
     }
+
+    @Test
+    fun a12_checkForUpdates_showsResultDialog() {
+        goHome()
+        composeRule.onNodeWithContentDescription("Settings").performClick()
+        waitForText("Check for updates")
+        composeRule.onNodeWithText("Check for updates").performScrollTo().performClick()
+        // Network-dependent: accept checking, up-to-date, available or
+        // failed states, then dismiss whatever result dialog appeared.
+        composeRule.waitUntil(timeoutMillis = 25_000) {
+            textExists("Checking for updates") ||
+                textExists("You're up to date") ||
+                textExists("Update available") ||
+                textExists("Couldn't check for updates")
+        }
+        composeRule.waitUntil(timeoutMillis = 25_000) {
+            textExists("You're up to date") ||
+                textExists("Update available") ||
+                textExists("Couldn't check for updates")
+        }
+        if (textExists("OK")) {
+            composeRule.onNodeWithText("OK").performClick()
+        } else {
+            composeRule.onNodeWithText("Cancel").performClick()
+        }
+        composeRule.waitForIdle()
+        composeRule.onNodeWithText("Check for updates").assertExists()
+    }
 }

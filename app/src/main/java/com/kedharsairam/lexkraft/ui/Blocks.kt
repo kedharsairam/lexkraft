@@ -54,6 +54,9 @@ import com.kedharsairam.lexkraft.core.content.QuoteBlock
 import com.kedharsairam.lexkraft.core.content.TableBlock
 import com.kedharsairam.lexkraft.ui.theme.LocalInstrument
 import com.kedharsairam.lexkraft.ui.theme.LocalReducedMotion
+import android.content.Intent
+import android.provider.Settings
+import androidx.compose.ui.platform.LocalContext
 
 /** A 1dp hairline. The Instrument language has no shadows, only rules. */
 @Composable
@@ -74,6 +77,7 @@ fun rememberSaveableScrollState(key: String? = null): ScrollState =
 @Composable
 fun VoiceUnavailableNotice(language: String) {
     val t = LocalInstrument.current
+    val context = LocalContext.current
     Column(
         modifier = Modifier
             .fillMaxWidth()
@@ -97,6 +101,25 @@ fun VoiceUnavailableNotice(language: String) {
             lineHeight = 17.sp,
             modifier = Modifier.padding(top = 2.dp),
         )
+        Spacer(Modifier.height(10.dp))
+        Box(
+            modifier = Modifier
+                .heightIn(min = 44.dp)
+                .clip(RoundedCornerShape(999.dp))
+                .border(1.dp, t.rule, RoundedCornerShape(999.dp))
+                .clickable {
+                    context.startActivity(Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS))
+                }
+                .padding(horizontal = 16.dp),
+            contentAlignment = Alignment.Center,
+        ) {
+            Text(
+                text = "Open Text-to-speech settings",
+                color = t.accent1,
+                fontSize = 13.5.sp,
+                fontWeight = FontWeight.SemiBold,
+            )
+        }
     }
 }
 

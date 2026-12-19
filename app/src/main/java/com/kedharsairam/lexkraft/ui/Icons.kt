@@ -36,6 +36,13 @@ import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import com.kedharsairam.lexkraft.ui.theme.LocalInstrument
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.spring
+import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.interaction.collectIsPressedAsState
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
+import androidx.compose.ui.graphics.graphicsLayer
 
 /**
  * Filled play triangle, drawn as a vector so it is identical wherever
@@ -67,16 +74,27 @@ fun GearIcon(size: Dp, color: Color, holeColor: Color, modifier: Modifier = Modi
 @Composable
 fun GearButton(onClick: () -> Unit) {
     val t = LocalInstrument.current
+    val interaction = remember { MutableInteractionSource() }
+    val pressed by interaction.collectIsPressedAsState()
+    val scale by animateFloatAsState(
+        targetValue = if (pressed) 0.92f else 1f,
+        animationSpec = spring(dampingRatio = 0.55f, stiffness = 420f),
+        label = "gearPress",
+    )
     Box(
         modifier = Modifier
             .size(48.dp)
             .semantics { contentDescription = "Settings" }
-            .clickable { onClick() },
+            .clickable(interactionSource = interaction, indication = null) { onClick() },
         contentAlignment = Alignment.Center,
     ) {
         Box(
             modifier = Modifier
                 .size(40.dp)
+                .graphicsLayer {
+                    scaleX = scale
+                    scaleY = scale
+                }
                 .clip(CircleShape)
                 .background(t.card)
                 .border(1.dp, t.rule, CircleShape),

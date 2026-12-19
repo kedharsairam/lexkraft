@@ -33,6 +33,8 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.unit.sp
 import com.kedharsairam.lexkraft.ui.theme.LocalInstrument
+import androidx.compose.foundation.layout.size
+import androidx.compose.material3.CircularProgressIndicator
 
 @Composable
 internal fun ResetProgressRow(onResetProgress: () -> Unit) {
@@ -109,6 +111,7 @@ private fun ConfirmDialog(
     body: String,
     confirmLabel: String,
     confirmBrush: Brush,
+    cancelLabel: String? = "Cancel",
     onDismiss: () -> Unit,
     onConfirm: () -> Unit,
 ) {
@@ -154,22 +157,24 @@ private fun ConfirmDialog(
                 animationSpec = spring(dampingRatio = 0.55f, stiffness = 420f),
                 label = "confirmPress",
             )
-            Box(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .heightIn(min = 48.dp)
-                    .graphicsLayer {
-                        scaleX = cancelScale
-                        scaleY = cancelScale
-                    }
-                    .clip(RoundedCornerShape(999.dp))
-                    .border(1.dp, t.rule, RoundedCornerShape(999.dp))
-                    .clickable(interactionSource = cancelInteraction, indication = null) { onDismiss() },
-                contentAlignment = Alignment.Center,
-            ) {
-                Text("Cancel", color = t.ink, fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
+            if (cancelLabel != null) {
+                Box(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .heightIn(min = 48.dp)
+                        .graphicsLayer {
+                            scaleX = cancelScale
+                            scaleY = cancelScale
+                        }
+                        .clip(RoundedCornerShape(999.dp))
+                        .border(1.dp, t.rule, RoundedCornerShape(999.dp))
+                        .clickable(interactionSource = cancelInteraction, indication = null) { onDismiss() },
+                    contentAlignment = Alignment.Center,
+                ) {
+                    Text(cancelLabel, color = t.ink, fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
+                }
+                Spacer(Modifier.height(10.dp))
             }
-            Spacer(Modifier.height(10.dp))
             Box(
                 modifier = Modifier
                     .fillMaxWidth()
@@ -187,4 +192,66 @@ private fun ConfirmDialog(
             }
         }
     }
+}
+
+/** Non-dismissable-while-running progress card for the update check. */
+@Composable
+internal fun CheckingUpdatesDialog(onDismiss: () -> Unit) {
+    val t = LocalInstrument.current
+    Dialog(onDismissRequest = onDismiss) {
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .clip(RoundedCornerShape(24.dp))
+                .background(t.card)
+                .border(1.dp, t.rule, RoundedCornerShape(24.dp))
+                .padding(horizontal = 20.dp, vertical = 26.dp),
+            horizontalAlignment = Alignment.CenterHorizontally,
+        ) {
+            CircularProgressIndicator(
+                modifier = Modifier.size(36.dp),
+                color = t.accent1,
+                strokeWidth = 3.dp,
+            )
+            Spacer(Modifier.height(16.dp))
+            Text(
+                text = "Checking for updates...",
+                color = t.ink,
+                fontSize = 16.sp,
+                lineHeight = 22.sp,
+                fontWeight = FontWeight.SemiBold,
+                textAlign = TextAlign.Center,
+            )
+            Spacer(Modifier.height(6.dp))
+            Text(
+                text = "Asking GitHub for the latest release.",
+                color = t.inkMuted,
+                fontSize = 12.5.sp,
+                lineHeight = 17.sp,
+                textAlign = TextAlign.Center,
+            )
+        }
+    }
+}
+
+/** Result card for a finished update check, in the shared dialog language. */
+@Composable
+internal fun UpdateInfoDialog(
+    title: String,
+    body: String,
+    confirmLabel: String,
+    showCancel: Boolean,
+    onDismiss: () -> Unit,
+    onConfirm: () -> Unit,
+) {
+    val t = LocalInstrument.current
+    ConfirmDialog(
+        title = title,
+        body = body,
+        confirmLabel = confirmLabel,
+        confirmBrush = Brush.horizontalGradient(listOf(t.accent1, t.accent2)),
+        cancelLabel = if (showCancel) "Cancel" else null,
+        onDismiss = onDismiss,
+        onConfirm = onConfirm,
+    )
 }

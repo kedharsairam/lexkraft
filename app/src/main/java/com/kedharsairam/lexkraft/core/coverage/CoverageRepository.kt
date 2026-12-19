@@ -5,8 +5,9 @@ import android.content.res.AssetManager
 /**
  * Loads measured coverage curves from `assets/coverage/<code>.json`.
  *
- * Curves are bundled, not downloaded: the app has no INTERNET permission and
- * never will. Nineteen curves at ~6 KB each is under 120 KB, which is cheaper
+ * Curves are bundled, not downloaded: the course needs no network at all
+ * (the app's only INTERNET use is the update check in Settings). Nineteen
+ * curves at ~6 KB each is under 120 KB, which is cheaper
  * than the code that would be needed to handle a failed download.
  */
 class CoverageRepository(private val assets: AssetManager) {

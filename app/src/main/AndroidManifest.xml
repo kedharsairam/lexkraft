@@ -1,16 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-  LexKraft declares zero permissions, deliberately and permanently.
+  LexKraft declares exactly one permission: INTERNET, used only for the
+  user-triggered update check in Settings (asking GitHub for the latest
+  release tag). The course, meter and voice work fully offline and the
+  app makes no other network requests.
 
-  No INTERNET: all content ships in the APK, and there is nothing to download.
   No RECORD_AUDIO: there is no microphone feature.
   No storage: progress and settings live only in app-private storage
-  and never leave the device (allowBackup=false below enforces this).
-
-  If this file ever grows a <uses-permission> line, the product's central claim
-  is no longer true and the claim must change with it.
+  and never leave the device (allowBackup=false below enforces this),
+  apart from the update check response described above.
 -->
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <uses-permission android:name="android.permission.INTERNET" />
 
     <application
         android:allowBackup="false"

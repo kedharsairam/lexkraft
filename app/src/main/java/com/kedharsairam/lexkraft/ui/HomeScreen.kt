@@ -47,6 +47,11 @@ import androidx.compose.ui.semantics.semantics
 import com.kedharsairam.lexkraft.ui.theme.LocalInstrument
 import com.kedharsairam.lexkraft.ui.theme.Space
 import com.kedharsairam.lexkraft.ui.theme.LocalReducedMotion
+import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.interaction.collectIsPressedAsState
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.runtime.remember
+import androidx.compose.animation.core.spring
 
 /**
  * Home, the course as a trail (Aurora Path layout, Retro Pop treatment).
@@ -281,11 +286,22 @@ fun HomeScreen(
                             )
                         }
                         Spacer(Modifier.width(12.dp))
+                        val gotItInteraction = remember { MutableInteractionSource() }
+                        val gotItPressed by gotItInteraction.collectIsPressedAsState()
+                        val gotItScale by animateFloatAsState(
+                            targetValue = if (gotItPressed) 0.96f else 1f,
+                            animationSpec = spring(dampingRatio = 0.55f, stiffness = 420f),
+                            label = "gotItPress",
+                        )
                         Box(
                             modifier = Modifier
                                 .heightIn(min = 44.dp)
+                                .graphicsLayer {
+                                    scaleX = gotItScale
+                                    scaleY = gotItScale
+                                }
                                 .clip(RoundedCornerShape(999.dp))
-                                .clickable { onDismissLanguageHint() }
+                                .clickable(interactionSource = gotItInteraction, indication = null) { onDismissLanguageHint() }
                                 .padding(horizontal = 12.dp),
                             contentAlignment = Alignment.Center,
                         ) {
@@ -321,7 +337,7 @@ fun HomeScreen(
                 Spacer(Modifier.height(Space.s12))
             }
             Text(
-                text = "Fully offline. No accounts, no network, no microphone permission.",
+                text = "Course works fully offline. No accounts, no microphone permission.",
                 color = t.inkMuted,
                 fontSize = 11.5.sp,
                 lineHeight = 17.sp,

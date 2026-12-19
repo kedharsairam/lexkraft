@@ -4,12 +4,12 @@ An offline language course app that shows your real reading level as a measured 
 
 German ships today with 24 of its 60 units. The other nineteen languages follow as their courses are finished and checked.
 
-**Zero permissions.** No INTERNET, no microphone, no accounts. All content ships in the APK and everything is stored on this device only.
+**One permission.** INTERNET is used only when you tap Check for updates. No microphone, no accounts. All course content ships in the APK and works fully offline.
 
 <p align="center">
   <a href="https://github.com/kedharsairam/lexkraft/releases/latest"><img src="https://img.shields.io/github/v/release/kedharsairam/lexkraft?style=for-the-badge&label=Download" alt="Download APK"></a>
   <img src="https://img.shields.io/badge/License-MIT-green?style=for-the-badge" alt="MIT License">
-  <img src="https://img.shields.io/badge/Permissions-Zero-blue?style=for-the-badge" alt="Zero permissions">
+  <img src="https://img.shields.io/badge/Permissions-INTERNET%20only-blue?style=for-the-badge" alt="INTERNET only">
 </p>
 
 ---
@@ -28,7 +28,7 @@ German ships today with 24 of its 60 units. The other nineteen languages follow 
 
 ## Privacy
 
-No accounts, analytics, ads or trackers. The manifest declares zero permissions and the app makes no network requests; external links (GitHub, Buy Me a Coffee) open in your browser only when tapped. Progress and settings live in app-private storage with backup disabled.
+No accounts, analytics, ads or trackers. The one permission, INTERNET, is used only for the user-triggered update check in Settings. The course works fully offline. Progress and settings live in app-private storage with backup disabled.
 
 ---
 

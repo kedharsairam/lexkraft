@@ -1,8 +1,9 @@
 # LexKraft, architecture
 
-Single-activity Jetpack Compose app. No backend, no network, no DI
-framework: the layering is package-level and enforced by dependency
-direction (UI → core/audio, never the reverse).
+Single-activity Jetpack Compose app. No backend and no DI framework:
+the layering is package-level and enforced by dependency direction
+(UI to core/audio, never the reverse). The only network use in the app
+is the user-triggered update check (`core/update`).
 
 ## Layers
 

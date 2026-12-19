@@ -445,13 +445,20 @@ fun UnitScreen(
         // the layout flow, it does not push content, is not part
         // of any bar, and only its own pill bounds take touches;
         // everything around it passes through to the scrolling leaf.
+        val wordsInteraction = remember { MutableInteractionSource() }
+        val wordsPressed by wordsInteraction.collectIsPressedAsState()
+        val wordsScale by animateFloatAsState(
+            targetValue = if (wordsPressed) 0.95f else 1f,
+            animationSpec = spring(dampingRatio = 0.55f, stiffness = 420f),
+            label = "wordsPress",
+        )
         Box(
             modifier = Modifier
                 .align(Alignment.TopEnd)
                 .padding(top = 4.dp, end = Space.s20)
                 .heightIn(min = 44.dp)
                 .semantics { contentDescription = "Words" }
-                .clickable { showWords = true },
+                .clickable(interactionSource = wordsInteraction, indication = null) { showWords = true },
             contentAlignment = Alignment.Center,
         ) {
             // Visual pill only; the 44dp outer box above is the
@@ -459,6 +466,10 @@ fun UnitScreen(
             // row, clear of the title below it.
             Box(
                 modifier = Modifier
+                    .graphicsLayer {
+                        scaleX = wordsScale
+                        scaleY = wordsScale
+                    }
                     .shadow(8.dp, RoundedCornerShape(999.dp))
                     .clip(RoundedCornerShape(999.dp))
                     .background(t.card)
