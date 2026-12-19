@@ -251,6 +251,11 @@ fun UnitScreen(
             onSelect = { leafIndex = it },
         )
         Hairline(t.rule)
+        if (speaker.status == Speaker.Status.Unavailable) {
+            Box(Modifier.padding(horizontal = Space.s20, vertical = 10.dp)) {
+                VoiceUnavailableNotice(unit.language)
+            }
+        }
 
         Box(Modifier.weight(1f)) {
         Column(

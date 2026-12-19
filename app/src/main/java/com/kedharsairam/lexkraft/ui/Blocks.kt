@@ -66,6 +66,40 @@ fun Hairline(color: Color, modifier: Modifier = Modifier) {
 fun rememberSaveableScrollState(key: String? = null): ScrollState =
     rememberSaveable(key = key, saver = ScrollState.Saver) { ScrollState(0) }
 
+/**
+ * Shown when the device has no voice installed for the course language,
+ * so missing play buttons explain themselves instead of vanishing
+ * silently. The fix lives in Android Settings, not in the app.
+ */
+@Composable
+fun VoiceUnavailableNotice(language: String) {
+    val t = LocalInstrument.current
+    Column(
+        modifier = Modifier
+            .fillMaxWidth()
+            .clip(RoundedCornerShape(20.dp))
+            .background(t.card.copy(alpha = 0.82f))
+            .border(1.dp, t.rule, RoundedCornerShape(20.dp))
+            .padding(horizontal = 16.dp, vertical = 14.dp),
+    ) {
+        Text(
+            text = "Voice unavailable on this device",
+            color = t.ink,
+            fontSize = 15.sp,
+            fontWeight = FontWeight.SemiBold,
+        )
+        Text(
+            text = "Install the $language voice in Android Settings, under " +
+                "Text-to-speech output, then reopen this lesson. Words and " +
+                "dialogues need it to speak.",
+            color = t.inkMuted,
+            fontSize = 12.5.sp,
+            lineHeight = 17.sp,
+            modifier = Modifier.padding(top = 2.dp),
+        )
+    }
+}
+
 @Composable
 fun BlockColumn(
     blocks: List<Block>,

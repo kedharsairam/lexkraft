@@ -81,6 +81,11 @@ fun WordsScreen(
             onBack = onBack,
             onGear = onGear,
         )
+        if (speaker?.status == Speaker.Status.Unavailable) {
+            Box(Modifier.padding(horizontal = 20.dp, vertical = 10.dp)) {
+                VoiceUnavailableNotice(unit.language)
+            }
+        }
         Box(Modifier.weight(1f)) {
         Column(
             modifier = Modifier

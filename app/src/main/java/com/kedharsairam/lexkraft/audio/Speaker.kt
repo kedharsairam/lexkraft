@@ -1,6 +1,8 @@
 package com.kedharsairam.lexkraft.audio
 
 import android.content.Context
+import android.os.Handler
+import android.os.Looper
 import android.speech.tts.TextToSpeech
 import android.speech.tts.Voice
 import androidx.compose.runtime.getValue
@@ -41,11 +43,22 @@ class Speaker(
     private var tts: TextToSpeech? = null
     private val pending = ArrayDeque<Pair<String, Boolean>>()
 
+    private val mainHandler = Handler(Looper.getMainLooper())
+
+    // If no engine answers at all (missing/disabled TTS service), the
+    // init callback may never fire. Time out into Unavailable after 8s
+    // so the UI can explain itself instead of staying silently queued.
+    private val initTimeout = Runnable {
+        if (status == Status.Initialising) status = Status.Unavailable
+    }
+
     init {
         tts = TextToSpeech(context.applicationContext) { code -> onInit(code) }
+        mainHandler.postDelayed(initTimeout, 8_000)
     }
 
     private fun onInit(code: Int) {
+        mainHandler.removeCallbacks(initTimeout)
         val engine = tts ?: return
         if (code != TextToSpeech.SUCCESS) {
             status = Status.Unavailable
@@ -56,16 +69,16 @@ class Speaker(
             status = Status.Unavailable
             return
         }
-        // A language that resolves can still have no installed voice data (the
-        // engine returns LANG_AVAILABLE with no default voice). Treat a default
-        // voice that cannot be resolved as unavailable rather than silently mute.
-        val voice = engine.defaultVoice
-        if (voice == null && engine.voices?.isNotEmpty() == true) {
+        // Usable voices for this locale are what matter. Some engines
+        // report no default voice for the locale even when voices are
+        // installed, so availability is decided by the filtered list,
+        // never by defaultVoice alone.
+        val lang = Locale.forLanguageTag(bcp47).language
+        voices = engine.voices?.filter { it.locale.language == lang }?.sortedBy { it.name } ?: emptyList()
+        if (voices.isEmpty()) {
             status = Status.Unavailable
             return
         }
-        val lang = Locale.forLanguageTag(bcp47).language
-        voices = engine.voices?.filter { it.locale.language == lang }?.sortedBy { it.name } ?: emptyList()
         engine.setSpeechRate(rate)
         val wanted = voices.firstOrNull { it.name == initialVoiceName }
         if (wanted != null) {
@@ -73,7 +86,7 @@ class Speaker(
             selectedVoiceName = wanted.name
         } else {
             val defName = engine.defaultVoice?.name
-            selectedVoiceName = voices.firstOrNull { it.name == defName }?.name ?: voices.firstOrNull()?.name
+            selectedVoiceName = voices.firstOrNull { it.name == defName }?.name ?: voices.first().name
         }
         status = Status.Ready
         while (pending.isNotEmpty()) {
@@ -112,6 +125,7 @@ class Speaker(
     }
 
     fun shutdown() {
+        mainHandler.removeCallbacks(initTimeout)
         pending.clear()
         tts?.stop()
         tts?.shutdown()
