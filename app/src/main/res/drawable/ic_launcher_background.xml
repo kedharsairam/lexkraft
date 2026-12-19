@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Launcher background: plum gradient, light at the top-left corner
+     and darkening to the bottom-right, matching the rendered LK
+     artwork that sits on it. -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <gradient
+        android:startColor="#262047"
+        android:endColor="#0D0D12"
+        android:angle="315" />
+</shape>

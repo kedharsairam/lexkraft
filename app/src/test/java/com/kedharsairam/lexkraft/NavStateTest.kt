@@ -1,0 +1,68 @@
+package com.kedharsairam.lexkraft
+
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertTrue
+import org.junit.Test
+
+/**
+ * The back-stack contract, extracted from MainActivity so it can be
+ * pinned by tests instead of by memory: destination priority, section
+ * popping, and push/pop direction for transitions.
+ */
+class NavStateTest {
+
+    @Test
+    fun `dest priority is settings then meter then unit then home`() {
+        val all = NavState(settingsSection = "voice", showProgress = true, openUnit = 3)
+        assertEquals(Dest.SettingsDest("voice"), all.dest(24, hasReport = true))
+        assertEquals(Dest.Meter, all.copy(settingsSection = null).dest(24, hasReport = true))
+        assertEquals(Dest.UnitDest(3), all.copy(settingsSection = null, showProgress = false).dest(24, hasReport = true))
+        assertEquals(Dest.Home, NavState().dest(24, hasReport = true))
+    }
+
+    @Test
+    fun `meter needs a report and unit index must be in range`() {
+        assertEquals(Dest.Home, NavState(showProgress = true).dest(24, hasReport = false))
+        assertEquals(Dest.Home, NavState(openUnit = 24).dest(24, hasReport = true))
+        assertEquals(Dest.Home, NavState(openUnit = -1).dest(24, hasReport = true))
+        assertEquals(Dest.UnitDest(23), NavState(openUnit = 23).dest(24, hasReport = true))
+    }
+
+    @Test
+    fun `back pops sub-settings to root, root closes settings`() {
+        val sub = NavState(settingsSection = "licences")
+        assertEquals("root", sub.onBack(24, true).settingsSection)
+        assertEquals(null, NavState(settingsSection = "root").onBack(24, true).settingsSection)
+    }
+
+    @Test
+    fun `back closes meter and unit, home is unchanged`() {
+        assertEquals(false, NavState(showProgress = true).onBack(24, true).showProgress)
+        assertEquals(-1, NavState(openUnit = 5).onBack(24, true).openUnit)
+        assertEquals(NavState(), NavState().onBack(24, true))
+    }
+
+    @Test
+    fun `depth orders pushes above their parents`() {
+        assertTrue(isForward(Dest.Home, Dest.UnitDest(0)))
+        assertTrue(isForward(Dest.Home, Dest.Meter))
+        assertTrue(isForward(Dest.SettingsDest("root"), Dest.SettingsDest("voice")))
+        assertFalse(isForward(Dest.UnitDest(0), Dest.Home))
+        assertFalse(isForward(Dest.SettingsDest("voice"), Dest.SettingsDest("root")))
+        assertFalse(isForward(Dest.Home, Dest.Home))
+        // Settings root and Home are same-depth (fade, no slide fight).
+        assertFalse(isForward(Dest.Home, Dest.SettingsDest("root")))
+        assertFalse(isForward(Dest.SettingsDest("root"), Dest.Home))
+    }
+
+    @Test
+    fun `openers set exactly their own field`() {
+        val s = NavState()
+        assertEquals("root", s.openSettings().settingsSection)
+        assertEquals("privacy", s.openSettings("privacy").settingsSection)
+        assertTrue(s.openMeter().showProgress)
+        assertEquals(7, s.openUnitAt(7).openUnit)
+        assertEquals(-1, s.openUnitAt(7).closeUnit().openUnit)
+    }
+}

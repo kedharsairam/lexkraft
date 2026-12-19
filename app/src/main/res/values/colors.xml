@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- App is dark in every colourway and every system mode (locked). -->
+    <color name="splash_bg">#171126</color>
+</resources>

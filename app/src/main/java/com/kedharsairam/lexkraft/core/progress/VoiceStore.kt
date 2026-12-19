@@ -1,0 +1,41 @@
+package com.kedharsairam.lexkraft.core.progress
+
+import android.annotation.SuppressLint
+import android.content.Context
+import android.content.SharedPreferences
+
+/**
+ * Speech-rate and voice choices for the on-device TTS voice, saved
+ * on-device only. Defaults are the engine defaults (1.0x, system voice).
+ */
+class VoiceStore internal constructor(private val prefs: SharedPreferences) {
+    constructor(context: Context) : this(
+        context.applicationContext.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
+    )
+
+    fun loadRate(): Float = prefs.getFloat(KEY_RATE, 1.0f).coerceIn(0.5f, 1.5f)
+
+    @SuppressLint("ApplySharedPref")
+
+    fun saveRate(rate: Float) {
+        // Called only when the slider settles (onValueChangeFinished), never
+        // per drag tick, so a synchronous commit costs nothing noticeable.
+        prefs.edit().putFloat(KEY_RATE, rate.coerceIn(0.5f, 1.5f)).commit()
+    }
+
+    fun loadVoiceName(): String? = prefs.getString(KEY_VOICE, null)
+
+    @SuppressLint("ApplySharedPref")
+
+    fun saveVoiceName(name: String?) {
+        val editor = prefs.edit()
+        if (name == null) editor.remove(KEY_VOICE) else editor.putString(KEY_VOICE, name)
+        editor.commit()
+    }
+
+    private companion object {
+        const val PREFS_NAME = "lexkraft_voice"
+        const val KEY_RATE = "speech_rate"
+        const val KEY_VOICE = "voice_name"
+    }
+}

@@ -1,0 +1,49 @@
+name: Android
+
+# Gates mirror the local verification exactly: content checker, JVM unit
+# tests, lint, debug + release builds. Instrumented tests run on a real
+# device locally (the course-asset test needs the built APK's assets);
+# no emulator step is faked here.
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up JDK 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.x'
+
+      - name: Content gate (German units use only taught vocabulary)
+        run: python3 tools/check_unit_vocab.py content/german
+
+      - name: Cache Gradle
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.gradle/caches
+            ~/.gradle/wrapper
+          key: gradle-${{ runner.os }}-${{ hashFiles('gradle/libs.versions.toml', 'app/build.gradle.kts') }}
+          restore-keys: |
+            gradle-${{ runner.os }}-
+
+      - name: Unit tests
+        run: ./gradlew :app:testDebugUnitTest
+
+      - name: Lint
+        run: ./gradlew :app:lintDebug
+
+      - name: Build debug + release
+        run: ./gradlew :app:assembleDebug :app:assembleRelease

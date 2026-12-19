@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  LexKraft declares zero permissions, deliberately and permanently.
+
+  No INTERNET: all content ships in the APK, and there is nothing to download.
+  No RECORD_AUDIO: there is no microphone feature.
+  No storage: progress and settings live only in app-private storage
+  and never leave the device (allowBackup=false below enforces this).
+
+  If this file ever grows a <uses-permission> line, the product's central claim
+  is no longer true and the claim must change with it.
+-->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <application
+        android:allowBackup="false"
+        android:icon="@mipmap/ic_launcher"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:label="@string/app_name"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.LexKraft">
+
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:configChanges="orientation|screenSize|screenLayout|keyboardHidden|fontScale"
+            android:windowSoftInputMode="adjustResize">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+    </application>
+
+</manifest>
