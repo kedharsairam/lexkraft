@@ -272,4 +272,19 @@ class MainActivityUiTest {
         composeRule.waitForIdle()
         composeRule.onNodeWithText("Your trail continues.").assertIsDisplayed()
     }
+
+    @Test
+    fun a11_recreate_restoresOpenUnitState() {
+        goHome()
+        composeRule.onNodeWithText("Sich vorstellen").performScrollTo().performClick()
+        waitForText("Leaf 1", substring = true)
+        // Activity recreation (what process death + restore looks like to
+        // saved state): the open unit must come back, not the trail.
+        composeRule.activityRule.scenario.recreate()
+        composeRule.waitForIdle()
+        waitForText("Leaf 1", substring = true)
+        composeRule.onNodeWithText("Leaf 1", substring = true).assertIsDisplayed()
+        pressBack()
+        waitForText("Your trail continues.")
+    }
 }

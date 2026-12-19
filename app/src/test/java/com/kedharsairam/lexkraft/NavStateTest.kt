@@ -57,6 +57,15 @@ class NavStateTest {
     }
 
     @Test
+    fun `saver encoding round-trips nav state for process-death restore`() {
+        val original = NavState(settingsSection = "voice", showProgress = true, openUnit = 7)
+        assertEquals(original, decodeNavState(original.encode()))
+        // Null section survives too (empty-string sentinel).
+        assertEquals(NavState(), decodeNavState(NavState().encode()))
+        assertEquals("root", decodeNavState(NavState(settingsSection = "root").encode()).settingsSection)
+    }
+
+    @Test
     fun `openers set exactly their own field`() {
         val s = NavState()
         assertEquals("root", s.openSettings().settingsSection)

@@ -66,17 +66,17 @@ data class NavState(
     fun closeUnit(): NavState = copy(openUnit = -1)
 }
 
-/** Saveable-state saver (process-death safe); section null <-> "" sentinel. */
+/** Saveable-state encoding (process-death safe); section null <-> "" sentinel. */
+internal fun NavState.encode(): List<Any> =
+    listOf(settingsSection ?: "", showProgress, openUnit)
+
+internal fun decodeNavState(saved: List<Any>): NavState = NavState(
+    settingsSection = (saved[0] as String).ifEmpty { null },
+    showProgress = saved[1] as Boolean,
+    openUnit = saved[2] as Int,
+)
+
 val NavStateSaver: Saver<MutableState<NavState>, List<Any>> = Saver(
-    save = { listOf<Any>(it.value.settingsSection ?: "", it.value.showProgress, it.value.openUnit) },
-    restore = { saved ->
-        val section = saved[0] as String
-        mutableStateOf(
-            NavState(
-                settingsSection = section.ifEmpty { null },
-                showProgress = saved[1] as Boolean,
-                openUnit = saved[2] as Int,
-            )
-        )
-    },
+    save = { it.value.encode() },
+    restore = { mutableStateOf(decodeNavState(it)) },
 )
