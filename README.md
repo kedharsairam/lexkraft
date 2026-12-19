@@ -1,109 +1,80 @@
 # LexKraft
 
-A language app that tells you the truth about your level.
+An offline language course app that shows your real reading level as a measured percentage, not XP.
 
-**The claim.** A1 to B2 in reading, writing, grammar and vocabulary, with a synthetic pronunciation reference. German ships today with 24 of its 60 units; the other nineteen languages follow as their courses are finished and checked. Zero permissions, fully offline, no accounts, no gamification.
+German ships today with 24 of its 60 units. The other nineteen languages follow as their courses are finished and checked.
 
-**The non-claims, stated as plainly as the claim.**
+**Zero permissions.** No INTERNET, no microphone, no accounts. All content ships in the APK and everything is stored on this device only.
 
-- Listening practice in the leaves uses the device's **synthetic voice**, which is cleaner than a person in a station; it is not a test against real speech, and no human recordings ship.
-- Speaking is **rehearsed, not assessed**. This build has no microphone permission and no speech assessment; the speaking leaf says so on screen.
-- Therefore it **cannot** prepare you for a B2 certificate. Goethe, DELE, DELF and Cambridge all score four skills separately and none lets reading compensate for a failed listening or speaking paper.
-- What it *does* deliver is real: at completion you can read a newspaper, a novel or a contract in the target language, and your later conversation phase is months instead of years.
-
-If a future version changes any of that, this section changes with it.
+<p align="center">
+  <a href="https://github.com/kedharsairam/lexkraft/releases/latest"><img src="https://img.shields.io/github/v/release/kedharsairam/lexkraft?style=for-the-badge&label=Download" alt="Download APK"></a>
+  <img src="https://img.shields.io/badge/License-MIT-green?style=for-the-badge" alt="MIT License">
+  <img src="https://img.shields.io/badge/Permissions-Zero-blue?style=for-the-badge" alt="Zero permissions">
+</p>
 
 ---
 
-## The idea
+## What it does
 
-Most language apps show a path. This one shows a number.
+**Course.** Eight leaves per unit (Sound, Text, Notice, Drill, Speak, Write, Listen, Use), studied in order along a trail of stations. Answers are revealed, not auto-checked.
 
-Vocabulary follows Zipf's law: a small number of forms account for a large share of everything said. In Spanish the top ~2,700 forms cover 85% of real speech; the top ~5,400 cover 90%. Those are the B1 and B2 comprehension gates.
+**Reading meter.** Finished units are priced against a measured frequency curve (19 languages from OpenSubtitles 2018) and shown as a coverage percentage with CEFR gates. The meter screen states its method, including the frequency-order assumption.
 
-So learning is not collecting words, it is **buying percentages**, and the percentage is measurable. The home screen is one figure: how much of everyday vocabulary the learner's known-form set covers, with the four CEFR gates drawn beneath it.
+**Synthetic voice.** The device text-to-speech voice reads words and dialogue. It is labelled synthetic everywhere, and no recordings ship.
 
-Two things follow that no consumer app does:
+**Honest limits.** Speaking is rehearsed, not assessed (there is no microphone permission). Listening uses the synthetic voice, so it is not training against real speech. The app therefore cannot prepare you for a B2 certificate: exam boards score four skills separately.
 
-1. **A real progress figure** instead of XP. The reading meter prices finished units against the measured curve and shows what the next form is worth (e.g. `+0.09%`); the method, including its frequency-order assumption, is stated on the meter screen itself.
-2. **Per-language level budgets.** B1 costs ~754 forms in Vietnamese, ~2,702 in Spanish and ~12,425 in Korean. A single global "2,000 words = B1" ladder would be wrong by 16× somewhere. Coverage is the only level measure that transfers across languages.
+**Per-language progress.** Switching language in Settings keeps each language's progress separate and saved on this device, ready to resume later.
 
-## Status
+## Privacy
 
-Version 0.1.0, in development. What exists today:
+No accounts, analytics, ads or trackers. The manifest declares zero permissions and the app makes no network requests; external links (GitHub, Buy Me a Coffee) open in your browser only when tapped. Progress and settings live in app-private storage with backup disabled.
 
-| | |
+---
+
+## Tech
+
+| Layer | Technology |
 |---|---|
-| Coverage engine | Done. Pure Kotlin, no Android imports, fully unit tested. |
-| Measured curves | 19 languages, from OpenSubtitles 2018 (50k types each). |
-| Meter screen | Done: priced from the vocabulary of units with all eight leaves finished, against the measured curve. Reached from the Units trail. |
-| Curriculum | Unit architecture authored (8 leaves/unit). |
-| Content | German units 1-24 authored (`content/german/`, stations A1 and A2 complete; Use leaves from unit 16), sources in the shared KB; vocabulary checker `tools/check_unit_vocab.py` passes. |
-| Plate screen | Built: Home (unit list + 8-leaf progress), 8-leaf unit player, Words screen; synthetic-voice playback via device TTS; answers revealed, not auto-checked. `tools/build_units.py` generates the asset from the markdown. |
+| Language | Kotlin |
+| UI | Jetpack Compose + Material 3 |
+| Content | Markdown units in `content/german/`, built to a JSON asset by `tools/build_units.py` |
+| Meter | Pure-Kotlin coverage engine with audited 85% and 90% gates |
+| Tests | JUnit unit tests plus on-device instrumented tests |
 
-## The data is the product, so it is re-derivable
-
-`tools/build_coverage_curves.py` regenerates every curve from raw frequency lists and **re-derives the audited 85% and 90% gates independently**, failing the build if they disagree by more than 5%. It currently reproduces all 18 audited figures exactly.
-
-Two filters matter and both were found by that self-check rather than by reading the code:
-
-- **Tokens with no alphabetic character are dropped.** Omitting this shifts the 85% gate by ~3.5% for Arabic, Persian, Hindi and Japanese, where punctuation and digits are common in subtitle data.
-- **Types are re-sorted by descending count.** Ties and file ordering otherwise change the head of the curve, which is where the mass is.
-
-Confidence is recorded per language rather than assumed:
-
-| Grade | Threshold | Languages |
-|---|---|---|
-| A | ≥ 50M tokens | spa, por, srp, ita, tur, ara, deu, rus, cmn, fra, ind, eng |
-| B | 5M-50M | fas, vie, kor |
-| C | < 5M | jpn, tha, hin, tam |
-
-Grade C means the curve is a weak estimate. The app says so on screen rather than presenting a weak number as a strong one.
-
-## Design: "Aurora Path × Retro Pop" (locked 2026-12-16)
-
-The course is a winding trail: unit stations beside a progress rail, a progress ring, and
-squashy gradient buttons. Dialogue renders as chat bubbles; coverage figures stay measured
-numbers, never badges. No mascots, no streaks, no confetti.
-
-Colour is a setting, not a skin: four dark palettes (Mesh default, Aurora Plum, Ember,
-Glacier) live inline in Settings → Appearance and apply instantly, stored on-device only. Details and
-tokens: `design/LOCKED-design-2026-12-16.md`; the exploration that led here (20 variants +
-colourway lab) is `design/variants-2026-12-16.html`.
-
-It also scales to twenty languages for free: there is nothing to illustrate.
-
-## Build
+<details>
+<summary><strong>Build from source</strong></summary>
 
 ```bash
-python3 tools/build_units.py                 # unit markdown -> app/src/main/assets/course/german.json
-python3 tools/check_unit_vocab.py content/german   # content gate: units use only taught words
-./gradlew :app:testDebugUnitTest             # 42 JVM unit tests
-./gradlew :app:lintDebug                     # lint (0 errors required)
-./gradlew :app:assembleDebug                 # APK, no permissions in it
-./gradlew :app:connectedDebugAndroidTest     # on-device tests (needs a connected device/emulator)
+python3 tools/build_units.py                       # unit markdown -> german.json
+python3 tools/check_unit_vocab.py content/german   # content gate: taught words only
+./gradlew :app:testDebugUnitTest                   # unit tests
+./gradlew :app:lintDebug                           # lint (0 errors required)
+./gradlew :app:assembleDebug                       # debug APK
+./gradlew :app:assembleRelease                     # release APK (unsigned until signed locally)
+./gradlew :app:connectedDebugAndroidTest           # on-device tests (needs a device or emulator)
 ```
 
-Requires JDK 17+ (built on 21) and Android SDK 36.
+Requires JDK 21 and Android SDK 36. The content gate also runs inside every Gradle build and in CI, so a green build means the units still pass it.
 
-## Working on it
+Regenerate the coverage curves with `tools/build_coverage_curves.py <raw-frequency-dir> app/src/main/assets/coverage`. Architecture and state notes are in `docs/ARCHITECTURE.md`; the release checklist is in `docs/RELEASING.md`.
 
-The content gate also runs inside every Gradle build (`checkGermanContent`, wired into `preBuild` and the unit-test tasks), so a green build means the German units still use only taught vocabulary. The same steps run in CI (`.github/workflows/android.yml`).
+</details>
 
-Course content lives in `content/german/unit-*.md` (the authored source) and ships as generated `app/src/main/assets/course/german.json`: edit the markdown, run `build_units.py`, then the checker. Progress is stored per language on-device (`lexkraft_progress_<id>`), every write commits synchronously, and language switching lives in Settings → Language. See `docs/ARCHITECTURE.md` for layers and state, and `docs/RELEASING.md` for the release checklist.
+## Design
 
-Regenerate the curves:
+A winding trail of stations with a progress ring and squashy gradient buttons. Dialogue renders as chat bubbles; coverage figures stay measured numbers, never badges. No mascots, streaks or confetti.
 
-```bash
-python3 tools/build_coverage_curves.py <raw-frequency-dir> app/src/main/assets/coverage
-```
+Colour is a setting: four dark colourways (Mesh default, Aurora Plum, Ember, Glacier) in Settings, applied instantly and stored on-device only.
 
-## Why there are no permissions
+## Support
 
-The manifest declares none, deliberately. All content ships in the APK; 19 curves at ~6 KB each is under 120 KB, cheaper than the code needed to handle a failed download. Progress and settings live only in app-private storage and never leave the device (`allowBackup=false` enforces this).
+If you enjoy LexKraft, buy me a coffee:
 
-If that file ever grows a `<uses-permission>` line, this claim is no longer true and must change with it.
+<p align="center">
+  <a href="https://buymeacoffee.com/kedhartech"><img src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png" alt="Buy Me A Coffee" width="182"></a>
+</p>
 
 ## Licence
 
-MIT.
+Code and course content: MIT (see `LICENSE`). Data attributions (Wiktionary, Wikipedia, Tatoeba, OpenSubtitles, Material Icons and their licences) are listed in the app under Settings, Licences.
