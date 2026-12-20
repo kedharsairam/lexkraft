@@ -21347,6 +21347,719 @@
      ]
     }
    ]
+  },
+  {
+   "id": "unit-56",
+   "number": 56,
+   "language": "German",
+   "title": "Wie die Einheimischen",
+   "station": "B2",
+   "totalUnits": 60,
+   "targetMinutes": "25-30",
+   "entries": "Formal & Future, Episode 56 (after the journey)",
+   "meta": "Station B2 · Unit 56 of 60 (+ German plates) · target time 25-30 minutes · Formal & Future, Episode 56 (after the journey)",
+   "provenance": [
+    "Provenance: original story episode. Every German word below is in Units 1-56, is a person's name, or is a placeholder (`{city}`, `{name}`, `{companion}`). `tools/check_unit_vocab.py` fails the build otherwise.",
+    "**Authoring rule:** market German at market speed. Short lines, real choice."
+   ],
+   "leaves": [
+    {
+     "index": 1,
+     "label": "Scene",
+     "title": "the market stall",
+     "blocks": [
+      {
+       "type": "table",
+       "header": [
+        "",
+        "German",
+        "English"
+       ],
+       "rows": [
+        [
+         "Vendor",
+         "Guten Morgen! Was darf es sein?",
+         "Good morning! What may it be?"
+        ],
+        [
+         "You",
+         "Guten Morgen. Ich nehme heute Äpfel.",
+         "Good morning. I’ll take apples today."
+        ],
+        [
+         "Vendor",
+         "Gern. Und Birnen auch?",
+         "Of course. And pears too?"
+        ],
+        [
+         "CHOICE A",
+         "Ja, auch Birnen, bitte.",
+         "Yes, pears too, please."
+        ],
+        [
+         "CHOICE B",
+         "Nein danke, nur Äpfel.",
+         "No thanks, only apples."
+        ],
+        [
+         "Vendor",
+         "[1] Gut. Äpfel und Birnen zusammen.",
+         "Good. Apples and pears together."
+        ],
+        [
+         "Vendor",
+         "[2] Gut. Nur Äpfel heute.",
+         "Good. Only apples today."
+        ],
+        [
+         "You",
+         "Wie viel kostet das zusammen?",
+         "How much is that altogether?"
+        ],
+        [
+         "Vendor",
+         "Fünf Euro zusammen. Bitte schön.",
+         "Five euros altogether. Here you are."
+        ]
+       ],
+       "dialog": true
+      }
+     ]
+    },
+    {
+     "index": 2,
+     "label": "Shadow",
+     "title": "market lines",
+     "blocks": [
+      {
+       "type": "table",
+       "header": [
+        "Line",
+        "English"
+       ],
+       "rows": [
+        [
+         "Guten Morgen!",
+         "Good morning!"
+        ],
+        [
+         "Was darf es sein?",
+         "What may it be?"
+        ],
+        [
+         "Ich nehme heute Äpfel.",
+         "I’ll take apples today."
+        ],
+        [
+         "Auch Birnen, bitte.",
+         "Pears too, please."
+        ],
+        [
+         "Wie viel kostet das zusammen?",
+         "How much is that altogether?"
+        ],
+        [
+         "Fünf Euro zusammen.",
+         "Five euros altogether."
+        ]
+       ],
+       "speakFirst": true
+      }
+     ]
+    },
+    {
+     "index": 3,
+     "label": "Respond",
+     "title": "at the stall",
+     "blocks": [
+      {
+       "type": "table",
+       "header": [
+        "Heard",
+        "Model answer"
+       ],
+       "rows": [
+        [
+         "Was darf es sein?",
+         "Äpfel, bitte."
+        ],
+        [
+         "Und Birnen auch?",
+         "Ja, auch Birnen."
+        ],
+        [
+         "Wie viel ist das?",
+         "Fünf Euro zusammen."
+        ],
+        [
+         "Bitte schön!",
+         "Vielen Dank!"
+        ]
+       ],
+       "maskLast": true
+      }
+     ]
+    },
+    {
+     "index": 4,
+     "label": "Notice",
+     "title": "one pattern only",
+     "blocks": [
+      {
+       "type": "para",
+       "text": "**At the market:** `Was darf es sein?`"
+      },
+      {
+       "type": "table",
+       "header": [
+        "German",
+        "English"
+       ],
+       "rows": [
+        [
+         "Was darf es sein?",
+         "What may it be?"
+        ],
+        [
+         "Ich nehme heute Äpfel.",
+         "I’ll take apples today."
+        ],
+        [
+         "Wie viel kostet das zusammen?",
+         "How much is that altogether?"
+        ]
+       ]
+      },
+      {
+       "type": "para",
+       "text": "One pattern only. Market formulas stay whole chunks, as at every counter in this course."
+      }
+     ]
+    },
+    {
+     "index": 5,
+     "label": "Drill",
+     "title": "market words in order",
+     "blocks": [
+      {
+       "type": "para",
+       "text": "**5.1** Say the market lines in scene order, then alone: morning → apples → pears → price → thanks."
+      },
+      {
+       "type": "para",
+       "text": "**5.2** Circle pairs:"
+      },
+      {
+       "type": "table",
+       "header": [
+        "Given",
+        "Answer"
+       ],
+       "rows": [
+        [
+         "der Apfel",
+         "Apfel"
+        ],
+        [
+         "die Birne",
+         "Birne"
+        ],
+        [
+         "der Markt",
+         "Markt"
+        ]
+       ],
+       "maskLast": true
+      }
+     ]
+    },
+    {
+     "index": 6,
+     "label": "Read",
+     "title": "the stall in four lines",
+     "blocks": [
+      {
+       "type": "table",
+       "header": [
+        "",
+        "German",
+        "English"
+       ],
+       "rows": [
+        [
+         "Vendor",
+         "Was darf es sein?",
+         "What may it be?"
+        ],
+        [
+         "You",
+         "Ich nehme heute Äpfel.",
+         "I’ll take apples today."
+        ],
+        [
+         "Vendor",
+         "Und Birnen auch?",
+         "And pears too?"
+        ],
+        [
+         "You",
+         "Wie viel kostet das zusammen?",
+         "How much is that altogether?"
+        ]
+       ],
+       "dialog": true
+      },
+      {
+       "type": "quote",
+       "text": "{city}: Markt heute. Äpfel frisch. Zusammen gegessen."
+      }
+     ]
+    },
+    {
+     "index": 7,
+     "label": "Write",
+     "title": "the market line",
+     "blocks": [
+      {
+       "type": "para",
+       "text": "**Copy:** `Ich nehme heute Äpfel.` · `Wie viel kostet das zusammen?`"
+      },
+      {
+       "type": "para",
+       "text": "**From memory:** write your market line without looking, then check."
+      },
+      {
+       "type": "quote",
+       "text": "Ich nehme heute Äpfel.",
+       "reveal": true
+      }
+     ]
+    },
+    {
+     "index": 8,
+     "label": "Live",
+     "title": "bag full",
+     "blocks": [
+      {
+       "type": "para",
+       "text": "{companion} looks in the bag. Answer in one line."
+      },
+      {
+       "type": "quote",
+       "text": "[1] Und dein Einkauf? → **Äpfel und Birnen heute. Frisch und gut.**",
+       "reveal": true
+      },
+      {
+       "type": "quote",
+       "text": "[2] Und dein Einkauf? → **Nur Äpfel heute. Frisch und gut.**",
+       "reveal": true
+      },
+      {
+       "type": "list",
+       "ordered": true,
+       "items": [
+        "Was nimmst du? → **Äpfel.**",
+        "Wie viel kostet es? → **Fünf Euro.**"
+       ]
+      },
+      {
+       "type": "para",
+       "text": "Unit closes on 2 of 2. The journey continues into the summer holidays."
+      }
+     ]
+    }
+   ],
+   "vocabulary": [
+    {
+     "type": "para",
+     "text": "**Chunks**: guten morgen! · was darf es sein? · ich nehme heute äpfel · auch birnen, bitte · nur äpfel · wie viel kostet das zusammen? · fünf euro zusammen · `{city}` · `{name}` · `{companion}`"
+    },
+    {
+     "type": "para",
+     "text": "**Nouns**: der Apfel, ¨- · die Birne, -n · der Markt, -e · der Einkauf, -e"
+    },
+    {
+     "type": "para",
+     "text": "**Verbs**: nehmen (nehme) · kaufen · kosten"
+    },
+    {
+     "type": "para",
+     "text": "**Function words**: heute · auch · nur · zusammen"
+    },
+    {
+     "type": "para",
+     "text": "**Reused from Episodes 1-55**: bakery counter lines (Ep 10) · market day (Ep 32) · prices (Ep 2)"
+    },
+    {
+     "type": "para",
+     "text": "**Proper names:** placeholders resolve from your character creator choices."
+    }
+   ],
+   "limits": [
+    {
+     "type": "list",
+     "ordered": false,
+     "items": [
+      "**No new grammar.** Recombination only, by design.",
+      "**No certificate claim.** Coverage and can-dos are estimates; exams are external.",
+      "**No spoken exam.** Speaking here remains rehearsed aloud, unrecorded, unscored."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "unit-57",
+   "number": 57,
+   "language": "German",
+   "title": "Der Sommerurlaub",
+   "station": "B2",
+   "totalUnits": 60,
+   "targetMinutes": "25-30",
+   "entries": "Formal & Future, Episode 57 (after the journey)",
+   "meta": "Station B2 · Unit 57 of 60 (+ German plates) · target time 25-30 minutes · Formal & Future, Episode 57 (after the journey)",
+   "provenance": [
+    "Provenance: original story episode, a summer holiday planned in Episode 35 and taken now. Every German word below is in Units 1-57, is a person's name, or is a placeholder (`{city}`, `{name}`, `{companion}`). `tools/check_unit_vocab.py` fails the build otherwise.",
+    "**Authoring rule:** summer in short lines. Swim or hike is a real choice with real replies."
+   ],
+   "leaves": [
+    {
+     "index": 1,
+     "label": "Scene",
+     "title": "lake or mountains",
+     "blocks": [
+      {
+       "type": "table",
+       "header": [
+        "",
+        "German",
+        "English"
+       ],
+       "rows": [
+        [
+         "Friend",
+         "Im Sommer fahren wir an den See, oder?",
+         "In summer we’ll go to the lake, right?"
+        ],
+        [
+         "You",
+         "Ja, gern. Baden oder wandern?",
+         "Yes, gladly. Swim or hike?"
+        ],
+        [
+         "CHOICE A",
+         "Baden im See, bitte.",
+         "Swim in the lake, please."
+        ],
+        [
+         "CHOICE B",
+         "Wandern in den Bergen, bitte.",
+         "Hike in the mountains, please."
+        ],
+        [
+         "Friend",
+         "[1] Gut. Baden im See ist schön.",
+         "Good. Swimming in the lake is lovely."
+        ],
+        [
+         "Friend",
+         "[2] Gut. Wandern in den Bergen ist schön.",
+         "Good. Hiking in the mountains is lovely."
+        ],
+        [
+         "You",
+         "Dann packe ich den Rucksack.",
+         "Then I’ll pack the backpack."
+        ],
+        [
+         "Friend",
+         "Bis Samstag um neun Uhr.",
+         "See you Saturday at nine."
+        ]
+       ],
+       "dialog": true
+      }
+     ]
+    },
+    {
+     "index": 2,
+     "label": "Shadow",
+     "title": "summer lines",
+     "blocks": [
+      {
+       "type": "table",
+       "header": [
+        "Line",
+        "English"
+       ],
+       "rows": [
+        [
+         "Im Sommer fahren wir an den See.",
+         "In summer we’ll go to the lake."
+        ],
+        [
+         "Baden oder wandern?",
+         "Swim or hike?"
+        ],
+        [
+         "Baden im See, bitte.",
+         "Swim in the lake, please."
+        ],
+        [
+         "Wandern in den Bergen, bitte.",
+         "Hike in the mountains, please."
+        ],
+        [
+         "Dann packe ich den Rucksack.",
+         "Then I’ll pack the backpack."
+        ],
+        [
+         "Bis Samstag um neun Uhr.",
+         "See you Saturday at nine."
+        ]
+       ],
+       "speakFirst": true
+      }
+     ]
+    },
+    {
+     "index": 3,
+     "label": "Respond",
+     "title": "making plans",
+     "blocks": [
+      {
+       "type": "table",
+       "header": [
+        "Heard",
+        "Model answer"
+       ],
+       "rows": [
+        [
+         "Fahren wir an den See?",
+         "Ja, am Samstag."
+        ],
+        [
+         "Baden oder wandern?",
+         "Baden im See, bitte."
+        ],
+        [
+         "Wann geht es los?",
+         "Um neun Uhr am Samstag."
+        ],
+        [
+         "Bis Samstag!",
+         "Bis Samstag!"
+        ]
+       ],
+       "maskLast": true
+      }
+     ]
+    },
+    {
+     "index": 4,
+     "label": "Notice",
+     "title": "one pattern only",
+     "blocks": [
+      {
+       "type": "para",
+       "text": "**Summer plans:** `Baden im See.`"
+      },
+      {
+       "type": "table",
+       "header": [
+        "German",
+        "English"
+       ],
+       "rows": [
+        [
+         "Baden im See, bitte.",
+         "Swim in the lake, please."
+        ],
+        [
+         "Wandern in den Bergen, bitte.",
+         "Hike in the mountains, please."
+        ],
+        [
+         "Dann packe ich den Rucksack.",
+         "Then I’ll pack the backpack."
+        ]
+       ]
+      },
+      {
+       "type": "para",
+       "text": "One pattern only. Activity infinitives stay chunks; the course named its grammar long ago."
+      }
+     ]
+    },
+    {
+     "index": 5,
+     "label": "Drill",
+     "title": "summer words in order",
+     "blocks": [
+      {
+       "type": "para",
+       "text": "**5.1** Say the summer lines in scene order, then alone: lake → swim or hike → backpack → Saturday."
+      },
+      {
+       "type": "para",
+       "text": "**5.2** Circle pairs:"
+      },
+      {
+       "type": "table",
+       "header": [
+        "Given",
+        "Answer"
+       ],
+       "rows": [
+        [
+         "der See",
+         "See"
+        ],
+        [
+         "der Sommer",
+         "Sommer"
+        ],
+        [
+         "der Rucksack",
+         "Rucksack"
+        ]
+       ],
+       "maskLast": true
+      }
+     ]
+    },
+    {
+     "index": 6,
+     "label": "Read",
+     "title": "the plan in four lines",
+     "blocks": [
+      {
+       "type": "table",
+       "header": [
+        "",
+        "German",
+        "English"
+       ],
+       "rows": [
+        [
+         "Friend",
+         "Im Sommer fahren wir an den See.",
+         "In summer we’ll go to the lake."
+        ],
+        [
+         "You",
+         "Baden im See, bitte.",
+         "Swim in the lake, please."
+        ],
+        [
+         "Friend",
+         "Gut. Baden im See ist schön.",
+         "Good. Swimming in the lake is lovely."
+        ],
+        [
+         "You",
+         "Dann packe ich den Rucksack.",
+         "Then I’ll pack the backpack."
+        ]
+       ],
+       "dialog": true
+      },
+      {
+       "type": "quote",
+       "text": "{city}: Sommer heute. See gefunden. Samstag um neun Uhr da."
+      }
+     ]
+    },
+    {
+     "index": 7,
+     "label": "Write",
+     "title": "the summer line",
+     "blocks": [
+      {
+       "type": "para",
+       "text": "**Copy:** `Baden im See, bitte.` · `Dann packe ich den Rucksack.`"
+      },
+      {
+       "type": "para",
+       "text": "**From memory:** write your summer line without looking, then check."
+      },
+      {
+       "type": "quote",
+       "text": "Baden im See, bitte.",
+       "reveal": true
+      }
+     ]
+    },
+    {
+     "index": 8,
+     "label": "Live",
+     "title": "backpack ready",
+     "blocks": [
+      {
+       "type": "para",
+       "text": "Saturday morning, bag by the door. Confirm the plan in one line."
+      },
+      {
+       "type": "quote",
+       "text": "[1] Und am Samstag? → **Baden im See. Um neun Uhr dort.**",
+       "reveal": true
+      },
+      {
+       "type": "quote",
+       "text": "[2] Und am Samstag? → **Wandern in den Bergen. Um neun Uhr dort.**",
+       "reveal": true
+      },
+      {
+       "type": "list",
+       "ordered": true,
+       "items": [
+        "Wohin fahrt ihr? → **An den See.**",
+        "Wie fahrt ihr? → **Mit dem Zug.**"
+       ]
+      },
+      {
+       "type": "para",
+       "text": "Unit closes on 2 of 2. The journey continues into winter in the city."
+      }
+     ]
+    }
+   ],
+   "vocabulary": [
+    {
+     "type": "para",
+     "text": "**Chunks**: im sommer fahren wir an den see · baden oder wandern? · baden im see, bitte · wandern in den bergen, bitte · dann packe ich den rucksack · bis samstag um neun uhr · `{city}` · `{name}` · `{companion}`"
+    },
+    {
+     "type": "para",
+     "text": "**Nouns**: der See, -n · der Sommer, - · der Rucksack, -e"
+    },
+    {
+     "type": "para",
+     "text": "**Verbs**: baden · wandern · packen · fahren"
+    },
+    {
+     "type": "para",
+     "text": "**Function words**: im · dann · dort · los"
+    },
+    {
+     "type": "para",
+     "text": "**Reused from Episodes 1-56**: lake trip planning (Ep 35) · summer words (Ep 21) · station times (Ep 20)"
+    },
+    {
+     "type": "para",
+     "text": "**Proper names:** placeholders resolve from your character creator choices."
+    }
+   ],
+   "limits": [
+    {
+     "type": "list",
+     "ordered": false,
+     "items": [
+      "**No new grammar.** Recombination only, by design.",
+      "**No certificate claim.** Coverage and can-dos are estimates; exams are external.",
+      "**No spoken exam.** Speaking here remains rehearsed aloud, unrecorded, unscored."
+     ]
+    }
+   ]
   }
  ]
 }
