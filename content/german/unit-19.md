@@ -21,8 +21,10 @@ Units 1-19, is a person's name, or is a placeholder (`{city}`, `{name}`, `{compa
 | You | Perfekt. Und muss ich die Karte aktivieren? | Perfect. And do I have to activate the card? |
 | Bank clerk | Ja, mit der PIN am Automaten. Ihre PIN kommt separate per Post. | Yes, with the PIN at the machine. Your PIN arrives separately by post. |
 | You | Alles klar. Vielen Dank! | All clear. Thank you very much! |
-| You, still at desk | Kann ich Geld überweisen? | Can I transfer money? |
-| Bank clerk | Ja, online oder am Automaten. Die Überweisung ist kostenlos. | Yes, online or at the machine. The transfer is free. |
+| CHOICE A | Kann ich Geld online überweisen? | Can I transfer money online? |
+| CHOICE B | Kann ich Geld am Automaten überweisen? | Can I transfer money at the machine? |
+| Bank clerk | [1] Ja, online. Die Überweisung ist kostenlos. | Yes, online. The transfer is free. |
+| Bank clerk | [2] Ja, am Automaten. Die Überweisung ist kostenlos. | Yes, at the machine. The transfer is free. |
 
 ---
 

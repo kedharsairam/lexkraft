@@ -438,9 +438,24 @@
          "Zone one or zone two?"
         ],
         [
-         "You",
+         "CHOICE A",
          "Zone eins, bitte.",
          "Zone one, please."
+        ],
+        [
+         "CHOICE B",
+         "Zone zwei, bitte.",
+         "Zone two, please."
+        ],
+        [
+         "Clerk",
+         "[1] Zone eins. Bitte schön.",
+         "Zone one. Here you are."
+        ],
+        [
+         "Clerk",
+         "[2] Zone zwei. Bitte schön.",
+         "Zone two. Here you are."
         ]
        ],
        "dialog": true
@@ -6073,19 +6088,34 @@
          "Does your hand hurt?"
         ],
         [
-         "You",
+         "CHOICE A",
          "Die Hand tut weh, der Fuß nicht.",
          "My hand hurts, my foot doesn’t."
         ],
         [
+         "CHOICE B",
+         "Nein, die Hand tut nicht weh.",
+         "No, my hand doesn’t hurt."
+        ],
+        [
          "You",
-         "Der Arm tut auch weh, aber weniger.",
+         "[1] Der Arm tut auch weh, aber weniger.",
          "My arm hurts too, but less."
         ],
         [
+         "You",
+         "[2] Der Arm tut weh.",
+         "My arm hurts."
+        ],
+        [
          "Doctor",
-         "Wir machen ein Foto vom Rücken.",
-         "We’ll take an X-ray of your back."
+         "[1] Gut. Wir machen ein Foto vom Rücken.",
+         "Good. We’ll take an X-ray of your back."
+        ],
+        [
+         "Doctor",
+         "[2] Gut. Wir machen ein Foto vom Arm.",
+         "Good. We’ll take an X-ray of your arm."
         ]
        ],
        "dialog": true
@@ -6789,14 +6819,24 @@
          "All clear. Thank you very much!"
         ],
         [
-         "You, still at desk",
-         "Kann ich Geld überweisen?",
-         "Can I transfer money?"
+         "CHOICE A",
+         "Kann ich Geld online überweisen?",
+         "Can I transfer money online?"
+        ],
+        [
+         "CHOICE B",
+         "Kann ich Geld am Automaten überweisen?",
+         "Can I transfer money at the machine?"
         ],
         [
          "Bank clerk",
-         "Ja, online oder am Automaten. Die Überweisung ist kostenlos.",
-         "Yes, online or at the machine. The transfer is free."
+         "[1] Ja, online. Die Überweisung ist kostenlos.",
+         "Yes, online. The transfer is free."
+        ],
+        [
+         "Bank clerk",
+         "[2] Ja, am Automaten. Die Überweisung ist kostenlos.",
+         "Yes, at the machine. The transfer is free."
         ]
        ],
        "dialog": true
@@ -11183,6 +11223,21 @@
          "You",
          "Ich brauche eine Bescheinigung, bitte.",
          "I need a certificate, please."
+        ],
+        [
+         "Clerk / librarian",
+         "[DE] Willkommen im Bürgeramt.",
+         "Welcome to the citizens’ office (Germany)."
+        ],
+        [
+         "Clerk / librarian",
+         "[AT] Willkommen im Bezirksamt.",
+         "Welcome to the district office (Austria)."
+        ],
+        [
+         "Clerk / librarian",
+         "[CH] Willkommen in der Einwohnerkontrolle.",
+         "Welcome to the residents’ control office (Switzerland)."
         ],
         [
          "Clerk / librarian",

@@ -24,7 +24,10 @@ episode starts at the ticket counter before boarding.
 | `{companion}` (message) | Ich warte an der Tür. Bis gleich! | I’ll wait at the door. See you soon! |
 | You | Gleich bin ich da! | I’ll be there soon! |
 | Clerk | Zone eins oder Zone zwei? | Zone one or zone two? |
-| You | Zone eins, bitte. | Zone one, please. |
+| CHOICE A | Zone eins, bitte. | Zone one, please. |
+| CHOICE B | Zone zwei, bitte. | Zone two, please. |
+| Clerk | [1] Zone eins. Bitte schön. | Zone one. Here you are. |
+| Clerk | [2] Zone zwei. Bitte schön. | Zone two. Here you are. |
 
 ---
 

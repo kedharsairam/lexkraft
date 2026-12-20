@@ -21,9 +21,12 @@ a placeholder (`{city}`, `{name}`, `{companion}`). `tools/check_unit_vocab.py` f
 | Doctor | Tut es hier weh? Bewegen Sie sich bitte langsam. | Does it hurt here? Please move slowly. |
 | You | Ja, hier tut es weh. Vielen Dank! | Yes, it hurts here. Thank you very much! |
 | Doctor | Tut die Hand weh? | Does your hand hurt? |
-| You | Die Hand tut weh, der Fuß nicht. | My hand hurts, my foot doesn’t. |
-| You | Der Arm tut auch weh, aber weniger. | My arm hurts too, but less. |
-| Doctor | Wir machen ein Foto vom Rücken. | We’ll take an X-ray of your back. |
+| CHOICE A | Die Hand tut weh, der Fuß nicht. | My hand hurts, my foot doesn’t. |
+| CHOICE B | Nein, die Hand tut nicht weh. | No, my hand doesn’t hurt. |
+| You | [1] Der Arm tut auch weh, aber weniger. | My arm hurts too, but less. |
+| You | [2] Der Arm tut weh. | My arm hurts. |
+| Doctor | [1] Gut. Wir machen ein Foto vom Rücken. | Good. We’ll take an X-ray of your back. |
+| Doctor | [2] Gut. Wir machen ein Foto vom Arm. | Good. We’ll take an X-ray of your arm. |
 
 ---
 

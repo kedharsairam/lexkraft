@@ -14,6 +14,9 @@ a placeholder (`{city}`, `{name}`, `{companion}`). `tools/check_unit_vocab.py` f
 | | German | English |
 |---|---|---|
 | You | Ich brauche eine Bescheinigung, bitte. | I need a certificate, please. |
+| Clerk / librarian | [DE] Willkommen im Bürgeramt. | Welcome to the citizens’ office (Germany). |
+| Clerk / librarian | [AT] Willkommen im Bezirksamt. | Welcome to the district office (Austria). |
+| Clerk / librarian | [CH] Willkommen in der Einwohnerkontrolle. | Welcome to the residents’ control office (Switzerland). |
 | Clerk / librarian | Gern. Füllen Sie bitte dieses Formular aus. Name, Adresse, Geburtsdatum. | Of course. Please fill in this form. Name, address, date of birth. |
 | You, after | Fertig. Stimmt alles? Muss ich noch unterschreiben? | Done. Is everything correct? Do I still have to sign? |
 | Clerk / librarian | Ja, hier unterschreiben. Und hier ist Ihre Bescheinigung. | Yes, sign here. And here is your certificate. |
