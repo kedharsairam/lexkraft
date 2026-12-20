@@ -16,6 +16,9 @@ android {
         versionCode = 3
         versionName = "0.2.0"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+        // The bundled sherpa-onnx runtime ships many ABIs; the app
+        // targets arm64 phones (Pixel/RMX class devices) only.
+        ndk { abiFilters.add("arm64-v8a") }
     }
 
     buildTypes {
@@ -54,12 +57,14 @@ dependencies {
     // pulled hundreds of unused icons into the debug APK for no benefit.
     implementation(libs.androidx.compose.material.icons.core)
     implementation(libs.kotlinx.serialization.json)
+    implementation(files("libs/sherpa-onnx-2.0.4.aar"))
 
     testImplementation(libs.junit)
     androidTestImplementation(libs.androidx.test.ext.junit)
     androidTestImplementation(libs.androidx.test.runner)
     androidTestImplementation(platform(libs.androidx.compose.bom))
     androidTestImplementation(libs.androidx.compose.ui.test.junit4)
+    androidTestImplementation(libs.androidx.espresso.core)
     debugImplementation(libs.androidx.compose.ui.test.manifest)
 }
 
