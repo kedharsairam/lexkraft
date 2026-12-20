@@ -5390,7 +5390,12 @@
       },
       {
        "type": "quote",
-       "text": "Nachricht: → **Danke für den schönen Abend!**",
+       "text": "[1] Nachricht: → **Danke für den schönen Abend und den Tee!**",
+       "reveal": true
+      },
+      {
+       "type": "quote",
+       "text": "[2] Nachricht: → **Danke für den schönen Abend und den Kaffee!**",
        "reveal": true
       },
       {
@@ -13093,7 +13098,12 @@
       },
       {
        "type": "quote",
-       "text": "Einverstanden? → **Einverstanden. Kaffee ist am besten.**",
+       "text": "[1] Einverstanden? → **Einverstanden. Kaffee ist im Sommer am besten.**",
+       "reveal": true
+      },
+      {
+       "type": "quote",
+       "text": "[2] Einverstanden? → **Einverstanden. Kaffee ist am besten.**",
        "reveal": true
       },
       {
@@ -17332,7 +17342,12 @@
       },
       {
        "type": "quote",
-       "text": "Einverstanden? → **Einverstanden. Teuer, aber lebendig.**",
+       "text": "[1] Einverstanden? → **Einverstanden. Teuer, aber lebendig.**",
+       "reveal": true
+      },
+      {
+       "type": "quote",
+       "text": "[2] Einverstanden? → **Einverstanden. Die Lage wird besser.**",
        "reveal": true
       },
       {

@@ -107,7 +107,9 @@ a placeholder (`{city}`, `{name}`, `{companion}`). `tools/check_unit_vocab.py` f
 
 Cups filled, argument happily unresolved. Close it warmly.
 
-> Einverstanden? → **Einverstanden. Kaffee ist am besten.**
+> [1] Einverstanden? → **Einverstanden. Kaffee ist im Sommer am besten.**
+
+> [2] Einverstanden? → **Einverstanden. Kaffee ist am besten.**
 
 1. Wie siehst du den Winter? → **Anders, auch schön.**
 2. Stimmst du zu? → **Ja, da stimme ich zu.**

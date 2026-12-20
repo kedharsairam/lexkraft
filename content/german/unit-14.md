@@ -108,7 +108,9 @@ person's name, or is a placeholder (`{city}`, `{name}`, `{companion}`).
 
 You send the thank-you message before {companion} wakes. One line, perfect spelling.
 
-> Nachricht: → **Danke für den schönen Abend!**
+> [1] Nachricht: → **Danke für den schönen Abend und den Tee!**
+
+> [2] Nachricht: → **Danke für den schönen Abend und den Kaffee!**
 
 1. Für was dankst du? → **Für die Einladung.**
 2. Wie war der Abend? → **Schön.**

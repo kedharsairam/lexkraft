@@ -108,7 +108,9 @@ a placeholder (`{city}`, `{name}`, `{companion}`). `tools/check_unit_vocab.py` f
 
 {companion} nods despite everything. Close the debate warmly in two lines.
 
-> Einverstanden? → **Einverstanden. Teuer, aber lebendig.**
+> [1] Einverstanden? → **Einverstanden. Teuer, aber lebendig.**
+
+> [2] Einverstanden? → **Einverstanden. Die Lage wird besser.**
 
 1. Was stimmt einerseits? → **Die Mieten steigen.**
 2. Was ist die Zusammenfassung? → **Teuer, aber lebendig.**
