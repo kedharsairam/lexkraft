@@ -27,6 +27,9 @@ import com.kedharsairam.lexkraft.ui.theme.LocalInstrument
 import com.kedharsairam.lexkraft.ui.theme.Space
 
 private val WHATS_NEW = listOf(
+    "Choices that stick" to "Fifty-six story choices are remembered on your device, and closing lines answer back to what you picked.",
+    "Voices with roles" to "Give each story character their own installed voice in Voice and sound, with a guided German voice setup for phones that have none yet.",
+    "By your country and your reason" to "Registry offices, railways, banks and broadcasters follow your creator city, and job or study lines follow why you came.",
     "Story course" to "48 episodes. Hear first, then say it, then read it. Your name, city and companion are woven through every line.",
     "Heritage, the full list" to "All 1,273 UNESCO World Heritage sites, offline, with the German-speaking sites in German first.",
     "Practice by ear" to "Dictation, a word dictionary, number drills and letter tracing now live in Settings under More.",

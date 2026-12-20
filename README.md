@@ -1,8 +1,8 @@
 # LexKraft
 
-An offline language course app that shows your real reading level as a measured percentage, not XP.
+An offline Android language course that teaches by ear first: hear a story, say it, use it, and only then notice the grammar.
 
-German ships today with 24 of its 60 units. The other nineteen languages follow as their courses are finished and checked.
+German ships today as a 48-episode story course from first arrival to independent everyday life, targeting a strong A2+/B1 everyday speaker with near-B1/B2 listening and reading. It makes no CEFR certificate claim. Nineteen more languages are listed in the picker as coming soon, each with its own saved progress.
 
 **One permission.** INTERNET is used only when you tap Check for updates. No microphone, no accounts. All course content ships in the APK and works fully offline.
 
@@ -16,19 +16,25 @@ German ships today with 24 of its 60 units. The other nineteen languages follow 
 
 ## What it does
 
-**Course.** Eight leaves per unit (Sound, Text, Notice, Drill, Speak, Write, Listen, Use), studied in order along a trail of stations. Answers are revealed, not auto-checked.
+**Story course.** 48 episodes, eight leaves each (Scene, Shadow, Respond, Notice, Drill, Read, Write, Live). You create a character first (name, city in Germany, Austria or Switzerland, reason for coming, companion), and the story templates their name, city and companion into the lines.
 
-**Reading meter.** Finished units are priced against a measured frequency curve (19 languages from OpenSubtitles 2018) and shown as a coverage percentage with CEFR gates. The meter screen states its method, including the frequency-order assumption.
+**Choices that stick.** Fifty-six authored choice points branch scenes and their closing lines. Registry office, rail, bank, postal and broadcaster lines also follow your creator city country, and job or study lines follow your reason.
 
-**Synthetic voice.** The device text-to-speech voice reads words and dialogue. It is labelled synthetic everywhere, and no recordings ship.
+**Audio-led player.** Karaoke line highlight, Shadow play, Slow 0.75x, Repeat x3, a sleep timer, long-press a word for its episode meaning, and report-a-line by email. Speech is the device synthetic voice, labelled synthetic everywhere.
 
-**Honest limits.** Speaking is rehearsed, not assessed (there is no microphone permission). Listening uses the synthetic voice, so it is not training against real speech. The app therefore cannot prepare you for a B2 certificate: exam boards score four skills separately.
+**Character voices.** Cast an installed voice per recurring role in Settings, with previews, gentle pitch fallbacks, and a guided German voice install flow for phones that ship without one.
 
-**Per-language progress.** Switching language in Settings keeps each language's progress separate and saved on this device, ready to resume later.
+**Practice by ear.** Spaced review with a real schedule (Again in 10 minutes, Good at 1/3/7/16/35/90 days), dictation over story lines, hear-first number drills to 9999, letter tracing (a to z, ä ö ü ß, digraphs), a pattern shelf, a searchable word dictionary, and a ten-question level check that suggests a starting episode.
+
+**Offline extras.** Course phrase translator, travel show-cards, companion message thread, culture cards, catch-up recaps, real-world missions, pass-and-play scenes, seasonal lines, a story map, place discoveries, post-credits lines, and the full 1,273-site UNESCO World Heritage list.
+
+**Reading meter.** Finished episodes are priced against a measured frequency curve and shown as coverage with CEFR gates. The meter screen states its method, including the frequency-order assumption.
+
+**Honest limits.** Speaking is rehearsed, not assessed (there is no microphone permission). Listening uses the synthetic voice, so it is not training against real speech. The app cannot prepare you for a certificate: exam boards score four skills separately.
 
 ## Privacy
 
-No accounts, analytics, ads or trackers. The one permission, INTERNET, is used only for the user-triggered update check in Settings. The course works fully offline. Progress and settings live in app-private storage with backup disabled.
+No accounts, analytics, ads or trackers. The one permission, INTERNET, is used only for the user-triggered update check in Settings. Sharing (transcripts, progress, phrasebook) happens only when you tap Share, through the system share sheet. Course, progress, choices and settings live in app-private storage with backup disabled and defensive synchronous commits.
 
 ---
 
@@ -39,7 +45,8 @@ No accounts, analytics, ads or trackers. The one permission, INTERNET, is used o
 | Language | Kotlin |
 | UI | Jetpack Compose + Material 3 |
 | Content | Markdown units in `content/german/`, built to a JSON asset by `tools/build_units.py` |
-| Meter | Pure-Kotlin coverage engine with audited 85% and 90% gates |
+| Content gate | `tools/check_unit_vocab.py` (taught words only; runs inside every Gradle build) |
+| Meter | Pure-Kotlin coverage engine with audited 85% target over roughly 2,000 German word types |
 | Tests | JUnit unit tests plus on-device instrumented tests |
 
 <details>
@@ -47,7 +54,7 @@ No accounts, analytics, ads or trackers. The one permission, INTERNET, is used o
 
 ```bash
 python3 tools/build_units.py                       # unit markdown -> german.json
-python3 tools/check_unit_vocab.py content/german   # content gate: taught words only
+python3 tools/check_unit_vocab.py                  # content gate: taught words only
 ./gradlew :app:testDebugUnitTest                   # unit tests
 ./gradlew :app:lintDebug                           # lint (0 errors required)
 ./gradlew :app:assembleDebug                       # debug APK
@@ -55,26 +62,6 @@ python3 tools/check_unit_vocab.py content/german   # content gate: taught words 
 ./gradlew :app:connectedDebugAndroidTest           # on-device tests (needs a device or emulator)
 ```
 
-Requires JDK 21 and Android SDK 36. The content gate also runs inside every Gradle build and in CI, so a green build means the units still pass it.
-
-Regenerate the coverage curves with `tools/build_coverage_curves.py <raw-frequency-dir> app/src/main/assets/coverage`. Architecture and state notes are in `docs/ARCHITECTURE.md`; the release checklist is in `docs/RELEASING.md`.
+Requires JDK 21 and the Android SDK. The UNESCO dataset in `app/src/main/assets/data/unesco.json` is generated by `tools/build_unesco.py` from the official UNESCO World Heritage Centre list. Architecture and state notes are in `docs/ARCHITECTURE.md`; the release checklist is in `docs/RELEASING.md`.
 
 </details>
-
-## Design
-
-A winding trail of stations with a progress ring and squashy gradient buttons. Dialogue renders as chat bubbles; coverage figures stay measured numbers, never badges. No mascots, streaks or confetti.
-
-Colour is a setting: four dark colourways (Mesh default, Aurora Plum, Ember, Glacier) in Settings, applied instantly and stored on-device only.
-
-## Support
-
-If you enjoy LexKraft, buy me a coffee:
-
-<p align="center">
-  <a href="https://buymeacoffee.com/kedhartech"><img src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png" alt="Buy Me A Coffee" width="182"></a>
-</p>
-
-## Licence
-
-Code and course content: MIT (see `LICENSE`). Data attributions (Wiktionary, Wikipedia, Tatoeba, OpenSubtitles, Material Icons and their licences) are listed in the app under Settings, Licences.
