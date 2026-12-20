@@ -14,6 +14,12 @@
 
     <uses-permission android:name="android.permission.INTERNET" />
 
+    <!-- Package visibility for the optional GrapheneOS Speech
+         Services shortcut in Voice and sound (no permission, no data). -->
+    <queries>
+        <package android:name="app.grapheneos.speechservices" />
+    </queries>
+
     <application
         android:allowBackup="false"
         android:icon="@mipmap/ic_launcher"

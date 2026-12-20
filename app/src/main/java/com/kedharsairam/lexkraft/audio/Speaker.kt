@@ -104,6 +104,7 @@ class Speaker(
 
     init {
         tts = TextToSpeech(context.applicationContext) { code -> onInit(code) }
+        engineName = runCatching { tts?.defaultEngine }.getOrNull()
         mainHandler.postDelayed(initTimeout, 8_000)
     }
 
