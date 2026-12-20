@@ -14,6 +14,9 @@ a placeholder (`{city}`, `{name}`, `{companion}`). `tools/check_unit_vocab.py` f
 | | German | English |
 |---|---|---|
 | Announcement | Achtung: Der Zug nach `{city}` fällt heute aus. Bitte umsteigen in Gleis sieben. Nächster Zug in zehn Minuten. | Attention: the train to {city} is cancelled today. Please change at platform seven. Next train in ten minutes. |
+| Announcement | [DE] Die Deutsche Bahn informiert: nächster Zug in zehn Minuten. | Deutsche Bahn announces: next train in ten minutes (Germany). |
+| Announcement | [AT] Die ÖBB informiert: nächster Zug in zehn Minuten. | ÖBB announces: next train in ten minutes (Austria). |
+| Announcement | [CH] Die SBB informiert: nächster Zug in zehn Minuten. | SBB announces: next train in ten minutes (Switzerland). |
 | You, to fellow traveller | Gleis sieben? Dann müssen wir umsteigen. Kommen Sie mit? | Platform seven? Then we have to change. Are you coming? |
 | Fellow traveller | Ja, schnell. Der nächste Zug ist schon da. | Yes, quickly. The next train is already here. |
 | You, on the new train | Geschafft! Zehn Minuten Verspätung sind okay. | Made it! Ten minutes late is okay. |
@@ -115,11 +118,13 @@ Unit closes on 2 of 2. Daily Life continues in the seasons.
 
 **Chunks**: der Zug fällt aus · bitte umsteigen in Gleis sieben ·
 nächster Zug in zehn Minuten · dann müssen wir umsteigen ·
-geschafft! · alles gut? · ich bin unterwegs · `{city}` · `{name}` · `{companion}`
+geschafft! · alles gut? · ich bin unterwegs · die Deutsche Bahn · die ÖBB ·
+die SBB · `{city}` · `{name}` · `{companion}`
 
-**Nouns**: die Verspätung, -en · der Ausfall, ¨-e · die Abfahrt, -en · der Ersatz, -e · der Ersatzbus, -e
+**Nouns**: die Verspätung, -en · der Ausfall, ¨-e · die Abfahrt, -en · der Ersatz, -e · der Ersatzbus, -e ·
+die ÖBB, - · die SBB, -
 
-**Verbs**: abfahren · fahren (fährt)
+**Verbs**: abfahren · fahren (fährt) · informieren (informiert)
 
 **Noun**: der Bus, -e · die Achtung, -en · die Dauer, -n
 

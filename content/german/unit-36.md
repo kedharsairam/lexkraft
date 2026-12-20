@@ -17,8 +17,10 @@ a placeholder (`{city}`, `{name}`, `{companion}`). `tools/check_unit_vocab.py` f
 | Receptionist | Das tut mir leid. Wir wechseln das Zimmer in den dritten Stock. Ist das in Ordnung? | I’m sorry. We’ll change the room to the third floor. Is that alright? |
 | You | Ja, vielen Dank. Und das Frühstück gibt es um sieben Uhr, oder? | Yes, thank you. And breakfast is at seven, right? |
 | Receptionist | Ja, von sieben bis zehn Uhr. Gute Nacht! | Yes, from seven to ten. Good night! |
-| You, next morning at station | Mein Zug hat Verspätung. Kann ich später fahren? | My train is late. Can I travel later? |
-| Clerk | Ja, das Ticket ist heute den ganzen Tag gültig. | Yes, the ticket is valid all day today. |
+| CHOICE A | Kann ich später fahren? | Can I travel later? |
+| CHOICE B | Kann ich morgen fahren? | Can I travel tomorrow? |
+| Clerk | [1] Ja, das Ticket ist heute den ganzen Tag gültig. | Yes, the ticket is valid all day today. |
+| Clerk | [2] Ja, das Ticket ist morgen auch gültig. | Yes, the ticket is valid tomorrow too. |
 | You | Ist das Frühstück im Preis? | Is breakfast included in the price? |
 | Clerk | Ja, Frühstück und Parkplatz sind im Preis. | Yes, breakfast and parking are included. |
 

@@ -1193,9 +1193,14 @@
          "Three fifty. For here or to take away?"
         ],
         [
-         "You",
+         "CHOICE A",
          "Zum hier trinken, bitte. Hier, bitte.",
          "For here, please. Here you are."
+        ],
+        [
+         "CHOICE B",
+         "Zum Mitnehmen, bitte. Hier, bitte.",
+         "To take away, please. Here you are."
         ],
         [
          "`{companion}`",
@@ -1204,8 +1209,13 @@
         ],
         [
          "You",
-         "Gut! Sehr gut sogar.",
+         "[1] Gut! Sehr gut sogar.",
          "Good! Very good, actually."
+        ],
+        [
+         "You",
+         "[2] Gut! Sehr gut, danke.",
+         "Good! Very good, thanks."
         ]
        ],
        "dialog": true
@@ -4194,9 +4204,24 @@
          "Does your head hurt? Or your stomach?"
         ],
         [
-         "You",
+         "CHOICE A",
          "Nur der Hals. Der Kopf ist gut.",
          "Only my throat. My head is fine."
+        ],
+        [
+         "CHOICE B",
+         "Der Kopf tut weh, der Hals auch.",
+         "My head hurts, my throat too."
+        ],
+        [
+         "Pharmacist",
+         "[1] Gut. Viel trinken!",
+         "Good. Drink plenty!"
+        ],
+        [
+         "Pharmacist",
+         "[2] Dann nehmen Sie diese Tabletten.",
+         "Then take these tablets."
         ],
         [
          "Pharmacist",
@@ -7161,6 +7186,21 @@
          "Attention: the train to {city} is cancelled today. Please change at platform seven. Next train in ten minutes."
         ],
         [
+         "Announcement",
+         "[DE] Die Deutsche Bahn informiert: nächster Zug in zehn Minuten.",
+         "Deutsche Bahn announces: next train in ten minutes (Germany)."
+        ],
+        [
+         "Announcement",
+         "[AT] Die ÖBB informiert: nächster Zug in zehn Minuten.",
+         "ÖBB announces: next train in ten minutes (Austria)."
+        ],
+        [
+         "Announcement",
+         "[CH] Die SBB informiert: nächster Zug in zehn Minuten.",
+         "SBB announces: next train in ten minutes (Switzerland)."
+        ],
+        [
          "You, to fellow traveller",
          "Gleis sieben? Dann müssen wir umsteigen. Kommen Sie mit?",
          "Platform seven? Then we have to change. Are you coming?"
@@ -7441,15 +7481,15 @@
    "vocabulary": [
     {
      "type": "para",
-     "text": "**Chunks**: der Zug fällt aus · bitte umsteigen in Gleis sieben · nächster Zug in zehn Minuten · dann müssen wir umsteigen · geschafft! · alles gut? · ich bin unterwegs · `{city}` · `{name}` · `{companion}`"
+     "text": "**Chunks**: der Zug fällt aus · bitte umsteigen in Gleis sieben · nächster Zug in zehn Minuten · dann müssen wir umsteigen · geschafft! · alles gut? · ich bin unterwegs · die Deutsche Bahn · die ÖBB · die SBB · `{city}` · `{name}` · `{companion}`"
     },
     {
      "type": "para",
-     "text": "**Nouns**: die Verspätung, -en · der Ausfall, ¨-e · die Abfahrt, -en · der Ersatz, -e · der Ersatzbus, -e"
+     "text": "**Nouns**: die Verspätung, -en · der Ausfall, ¨-e · die Abfahrt, -en · der Ersatz, -e · der Ersatzbus, -e · die ÖBB, - · die SBB, -"
     },
     {
      "type": "para",
-     "text": "**Verbs**: abfahren · fahren (fährt)"
+     "text": "**Verbs**: abfahren · fahren (fährt) · informieren (informiert)"
     },
     {
      "type": "para",
@@ -13133,14 +13173,24 @@
          "Yes, from seven to ten. Good night!"
         ],
         [
-         "You, next morning at station",
-         "Mein Zug hat Verspätung. Kann ich später fahren?",
-         "My train is late. Can I travel later?"
+         "CHOICE A",
+         "Kann ich später fahren?",
+         "Can I travel later?"
+        ],
+        [
+         "CHOICE B",
+         "Kann ich morgen fahren?",
+         "Can I travel tomorrow?"
         ],
         [
          "Clerk",
-         "Ja, das Ticket ist heute den ganzen Tag gültig.",
+         "[1] Ja, das Ticket ist heute den ganzen Tag gültig.",
          "Yes, the ticket is valid all day today."
+        ],
+        [
+         "Clerk",
+         "[2] Ja, das Ticket ist morgen auch gültig.",
+         "Yes, the ticket is valid tomorrow too."
         ],
         [
          "You",

@@ -19,9 +19,11 @@ person's name, or is a story placeholder (`{city}`, `{name}`, `{origin}`, `{comp
 | Barista | Kuchen auch? Heute ist Erdbeerkuchen frisch. | Cake too? Today’s strawberry cake is fresh. |
 | You | Nein, danke. Nur Kaffee. Was kostet das? | No thanks. Just coffee. What does that cost? |
 | Barista | Drei Euro fünfzig. Zum hier trinken oder mitnehmen? | Three fifty. For here or to take away? |
-| You | Zum hier trinken, bitte. Hier, bitte. | For here, please. Here you are. |
+| CHOICE A | Zum hier trinken, bitte. Hier, bitte. | For here, please. Here you are. |
+| CHOICE B | Zum Mitnehmen, bitte. Hier, bitte. | To take away, please. Here you are. |
 | `{companion}` | Und? Wie ist der Kaffee? | And? How’s the coffee? |
-| You | Gut! Sehr gut sogar. | Good! Very good, actually. |
+| You | [1] Gut! Sehr gut sogar. | Good! Very good, actually. |
+| You | [2] Gut! Sehr gut, danke. | Good! Very good, thanks. |
 
 ---
 

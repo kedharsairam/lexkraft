@@ -20,7 +20,10 @@ a placeholder (`{city}`, `{name}`, `{companion}`). `tools/check_unit_vocab.py` f
 | You | Dreimal täglich, nach dem Essen. Vielen Dank! | Three times a day, after food. Thank you very much! |
 | Pharmacist | Gute Besserung! | Get well soon! |
 | Pharmacist | Tut der Kopf weh? Oder der Bauch? | Does your head hurt? Or your stomach? |
-| You | Nur der Hals. Der Kopf ist gut. | Only my throat. My head is fine. |
+| CHOICE A | Nur der Hals. Der Kopf ist gut. | Only my throat. My head is fine. |
+| CHOICE B | Der Kopf tut weh, der Hals auch. | My head hurts, my throat too. |
+| Pharmacist | [1] Gut. Viel trinken! | Good. Drink plenty! |
+| Pharmacist | [2] Dann nehmen Sie diese Tabletten. | Then take these tablets. |
 | Pharmacist | Tut die Schulter weh? | Does your shoulder hurt? |
 | You | Die Schulter tut weh, der Arm nicht. | My shoulder hurts, my arm doesn’t. |
 | Pharmacist | Und die Augen? Die Ohren? | And your eyes? Your ears? |
