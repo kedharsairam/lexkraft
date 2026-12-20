@@ -55,7 +55,7 @@ data class LanguageEntry(
 
 internal val LANGUAGE_CATALOGUE: List<LanguageEntry> = listOf(
     LanguageEntry("de", "de-DE", "Deutsch", "German", "german.json"),
-    LanguageEntry("es", "es-ES", "Español", "Spanish", null),
+    LanguageEntry("es", "es-ES", "Español", "Spanish", "spanish.json"),
     LanguageEntry("fr", "fr-FR", "Français", "French", null),
     LanguageEntry("tr", "tr-TR", "Türkçe", "Turkish", null),
     LanguageEntry("ja", "ja-JP", "日本語", "Japanese", null),

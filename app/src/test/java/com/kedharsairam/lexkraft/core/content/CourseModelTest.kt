@@ -36,6 +36,18 @@ class CourseModelTest {
     }
 
     @Test
+    fun `bundled Spanish pilot decodes with one episode`() {
+        val doc = json.decodeFromString(
+            CourseDoc.serializer(),
+            File("src/main/assets/course/spanish.json").readText(),
+        )
+        assertEquals("Spanish", doc.language)
+        assertTrue(doc.locale.startsWith("es"))
+        assertEquals(1, doc.units.size)
+        assertEquals(1, doc.units.first().number)
+    }
+
+    @Test
     fun `block defaults match the authored markdown flags`() {
         val doc = json.decodeFromString(
             CourseDoc.serializer(),

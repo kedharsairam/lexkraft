@@ -109,7 +109,7 @@ fun CreatorScreen(
                 ),
             )
         }
-        SectionFooter("Characters use this name in every episode. Spelling it aloud teaches German letter names.")
+        SectionFooter("Characters use this name in every episode. Spelling it aloud teaches letter names.")
 
         SectionTitle("Your city")
         GroupedOptions(

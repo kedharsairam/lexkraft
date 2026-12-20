@@ -33,6 +33,7 @@ OUT = ROOT / "app" / "src" / "main" / "assets" / "course"
 # tag is carried separately because that is what Android's TextToSpeech wants.
 LANGUAGE_TAG = {
     "German": "de",
+    "Spanish": "es-ES",
 }
 
 LEAF_HEADING = re.compile(r"^## Leaf (\d+) · (.+?): (.*)$")

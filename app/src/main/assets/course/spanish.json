@@ -1,0 +1,384 @@
+{
+ "language": "Spanish",
+ "locale": "es-ES",
+ "units": [
+  {
+   "id": "unit-01",
+   "number": 1,
+   "language": "Spanish",
+   "title": "La llegada",
+   "station": "A1",
+   "totalUnits": 60,
+   "targetMinutes": "15-20",
+   "entries": "Episode 1 of the arrival morning",
+   "meta": "Station A1 · Unit 1 of 60 (+ Spanish plates) · target time 15-20 minutes · Episode 1 of the arrival morning",
+   "provenance": [
+    "Provenance: pilot episode for the Spanish course, mirroring the German arrival scene in structure. Everyday A1 Spanish only, plus story placeholders (`{city}`, `{name}`, `{origin}`, `{companion}`) resolved by the character creator.",
+    "**Authoring rule:** dialogue first, grammar last, exactly as in the German course."
+   ],
+   "leaves": [
+    {
+     "index": 1,
+     "label": "Scene",
+     "title": "lost at the station",
+     "blocks": [
+      {
+       "type": "para",
+       "text": "Listen once with the text covered."
+      },
+      {
+       "type": "table",
+       "header": [
+        "",
+        "Spanish",
+        "English"
+       ],
+       "rows": [
+        [
+         "Staff",
+         "Buenos días. Estás en `{city}`.",
+         "Good morning. You are in `{city}`."
+        ],
+        [
+         "You",
+         "Buenos días. Me llamo `{name}`. Busco el tren a la ciudad.",
+         "Good morning. I’m `{name}`. I’m looking for the train into the city."
+        ],
+        [
+         "Staff",
+         "El tren está en el andén tres, allí al fondo.",
+         "The train is at platform three, over there."
+        ],
+        [
+         "CHOICE A",
+         "¿Andén tres? ¿Está lejos de aquí?",
+         "Platform three? Is that far from here?"
+        ],
+        [
+         "CHOICE B",
+         "¿Andén tres? ¿Solo dos minutos?",
+         "Platform three? Just two minutes?"
+        ],
+        [
+         "Staff",
+         "[1] No, solo dos minutos. Sigue las señales.",
+         "No, just two minutes. Follow the signs."
+        ],
+        [
+         "Staff",
+         "[2] Solo dos minutos. El andén tres está allí.",
+         "Just two minutes. Platform three is over there."
+        ],
+        [
+         "You",
+         "[1] ¿Las señales? Perdón, despacio, por favor.",
+         "The signs? Sorry, slowly, please."
+        ],
+        [
+         "You",
+         "[2] ¿Allí? Perdón, despacio, por favor.",
+         "Over there? Sorry, slowly, please."
+        ],
+        [
+         "Staff",
+         "El andén tres está allí. Dos minutos a pie.",
+         "Platform three is over there. Two minutes on foot."
+        ],
+        [
+         "You",
+         "Ah, entiendo. ¡Muchas gracias!",
+         "Ah, I understand. Thank you very much!"
+        ],
+        [
+         "Staff",
+         "De nada. Buen viaje.",
+         "You’re welcome. Have a good trip."
+        ]
+       ],
+       "dialog": true
+      }
+     ]
+    },
+    {
+     "index": 2,
+     "label": "Shadow",
+     "title": "say it until it runs",
+     "blocks": [
+      {
+       "type": "para",
+       "text": "Tap a line to hear it, then say it aloud. Shadow each line three times."
+      },
+      {
+       "type": "table",
+       "header": [
+        "Line",
+        "English"
+       ],
+       "rows": [
+        [
+         "Buenos días.",
+         "Good morning."
+        ],
+        [
+         "Me llamo `{name}`.",
+         "I’m `{name}`."
+        ],
+        [
+         "Busco el tren a la ciudad.",
+         "I’m looking for the train into the city."
+        ],
+        [
+         "Despacio, por favor.",
+         "Slowly, please."
+        ],
+        [
+         "Muchas gracias.",
+         "Thank you very much."
+        ],
+        [
+         "De nada.",
+         "You’re welcome."
+        ]
+       ],
+       "speakFirst": true
+      }
+     ]
+    },
+    {
+     "index": 3,
+     "label": "Respond",
+     "title": "at the platform",
+     "blocks": [
+      {
+       "type": "table",
+       "header": [
+        "Heard",
+        "Model answer"
+       ],
+       "rows": [
+        [
+         "¿Está lejos?",
+         "No, dos minutos."
+        ],
+        [
+         "¿Dónde está el tren?",
+         "En el andén tres."
+        ],
+        [
+         "Despacio, por favor.",
+         "Claro. Despacio."
+        ],
+        [
+         "Gracias.",
+         "De nada."
+        ]
+       ],
+       "maskLast": true
+      }
+     ]
+    },
+    {
+     "index": 4,
+     "label": "Notice",
+     "title": "one pattern only",
+     "blocks": [
+      {
+       "type": "para",
+       "text": "**Asking where:** `¿Dónde está...?`"
+      },
+      {
+       "type": "table",
+       "header": [
+        "Spanish",
+        "English"
+       ],
+       "rows": [
+        [
+         "¿Dónde está el tren?",
+         "Where is the train?"
+        ],
+        [
+         "El andén tres está allí.",
+         "Platform three is over there."
+        ],
+        [
+         "Dos minutos a pie.",
+         "Two minutes on foot."
+        ]
+       ]
+      },
+      {
+       "type": "para",
+       "text": "One pattern only. Formal endings stay whole chunks this early, as in the German course."
+      }
+     ]
+    },
+    {
+     "index": 5,
+     "label": "Drill",
+     "title": "station words, fast",
+     "blocks": [
+      {
+       "type": "para",
+       "text": "**5.1** Run the greeting in order: greet → train → platform → slowly → thanks."
+      },
+      {
+       "type": "para",
+       "text": "**5.2** Circle pairs:"
+      },
+      {
+       "type": "table",
+       "header": [
+        "Given",
+        "Answer"
+       ],
+       "rows": [
+        [
+         "el tren",
+         "tren"
+        ],
+        [
+         "el andén",
+         "andén"
+        ],
+        [
+         "la ciudad",
+         "ciudad"
+        ]
+       ],
+       "maskLast": true
+      }
+     ]
+    },
+    {
+     "index": 6,
+     "label": "Read",
+     "title": "the station in four lines",
+     "blocks": [
+      {
+       "type": "table",
+       "header": [
+        "",
+        "Spanish",
+        "English"
+       ],
+       "rows": [
+        [
+         "You",
+         "Busco el tren a la ciudad.",
+         "I’m looking for the train into the city."
+        ],
+        [
+         "Staff",
+         "El andén tres está allí.",
+         "Platform three is over there."
+        ],
+        [
+         "You",
+         "Despacio, por favor.",
+         "Slowly, please."
+        ],
+        [
+         "Staff",
+         "De nada. Buen viaje.",
+         "You’re welcome. Have a good trip."
+        ]
+       ],
+       "dialog": true
+      },
+      {
+       "type": "quote",
+       "text": "{city}: llegada hoy. Tren encontrado. Dos minutos a pie."
+      }
+     ]
+    },
+    {
+     "index": 7,
+     "label": "Write",
+     "title": "the thanks line",
+     "blocks": [
+      {
+       "type": "para",
+       "text": "**Copy:** `Muchas gracias.` · `Despacio, por favor.`"
+      },
+      {
+       "type": "para",
+       "text": "**From memory:** write your thanks without looking, then check."
+      },
+      {
+       "type": "quote",
+       "text": "Muchas gracias.",
+       "reveal": true
+      }
+     ]
+    },
+    {
+     "index": 8,
+     "label": "Live",
+     "title": "the same station, new traveller",
+     "blocks": [
+      {
+       "type": "para",
+       "text": "A new traveller stops you: “Perdón, ¿dónde está el tren?” Answer with the direction chunk."
+      },
+      {
+       "type": "quote",
+       "text": "[1] Perdón, ¿dónde está el tren? → **Al fondo, andén tres. Dos minutos a pie.**",
+       "reveal": true
+      },
+      {
+       "type": "quote",
+       "text": "[2] Perdón, ¿dónde está el tren? → **Al fondo. Solo dos minutos a pie.**",
+       "reveal": true
+      },
+      {
+       "type": "list",
+       "ordered": true,
+       "items": [
+        "¿Dónde está el tren? → **En el andén tres.**",
+        "¿Cuánto tiempo? → **Dos minutos.**"
+       ]
+      },
+      {
+       "type": "para",
+       "text": "Unit closes on 2 of 2. The drills did not decide it. The full Spanish course follows the German story spine episode by episode."
+      }
+     ]
+    }
+   ],
+   "vocabulary": [
+    {
+     "type": "para",
+     "text": "**Chunks**: buenos días · me llamo `{name}` · busco el tren a la ciudad · despacio, por favor · muchas gracias · de nada · buen viaje · `{city}` · `{origin}` · `{companion}`"
+    },
+    {
+     "type": "para",
+     "text": "**Nouns**: el tren, -es · el andén, -es · la ciudad, -es · las señales"
+    },
+    {
+     "type": "para",
+     "text": "**Verbs**: buscar · estar · seguir · entender"
+    },
+    {
+     "type": "para",
+     "text": "**Function words**: allí · aquí · solo · dos"
+    },
+    {
+     "type": "para",
+     "text": "**Proper names:** placeholders resolve from your character creator choices."
+    }
+   ],
+   "limits": [
+    {
+     "type": "list",
+     "ordered": false,
+     "items": [
+      "**No new grammar.** Recombination only, by design.",
+      "**No certificate claim.** Coverage and can-dos are estimates; exams are external.",
+      "**No spoken exam.** Speaking here remains rehearsed aloud, unrecorded, unscored."
+     ]
+    }
+   ]
+  }
+ ]
+}
