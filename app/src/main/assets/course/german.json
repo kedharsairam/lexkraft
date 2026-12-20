@@ -6054,14 +6054,24 @@
          "We eat without waiting."
         ],
         [
-         "You",
+         "CHOICE A",
          "Noch Salat und Öl, bitte.",
          "Also salad and oil, please."
         ],
         [
+         "CHOICE B",
+         "Noch Brot und Öl, bitte.",
+         "Also bread and oil, please."
+        ],
+        [
          "`{companion}`",
-         "Salat ist frisch. Öl ist im Regal.",
+         "[1] Salat ist frisch. Öl ist im Regal.",
          "The salad is fresh. The oil is on the shelf."
+        ],
+        [
+         "`{companion}`",
+         "[2] Das Brot ist frisch. Öl ist im Regal.",
+         "The bread is fresh. The oil is on the shelf."
         ]
        ],
        "dialog": true
@@ -11927,6 +11937,26 @@
          "Librarian",
          "[2] Gut. Die Bescheinigung ist fertig.",
          "Good. The certificate is done."
+        ],
+        [
+         "CHOICE A",
+         "Danke. Ich komme morgen wieder.",
+         "Thanks. I’ll come again tomorrow."
+        ],
+        [
+         "CHOICE B",
+         "Danke. Ich gehe jetzt nach Hause.",
+         "Thanks. I’ll go home now."
+        ],
+        [
+         "Librarian",
+         "[1] Gut. Bis morgen.",
+         "Good. See you tomorrow."
+        ],
+        [
+         "Librarian",
+         "[2] Gut. Auf Wiedersehen!",
+         "Good. Goodbye!"
         ]
        ],
        "dialog": true

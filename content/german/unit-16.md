@@ -27,8 +27,10 @@ a placeholder (`{city}`, `{name}`, `{companion}`). `tools/check_unit_vocab.py` f
 | `{companion}` | Genau. Und der Pfeffer ist im Schrank. | Exactly. And the pepper is in the cupboard. |
 | You | Der Löffel ist hier, die Gabel dort. | The spoon is here, the fork there. |
 | `{companion}` | Wir essen ohne zu warten. | We eat without waiting. |
-| You | Noch Salat und Öl, bitte. | Also salad and oil, please. |
-| `{companion}` | Salat ist frisch. Öl ist im Regal. | The salad is fresh. The oil is on the shelf. |
+| CHOICE A | Noch Salat und Öl, bitte. | Also salad and oil, please. |
+| CHOICE B | Noch Brot und Öl, bitte. | Also bread and oil, please. |
+| `{companion}` | [1] Salat ist frisch. Öl ist im Regal. | The salad is fresh. The oil is on the shelf. |
+| `{companion}` | [2] Das Brot ist frisch. Öl ist im Regal. | The bread is fresh. The oil is on the shelf. |
 
 ---
 

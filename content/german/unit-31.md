@@ -30,6 +30,10 @@ a placeholder (`{city}`, `{name}`, `{companion}`). `tools/check_unit_vocab.py` f
 | CHOICE B | Nein, danke. Nur die Bescheinigung. | No thanks. Only the certificate. |
 | Librarian | [1] Nur Ihren Pass. Das dauert zwei Minuten. | Only your passport. That takes two minutes. |
 | Librarian | [2] Gut. Die Bescheinigung ist fertig. | Good. The certificate is done. |
+| CHOICE A | Danke. Ich komme morgen wieder. | Thanks. I’ll come again tomorrow. |
+| CHOICE B | Danke. Ich gehe jetzt nach Hause. | Thanks. I’ll go home now. |
+| Librarian | [1] Gut. Bis morgen. | Good. See you tomorrow. |
+| Librarian | [2] Gut. Auf Wiedersehen! | Good. Goodbye! |
 
 ---
 
