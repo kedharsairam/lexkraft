@@ -107,6 +107,7 @@ fun SettingsScreen(
     onOpenPostCredits: () -> Unit = {},
     onOpenStoryMap: () -> Unit = {},
     onOpenSeasonal: () -> Unit = {},
+    onOpenPlaces: () -> Unit = {},
     onOpenWhatsNew: () -> Unit = {},
     onExportProgress: () -> Unit = {},
     textScale: Float = 1f,
@@ -244,6 +245,8 @@ fun SettingsScreen(
             GroupNavRow("Story map", "Every episode by station, at a glance", onOpenStoryMap)
             Hairline(t.rule)
             GroupNavRow("Seasonal specials", "Lines where the seasons speak", onOpenSeasonal)
+            Hairline(t.rule)
+            GroupNavRow("Place discoveries", "Real places your story visits", onOpenPlaces)
         }
 
         SectionHeader("APPEARANCE")

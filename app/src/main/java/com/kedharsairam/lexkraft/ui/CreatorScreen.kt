@@ -113,7 +113,7 @@ fun CreatorScreen(
 
         SectionTitle("Your city")
         GroupedOptions(
-            options = listOf("Berlin", "Munich", "Hamburg", "Vienna", "Zurich"),
+            options = listOf("Berlin", "München", "Hamburg", "Wien", "Zürich"),
             selected = city,
             onSelect = { city = it },
         )

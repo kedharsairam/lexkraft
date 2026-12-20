@@ -66,6 +66,8 @@ Shadow until the clerk exchange runs without reading.
 |---|---|
 | Ich möchte mich anmelden. | I’d like to register. |
 | Ich melde mich im Bürgeramt an. | I register at the citizens’ office. |
+| Ich melde mich im Bezirksamt an. | I register at the district office (Austria). |
+| Ich melde mich in der Einwohnerkontrolle an. | I register at the residents’ control office (Switzerland). |
 | Die Adresse ist registriert. | The address is registered. |
 
 ---
@@ -126,7 +128,8 @@ muss ich noch etwas bezahlen? · das ist kostenlos · hier ist Ihre Bestätigung
 jetzt bist du offiziell hier · `{city}` · `{name}` · `{companion}`
 
 **Nouns**: der Pass, ¨-e · die Bestätigung, -en · der Vermieter, - · das Formular, -e ·
-die Adresse, -n · das Büro, -s · die Anmeldung, -en
+die Adresse, -n · das Büro, -s · die Anmeldung, -en · das Bezirksamt, ¨-er ·
+die Einwohnerkontrolle, -n
 
 **Verbs**: anmelden · melden · haben · ausfüllen (ausgefüllt) · registrieren · bezahlen · kommen · aufbewahren · unterschreiben
 
