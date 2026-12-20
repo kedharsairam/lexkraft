@@ -22060,6 +22060,1073 @@
      ]
     }
    ]
+  },
+  {
+   "id": "unit-58",
+   "number": 58,
+   "language": "German",
+   "title": "Winter in der Stadt",
+   "station": "B2",
+   "totalUnits": 60,
+   "targetMinutes": "25-30",
+   "entries": "Formal & Future, Episode 58 (after the journey)",
+   "meta": "Station B2 · Unit 58 of 60 (+ German plates) · target time 25-30 minutes · Formal & Future, Episode 58 (after the journey)",
+   "provenance": [
+    "Provenance: original story episode, a winter evening at the Christmas market. Every German word below is in Units 1-58, is a person's name, or is a placeholder (`{city}`, `{name}`, `{companion}`). `tools/check_unit_vocab.py` fails the build otherwise.",
+    "**Authoring rule:** winter in short lines. Warm drink or fast skates is a real choice."
+   ],
+   "leaves": [
+    {
+     "index": 1,
+     "label": "Scene",
+     "title": "the Christmas market",
+     "blocks": [
+      {
+       "type": "table",
+       "header": [
+        "",
+        "German",
+        "English"
+       ],
+       "rows": [
+        [
+         "`{companion}`",
+         "Im Winter ist die Stadt kalt, aber schön.",
+         "In winter the city is cold, but lovely."
+        ],
+        [
+         "You",
+         "Ja. Der Weihnachtsmarkt ist hier in der Straße.",
+         "Yes. The Christmas market is here in the street."
+        ],
+        [
+         "`{companion}`",
+         "Wollen wir Glühwein trinken oder Schlittschuh laufen?",
+         "Shall we drink mulled wine or go ice skating?"
+        ],
+        [
+         "CHOICE A",
+         "Glühwein trinken, bitte.",
+         "Mulled wine, please."
+        ],
+        [
+         "CHOICE B",
+         "Schlittschuh laufen, bitte.",
+         "Ice skating, please."
+        ],
+        [
+         "`{companion}`",
+         "[1] Gut. Glühwein ist warm.",
+         "Good. Mulled wine is warm."
+        ],
+        [
+         "`{companion}`",
+         "[2] Gut. Schlittschuh laufen ist schnell.",
+         "Good. Ice skating is fast."
+        ],
+        [
+         "You",
+         "Schöner Winterabend!",
+         "Lovely winter evening!"
+        ]
+       ],
+       "dialog": true
+      }
+     ]
+    },
+    {
+     "index": 2,
+     "label": "Shadow",
+     "title": "winter lines",
+     "blocks": [
+      {
+       "type": "table",
+       "header": [
+        "Line",
+        "English"
+       ],
+       "rows": [
+        [
+         "Im Winter ist die Stadt kalt.",
+         "In winter the city is cold."
+        ],
+        [
+         "Der Weihnachtsmarkt ist hier.",
+         "The Christmas market is here."
+        ],
+        [
+         "Glühwein trinken, bitte.",
+         "Mulled wine, please."
+        ],
+        [
+         "Schlittschuh laufen, bitte.",
+         "Ice skating, please."
+        ],
+        [
+         "Glühwein ist warm.",
+         "Mulled wine is warm."
+        ],
+        [
+         "Schöner Winterabend!",
+         "Lovely winter evening!"
+        ]
+       ],
+       "speakFirst": true
+      }
+     ]
+    },
+    {
+     "index": 3,
+     "label": "Respond",
+     "title": "at the market",
+     "blocks": [
+      {
+       "type": "table",
+       "header": [
+        "Heard",
+        "Model answer"
+       ],
+       "rows": [
+        [
+         "Ist es kalt heute?",
+         "Ja, sehr kalt."
+        ],
+        [
+         "Trinken wir Glühwein?",
+         "Ja, gern warm."
+        ],
+        [
+         "Laufen wir Schlittschuh?",
+         "Ja, gern schnell."
+        ],
+        [
+         "Schöner Abend, oder?",
+         "Ja, ein schöner Winterabend!"
+        ]
+       ],
+       "maskLast": true
+      }
+     ]
+    },
+    {
+     "index": 4,
+     "label": "Notice",
+     "title": "one pattern only",
+     "blocks": [
+      {
+       "type": "para",
+       "text": "**Winter in the city:** `Glühwein trinken.`"
+      },
+      {
+       "type": "table",
+       "header": [
+        "German",
+        "English"
+       ],
+       "rows": [
+        [
+         "Glühwein trinken, bitte.",
+         "Mulled wine, please."
+        ],
+        [
+         "Schlittschuh laufen, bitte.",
+         "Ice skating, please."
+        ],
+        [
+         "Schöner Winterabend!",
+         "Lovely winter evening!"
+        ]
+       ]
+      },
+      {
+       "type": "para",
+       "text": "One pattern only. Winter words stay chunks; the seasons were named back in Episode 21."
+      }
+     ]
+    },
+    {
+     "index": 5,
+     "label": "Drill",
+     "title": "winter words in order",
+     "blocks": [
+      {
+       "type": "para",
+       "text": "**5.1** Say the winter lines in scene order, then alone: cold → market → mulled wine → skates → evening."
+      },
+      {
+       "type": "para",
+       "text": "**5.2** Circle pairs:"
+      },
+      {
+       "type": "table",
+       "header": [
+        "Given",
+        "Answer"
+       ],
+       "rows": [
+        [
+         "der Weihnachtsmarkt",
+         "Weihnachtsmarkt"
+        ],
+        [
+         "der Glühwein",
+         "Glühwein"
+        ],
+        [
+         "der Winterabend",
+         "Winterabend"
+        ]
+       ],
+       "maskLast": true
+      }
+     ]
+    },
+    {
+     "index": 6,
+     "label": "Read",
+     "title": "the market in four lines",
+     "blocks": [
+      {
+       "type": "table",
+       "header": [
+        "",
+        "German",
+        "English"
+       ],
+       "rows": [
+        [
+         "`{companion}`",
+         "Im Winter ist die Stadt kalt, aber schön.",
+         "In winter the city is cold, but lovely."
+        ],
+        [
+         "You",
+         "Der Weihnachtsmarkt ist hier in der Straße.",
+         "The Christmas market is here in the street."
+        ],
+        [
+         "`{companion}`",
+         "Glühwein ist warm.",
+         "Mulled wine is warm."
+        ],
+        [
+         "You",
+         "Schöner Winterabend!",
+         "Lovely winter evening!"
+        ]
+       ],
+       "dialog": true
+      },
+      {
+       "type": "quote",
+       "text": "{city}: Winter heute. Markt warm. Abend schön gefunden."
+      }
+     ]
+    },
+    {
+     "index": 7,
+     "label": "Write",
+     "title": "the winter line",
+     "blocks": [
+      {
+       "type": "para",
+       "text": "**Copy:** `Glühwein trinken, bitte.` · `Schöner Winterabend!`"
+      },
+      {
+       "type": "para",
+       "text": "**From memory:** write your winter line without looking, then check."
+      },
+      {
+       "type": "quote",
+       "text": "Glühwein trinken, bitte.",
+       "reveal": true
+      }
+     ]
+    },
+    {
+     "index": 8,
+     "label": "Live",
+     "title": "warm hands",
+     "blocks": [
+      {
+       "type": "para",
+       "text": "{companion} rubs warm hands together. Tell your evening in one line."
+      },
+      {
+       "type": "quote",
+       "text": "[1] Und dein Abend? → **Glühwein warm. Schöner Winterabend!**",
+       "reveal": true
+      },
+      {
+       "type": "quote",
+       "text": "[2] Und dein Abend? → **Schlittschuh schnell. Schöner Winterabend!**",
+       "reveal": true
+      },
+      {
+       "type": "list",
+       "ordered": true,
+       "items": [
+        "Wo ist der Markt? → **In der Straße.**",
+        "Wie ist der Abend? → **Schön und kalt.**"
+       ]
+      },
+      {
+       "type": "para",
+       "text": "Unit closes on 2 of 2. The journey continues with next year’s trip."
+      }
+     ]
+    }
+   ],
+   "vocabulary": [
+    {
+     "type": "para",
+     "text": "**Chunks**: im winter ist die stadt kalt · der weihnachtsmarkt ist hier · glühwein trinken, bitte · schlittschuh laufen, bitte · glühwein ist warm · schöner winterabend! · `{city}` · `{name}` · `{companion}`"
+    },
+    {
+     "type": "para",
+     "text": "**Nouns**: der Weihnachtsmarkt, -e · der Glühwein, -e · der Schlittschuh, -e · der Winterabend, -e"
+    },
+    {
+     "type": "para",
+     "text": "**Verbs**: trinken · laufen · kommen · sein"
+    },
+    {
+     "type": "para",
+     "text": "**Function words**: heute · hier · gern"
+    },
+    {
+     "type": "para",
+     "text": "**Reused from Episodes 1-57**: winter and seasons (Ep 21) · evening lines (Ep 14) · market day (Ep 56)"
+    },
+    {
+     "type": "para",
+     "text": "**Proper names:** placeholders resolve from your character creator choices."
+    }
+   ],
+   "limits": [
+    {
+     "type": "list",
+     "ordered": false,
+     "items": [
+      "**No new grammar.** Recombination only, by design.",
+      "**No certificate claim.** Coverage and can-dos are estimates; exams are external.",
+      "**No spoken exam.** Speaking here remains rehearsed aloud, unrecorded, unscored."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "unit-59",
+   "number": 59,
+   "language": "German",
+   "title": "Die nächste Reise planen",
+   "station": "B2",
+   "totalUnits": 60,
+   "targetMinutes": "25-30",
+   "entries": "Formal & Future, Episode 59 (after the journey)",
+   "meta": "Station B2 · Unit 59 of 60 (+ German plates) · target time 25-30 minutes · Formal & Future, Episode 59 (after the journey)",
+   "provenance": [
+    "Provenance: original story episode. Every German word below is in Units 1-59, is a person's name, or is a placeholder (`{city}`, `{name}`, `{companion}`). `tools/check_unit_vocab.py` fails the build otherwise.",
+    "**Authoring rule:** next year, planned in the same short lines as Episode 39."
+   ],
+   "leaves": [
+    {
+     "index": 1,
+     "label": "Scene",
+     "title": "planning next year",
+     "blocks": [
+      {
+       "type": "table",
+       "header": [
+        "",
+        "German",
+        "English"
+       ],
+       "rows": [
+        [
+         "`{companion}`",
+         "Wohin fahren wir nächstes Jahr?",
+         "Where shall we travel next year?"
+        ],
+        [
+         "You",
+         "Ich möchte ans Meer.",
+         "I’d like to go to the sea."
+        ],
+        [
+         "`{companion}`",
+         "Oder in die Berge?",
+         "Or into the mountains?"
+        ],
+        [
+         "CHOICE A",
+         "Ans Meer, bitte. Im Sommer ans Meer.",
+         "To the sea, please. To the sea in summer."
+        ],
+        [
+         "CHOICE B",
+         "In die Berge, bitte. Im Sommer in die Berge.",
+         "Into the mountains, please. Into the mountains in summer."
+        ],
+        [
+         "`{companion}`",
+         "[1] Gut. Ans Meer im Sommer, warm und hell.",
+         "Good. To the sea in summer, warm and bright."
+        ],
+        [
+         "`{companion}`",
+         "[2] Gut. In die Berge im Sommer, hoch und ruhig.",
+         "Good. Into the mountains in summer, high and quiet."
+        ],
+        [
+         "You",
+         "Zuerst sparen wir Geld. Dann kaufen wir die Tickets.",
+         "First we’ll save money. Then we’ll buy the tickets."
+        ]
+       ],
+       "dialog": true
+      }
+     ]
+    },
+    {
+     "index": 2,
+     "label": "Shadow",
+     "title": "next year lines",
+     "blocks": [
+      {
+       "type": "table",
+       "header": [
+        "Line",
+        "English"
+       ],
+       "rows": [
+        [
+         "Wohin fahren wir nächstes Jahr?",
+         "Where shall we travel next year?"
+        ],
+        [
+         "Ich möchte ans Meer.",
+         "I’d like to go to the sea."
+        ],
+        [
+         "Ans Meer, bitte.",
+         "To the sea, please."
+        ],
+        [
+         "In die Berge, bitte.",
+         "Into the mountains, please."
+        ],
+        [
+         "Zuerst sparen wir Geld.",
+         "First we’ll save money."
+        ],
+        [
+         "Dann kaufen wir die Tickets.",
+         "Then we’ll buy the tickets."
+        ]
+       ],
+       "speakFirst": true
+      }
+     ]
+    },
+    {
+     "index": 3,
+     "label": "Respond",
+     "title": "planning ahead",
+     "blocks": [
+      {
+       "type": "table",
+       "header": [
+        "Heard",
+        "Model answer"
+       ],
+       "rows": [
+        [
+         "Wohin nächstes Jahr?",
+         "Ans Meer, im Sommer."
+        ],
+        [
+         "Wann fahrt ihr?",
+         "Im Sommer, warm und hell."
+        ],
+        [
+         "Was kauft ihr zuerst?",
+         "Zuerst sparen wir Geld."
+        ],
+        [
+         "Dann die Tickets?",
+         "Ja, dann die Tickets."
+        ]
+       ],
+       "maskLast": true
+      }
+     ]
+    },
+    {
+     "index": 4,
+     "label": "Notice",
+     "title": "one pattern only",
+     "blocks": [
+      {
+       "type": "para",
+       "text": "**Planning next year:** `Nächstes Jahr ans Meer.`"
+      },
+      {
+       "type": "table",
+       "header": [
+        "German",
+        "English"
+       ],
+       "rows": [
+        [
+         "Nächstes Jahr ans Meer.",
+         "To the sea next year."
+        ],
+        [
+         "Im Sommer in die Berge.",
+         "Into the mountains in summer."
+        ],
+        [
+         "Zuerst sparen wir Geld.",
+         "First we’ll save money."
+        ]
+       ]
+      },
+      {
+       "type": "para",
+       "text": "One pattern only. Next-year chunks stay whole; Episode 39 already planned this trip once."
+      }
+     ]
+    },
+    {
+     "index": 5,
+     "label": "Drill",
+     "title": "future words in order",
+     "blocks": [
+      {
+       "type": "para",
+       "text": "**5.1** Say the planning lines in scene order, then alone: where → sea or mountains → save → tickets."
+      },
+      {
+       "type": "para",
+       "text": "**5.2** Circle pairs:"
+      },
+      {
+       "type": "table",
+       "header": [
+        "Given",
+        "Answer"
+       ],
+       "rows": [
+        [
+         "das Meer",
+         "Meer"
+        ],
+        [
+         "die Berge",
+         "Berge"
+        ],
+        [
+         "das Geld",
+         "Geld"
+        ]
+       ],
+       "maskLast": true
+      }
+     ]
+    },
+    {
+     "index": 6,
+     "label": "Read",
+     "title": "the plan in four lines",
+     "blocks": [
+      {
+       "type": "table",
+       "header": [
+        "",
+        "German",
+        "English"
+       ],
+       "rows": [
+        [
+         "`{companion}`",
+         "Wohin fahren wir nächstes Jahr?",
+         "Where shall we travel next year?"
+        ],
+        [
+         "You",
+         "Ans Meer, bitte.",
+         "To the sea, please."
+        ],
+        [
+         "`{companion}`",
+         "Gut. Ans Meer im Sommer, warm und hell.",
+         "Good. To the sea in summer, warm and bright."
+        ],
+        [
+         "You",
+         "Zuerst sparen wir Geld.",
+         "First we’ll save money."
+        ]
+       ],
+       "dialog": true
+      },
+      {
+       "type": "quote",
+       "text": "{city}: Reise nächstes Jahr. Sommer geplant. Tickets danach gekauft."
+      }
+     ]
+    },
+    {
+     "index": 7,
+     "label": "Write",
+     "title": "the plan line",
+     "blocks": [
+      {
+       "type": "para",
+       "text": "**Copy:** `Nächstes Jahr ans Meer.` · `Zuerst sparen wir Geld.`"
+      },
+      {
+       "type": "para",
+       "text": "**From memory:** write your plan line without looking, then check."
+      },
+      {
+       "type": "quote",
+       "text": "Nächstes Jahr ans Meer.",
+       "reveal": true
+      }
+     ]
+    },
+    {
+     "index": 8,
+     "label": "Live",
+     "title": "calendar open",
+     "blocks": [
+      {
+       "type": "para",
+       "text": "{companion} opens the calendar for next year. Confirm in one line."
+      },
+      {
+       "type": "quote",
+       "text": "[1] Und nächstes Jahr? → **Ans Meer im Sommer. Warm und hell.**",
+       "reveal": true
+      },
+      {
+       "type": "quote",
+       "text": "[2] Und nächstes Jahr? → **In die Berge im Sommer. Hoch und ruhig.**",
+       "reveal": true
+      },
+      {
+       "type": "list",
+       "ordered": true,
+       "items": [
+        "Wann fahrt ihr? → **Im Sommer.**",
+        "Was kauft ihr zuerst? → **Die Tickets.**"
+       ]
+      },
+      {
+       "type": "para",
+       "text": "Unit closes on 2 of 2. The journey comes home tomorrow."
+      }
+     ]
+    }
+   ],
+   "vocabulary": [
+    {
+     "type": "para",
+     "text": "**Chunks**: wohin fahren wir nächstes jahr? · ich möchte ans meer · ans meer, bitte · in die berge, bitte · zuerst sparen wir geld · dann kaufen wir die tickets · `{city}` · `{name}` · `{companion}`"
+    },
+    {
+     "type": "para",
+     "text": "**Nouns**: das Meer, -e · die Berge · das Geld, -er · die Tickets"
+    },
+    {
+     "type": "para",
+     "text": "**Verbs**: fahren · sparen · kaufen · planen"
+    },
+    {
+     "type": "para",
+     "text": "**Adjectives**: nächst · warm · hell · ruhig"
+    },
+    {
+     "type": "para",
+     "text": "**Reused from Episodes 1-58**: next-month planning (Ep 39) · sea and mountains (Ep 35) · saving words (Ep 19)"
+    },
+    {
+     "type": "para",
+     "text": "**Proper names:** placeholders resolve from your character creator choices."
+    }
+   ],
+   "limits": [
+    {
+     "type": "list",
+     "ordered": false,
+     "items": [
+      "**No new grammar.** Recombination only, by design.",
+      "**No certificate claim.** Coverage and can-dos are estimates; exams are external.",
+      "**No spoken exam.** Speaking here remains rehearsed aloud, unrecorded, unscored."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "unit-60",
+   "number": 60,
+   "language": "German",
+   "title": "Zuhause angekommen",
+   "station": "B2",
+   "totalUnits": 60,
+   "targetMinutes": "25-30",
+   "entries": "Formal & Future, Episode 60 (capstone)",
+   "meta": "Station B2 · Unit 60 of 60 (+ German plates) · target time 25-30 minutes · Formal & Future, Episode 60 (capstone)",
+   "provenance": [
+    "Provenance: original story episode, closing the full journey at the same station where it began. Every German word below is in Units 1-60, is a person's name, or is a placeholder (`{city}`, `{name}`, `{companion}`). `tools/check_unit_vocab.py` fails the build otherwise.",
+    "**Authoring rule:** Episode 1 reversed one last time. You receive in Episode 1; you give in Episode 60."
+   ],
+   "leaves": [
+    {
+     "index": 1,
+     "label": "Scene",
+     "title": "the greeter, again",
+     "blocks": [
+      {
+       "type": "table",
+       "header": [
+        "",
+        "German",
+        "English"
+       ],
+       "rows": [
+        [
+         "Newcomer",
+         "Entschuldigung, wo ist der Zug in die Stadt?",
+         "Excuse me, where is the train into the city?"
+        ],
+        [
+         "You",
+         "Willkommen in `{city}`! Der Zug ist auf Gleis drei, dort hinten. Eine Fahrkarte kostet zwölf Euro fünfzig.",
+         "Welcome to `{city}`! The train is at platform three, over there. A ticket costs twelve fifty."
+        ],
+        [
+         "Newcomer",
+         "Danke! Sprechen Sie langsam, bitte. Ich verstehe noch wenig.",
+         "Thanks! Please speak slowly. I still understand little."
+        ],
+        [
+         "CHOICE A",
+         "Gern geschehen. Ich zeige dir den Weg.",
+         "You’re welcome. I’ll show you the way."
+        ],
+        [
+         "CHOICE B",
+         "Gern geschehen. Komm, wir gehen zusammen.",
+         "You’re welcome. Come, we’ll go together."
+        ],
+        [
+         "You",
+         "[1] Gleich bist du da.",
+         "You’ll be there soon."
+        ],
+        [
+         "You",
+         "[2] Gleich sind wir da.",
+         "We’ll be there soon."
+        ],
+        [
+         "You, to `{companion}` nearby",
+         "Siehst du? Jetzt helfe ich.",
+         "You see? Now I’m the one helping."
+        ],
+        [
+         "`{companion}`",
+         "Ich sehe es. Willkommen zu Hause.",
+         "I see it. Welcome home."
+        ]
+       ],
+       "dialog": true
+      }
+     ]
+    },
+    {
+     "index": 2,
+     "label": "Shadow",
+     "title": "the reversed lines",
+     "blocks": [
+      {
+       "type": "table",
+       "header": [
+        "Line",
+        "English"
+       ],
+       "rows": [
+        [
+         "Wo ist der Zug in die Stadt?",
+         "Where is the train into the city?"
+        ],
+        [
+         "Willkommen in `{city}`!",
+         "Welcome to `{city}`!"
+        ],
+        [
+         "Auf Gleis drei, dort hinten.",
+         "At platform three, over there."
+        ],
+        [
+         "Sprechen Sie langsam, bitte.",
+         "Please speak slowly."
+        ],
+        [
+         "Ich zeige dir den Weg.",
+         "I’ll show you the way."
+        ],
+        [
+         "Jetzt helfe ich.",
+         "Now I’m helping."
+        ]
+       ],
+       "speakFirst": true
+      }
+     ]
+    },
+    {
+     "index": 3,
+     "label": "Respond",
+     "title": "full circle, home",
+     "blocks": [
+      {
+       "type": "table",
+       "header": [
+        "Heard",
+        "Model answer"
+       ],
+       "rows": [
+        [
+         "Wo ist der Zug in die Stadt?",
+         "Auf Gleis drei, dort hinten."
+        ],
+        [
+         "Sprechen Sie langsam, bitte?",
+         "Gern. Ich zeige dir den Weg."
+        ],
+        [
+         "Danke!",
+         "Gern geschehen."
+        ],
+        [
+         "Siehst du?",
+         "Ja. Jetzt helfe ich."
+        ]
+       ],
+       "maskLast": true
+      }
+     ]
+    },
+    {
+     "index": 4,
+     "label": "Notice",
+     "title": "nothing new",
+     "blocks": [
+      {
+       "type": "para",
+       "text": "**Capstone check:** every chunk from Episode 1 returns with a new owner, one last time."
+      },
+      {
+       "type": "table",
+       "header": [
+        "German",
+        "English"
+       ],
+       "rows": [
+        [
+         "Willkommen in `{city}`!",
+         "Welcome to `{city}`!"
+        ],
+        [
+         "Sprechen Sie langsam, bitte.",
+         "Please speak slowly."
+        ],
+        [
+         "Gleich bist du da.",
+         "You’ll be there soon."
+        ]
+       ]
+      },
+      {
+       "type": "para",
+       "text": "Grammar named in Notice leaves across the course now runs unaided. This episode adds none."
+      }
+     ]
+    },
+    {
+     "index": 5,
+     "label": "Drill",
+     "title": "the whole day, fast",
+     "blocks": [
+      {
+       "type": "para",
+       "text": "**5.1** Run the arrival routine in order: greet → platform → ticket price → slow speech → thanks."
+      },
+      {
+       "type": "para",
+       "text": "**5.2** Circle pairs:"
+      },
+      {
+       "type": "table",
+       "header": [
+        "Given",
+        "Answer"
+       ],
+       "rows": [
+        [
+         "die Ankunft",
+         "Ankunft"
+        ],
+        [
+         "die Reise",
+         "Reise"
+        ],
+        [
+         "das Zuhause",
+         "Zuhause"
+        ]
+       ],
+       "maskLast": true
+      }
+     ]
+    },
+    {
+     "index": 6,
+     "label": "Read",
+     "title": "full circle, home",
+     "blocks": [
+      {
+       "type": "table",
+       "header": [
+        "",
+        "German",
+        "English"
+       ],
+       "rows": [
+        [
+         "Newcomer",
+         "Wo ist der Zug in die Stadt?",
+         "Where is the train into the city?"
+        ],
+        [
+         "You",
+         "Auf Gleis drei, dort hinten.",
+         "At platform three, over there."
+        ],
+        [
+         "Newcomer",
+         "Sprechen Sie langsam, bitte.",
+         "Please speak slowly."
+        ],
+        [
+         "You",
+         "Ich zeige dir den Weg.",
+         "I’ll show you the way."
+        ]
+       ],
+       "dialog": true
+      },
+      {
+       "type": "quote",
+       "text": "{city}: Ankunft heute. Hilfe gefunden. Zuhause angekommen."
+      }
+     ]
+    },
+    {
+     "index": 7,
+     "label": "Write",
+     "title": "the welcome line",
+     "blocks": [
+      {
+       "type": "para",
+       "text": "**Copy:** `Willkommen in {city}!` · `Ich zeige dir den Weg.`"
+      },
+      {
+       "type": "para",
+       "text": "**From memory:** write your welcome without looking, then check."
+      },
+      {
+       "type": "quote",
+       "text": "Willkommen in {city}!",
+       "reveal": true
+      }
+     ]
+    },
+    {
+     "index": 8,
+     "label": "Live",
+     "title": "you are the greeter, home",
+     "blocks": [
+      {
+       "type": "para",
+       "text": "A new traveller stops you at the same station. Run the whole Episode 1 routine, unaided, in German."
+      },
+      {
+       "type": "quote",
+       "text": "[1] Entschuldigung, wo ist der Zug? → **Auf Gleis drei. Gern geschehen!**",
+       "reveal": true
+      },
+      {
+       "type": "quote",
+       "text": "[2] Entschuldigung, wo ist der Zug? → **Auf Gleis drei. Komm mit!**",
+       "reveal": true
+      },
+      {
+       "type": "list",
+       "ordered": true,
+       "items": [
+        "Wo ist der Zug? → **Auf Gleis drei.**",
+        "Was zeigst du dem Neuen? → **Den Weg.**"
+       ]
+      },
+      {
+       "type": "para",
+       "text": "Unit closes on 2 of 2. Journey complete at 60 of 60: estimated strong B1 speaker, near-B2 receptive. External exams remain external."
+      }
+     ]
+    }
+   ],
+   "vocabulary": [
+    {
+     "type": "para",
+     "text": "**Chunks**: wo ist der Zug in die Stadt? · Willkommen in `{city}`! · auf Gleis drei, dort hinten · eine Fahrkarte kostet zwölf Euro fünfzig · sprechen Sie langsam, bitte · ich verstehe noch wenig · ich zeige dir den Weg · gleich bist du da · jetzt helfe ich · willkommen zu Hause · `{name}` · `{companion}`"
+    },
+    {
+     "type": "para",
+     "text": "**Nouns**: die Ankunft, -¨e · die Reise, -n · der Weg, -e · das Zuhause, -s"
+    },
+    {
+     "type": "para",
+     "text": "**Verbs**: zeigen · helfen · sein · kosten · verstehen · kommen · ankommen (angekommen)"
+    },
+    {
+     "type": "para",
+     "text": "**Function words**: dort · hinten · noch · wenig · gleich · jetzt · zu Hause"
+    },
+    {
+     "type": "para",
+     "text": "**Reused from Episodes 1-59**: the complete arrival morning (Ep 1) · the greeter scene (Ep 48) · home words (Ep 3)"
+    },
+    {
+     "type": "para",
+     "text": "**Proper names:** placeholders resolve from your character creator choices."
+    }
+   ],
+   "limits": [
+    {
+     "type": "list",
+     "ordered": false,
+     "items": [
+      "**No new grammar.** Recombination only, by design.",
+      "**No certificate claim.** Coverage and can-dos are estimates; exams are external.",
+      "**No spoken exam.** Speaking here remains rehearsed aloud, unrecorded, unscored."
+     ]
+    }
+   ]
   }
  ]
 }
