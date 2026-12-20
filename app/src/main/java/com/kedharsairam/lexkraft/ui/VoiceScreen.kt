@@ -1,7 +1,6 @@
 package com.kedharsairam.lexkraft.ui
 
 import androidx.compose.foundation.background
-import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -34,9 +33,6 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.semantics.contentDescription
-import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -45,7 +41,6 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.kedharsairam.lexkraft.audio.MAIN_CAST
-import com.kedharsairam.lexkraft.audio.PACK_VOICES
 import com.kedharsairam.lexkraft.audio.Speaker
 import com.kedharsairam.lexkraft.ui.theme.LocalInstrument
 
@@ -59,10 +54,6 @@ fun VoiceScreen(
     onVoiceChange: (String) -> Unit,
     castAssignments: Map<String, String> = emptyMap(),
     onCastChange: (String, String?) -> Unit = { _, _ -> },
-    packEnabled: Boolean = false,
-    packCastAssignments: Map<String, String> = emptyMap(),
-    onPackCastChange: (String, String?) -> Unit = { _, _ -> },
-    onPackEnabledChange: (Boolean) -> Unit = {},
 ) {
     val t = LocalInstrument.current
     val setupContext = LocalContext.current
@@ -286,55 +277,6 @@ fun VoiceScreen(
             Spacer(Modifier.height(8.dp))
         }
 
-        SectionHeader("BUNDLED VOICES")
-        Column(
-            modifier = Modifier
-                .fillMaxWidth()
-                .clip(RoundedCornerShape(20.dp))
-                .background(t.card)
-                .border(1.dp, t.rule, RoundedCornerShape(20.dp))
-                .padding(horizontal = 16.dp, vertical = 14.dp),
-        ) {
-            Text(
-                text = "Bundled German voices (offline)",
-                color = t.ink,
-                fontSize = 15.sp,
-                fontWeight = FontWeight.SemiBold,
-            )
-            Text(
-                text = if (speaker.packReady) {
-                    "Ready on this device. Thorsten and Kerstin ship inside the app; no Google services or network needed."
-                } else {
-                    "Loading bundled voices. System voices stay available as fallback."
-                },
-                color = t.inkMuted,
-                fontSize = 13.sp,
-                lineHeight = 18.sp,
-                modifier = Modifier.padding(top = 4.dp),
-            )
-            Spacer(Modifier.height(10.dp))
-            Box(
-                modifier = Modifier
-                    .heightIn(min = 44.dp)
-                    .semantics { contentDescription = "Use bundled voices" }
-                    .clip(RoundedCornerShape(999.dp))
-                    .background(if (packEnabled) t.accent1 else t.card)
-                    .border(1.dp, if (packEnabled) t.accent1 else t.rule, RoundedCornerShape(999.dp))
-                    .selectable(selected = packEnabled, role = Role.Switch) {
-                        onPackEnabledChange(!packEnabled)
-                    }
-                    .padding(horizontal = 16.dp, vertical = 10.dp),
-            ) {
-                Text(
-                    text = if (packEnabled) "Bundled voices: On" else "Bundled voices: Off",
-                    color = if (packEnabled) t.paper else t.ink,
-                    fontSize = 13.sp,
-                    fontWeight = FontWeight.Bold,
-                )
-            }
-        }
-        Spacer(Modifier.height(8.dp))
-
         SectionHeader("CHARACTER VOICES")
         Text(
             text = "Give each story voice its own installed voice. A role without a chosen voice keeps the voice above at a gentle pitch of its own. In scenes the voice switches line by line, never blindly across speakers.",
@@ -346,8 +288,6 @@ fun VoiceScreen(
         MAIN_CAST.forEach { role ->
             val assignedName = castAssignments[role.key]
             val assignedVoice = speaker.voices.firstOrNull { it.name == assignedName }
-            val packAssignedId = packCastAssignments[role.key]
-            val packAssignedDisplay = PACK_VOICES.firstOrNull { it.id == packAssignedId }?.display
             var expanded by remember(role.key) { mutableStateOf(false) }
             Column(
                 modifier = Modifier
@@ -370,11 +310,10 @@ fun VoiceScreen(
                             fontWeight = FontWeight.SemiBold,
                         )
                         Text(
-                            text = when {
-                                packEnabled && packAssignedDisplay != null -> packAssignedDisplay
-                                packEnabled -> "Bundled auto"
-                                assignedVoice != null -> voiceTitle(assignedVoice)
-                                else -> "Auto pitch"
+                            text = if (assignedVoice != null) {
+                                voiceTitle(assignedVoice)
+                            } else {
+                                "Auto pitch"
                             },
                             color = t.inkMuted,
                             fontSize = 12.sp,
@@ -394,55 +333,33 @@ fun VoiceScreen(
                 }
                 if (expanded) {
                     Spacer(Modifier.height(10.dp))
-                    if (packEnabled) {
+                    CastChoiceRow(
+                        label = "Auto pitch",
+                        selected = assignedName == null,
+                    ) {
+                        onCastChange(role.key, null)
+                        expanded = false
+                        speaker.speakAs(role.key, role.sample)
+                    }
+                    speaker.voices.forEach { voice ->
+                        Spacer(Modifier.height(6.dp))
                         CastChoiceRow(
-                            label = "Auto (role default)",
-                            selected = packAssignedId == null,
+                            label = voiceTitle(voice),
+                            selected = assignedName == voice.name,
                         ) {
-                            onPackCastChange(role.key, null)
+                            onCastChange(role.key, voice.name)
                             expanded = false
                             speaker.speakAs(role.key, role.sample)
                         }
-                        PACK_VOICES.forEach { packVoice ->
-                            Spacer(Modifier.height(6.dp))
-                            CastChoiceRow(
-                                label = packVoice.display,
-                                selected = packAssignedId == packVoice.id,
-                            ) {
-                                onPackCastChange(role.key, packVoice.id)
-                                expanded = false
-                                speaker.speakAs(role.key, role.sample)
-                            }
-                        }
-                    } else {
-                        CastChoiceRow(
-                            label = "Auto pitch",
-                            selected = assignedName == null,
-                        ) {
-                            onCastChange(role.key, null)
-                            expanded = false
-                            speaker.speakAs(role.key, role.sample)
-                        }
-                        speaker.voices.forEach { voice ->
-                            Spacer(Modifier.height(6.dp))
-                            CastChoiceRow(
-                                label = voiceTitle(voice),
-                                selected = assignedName == voice.name,
-                            ) {
-                                onCastChange(role.key, voice.name)
-                                expanded = false
-                                speaker.speakAs(role.key, role.sample)
-                            }
-                        }
-                        if (speaker.voices.isEmpty()) {
-                            Spacer(Modifier.height(6.dp))
-                            Text(
-                                text = "No German voices installed yet. Use the guided setup above.",
-                                color = t.inkMuted,
-                                fontSize = 12.5.sp,
-                                lineHeight = 17.sp,
-                            )
-                        }
+                    }
+                    if (speaker.voices.isEmpty()) {
+                        Spacer(Modifier.height(6.dp))
+                        Text(
+                            text = "No German voices installed yet. Use the guided setup above.",
+                            color = t.inkMuted,
+                            fontSize = 12.5.sp,
+                            lineHeight = 17.sp,
+                        )
                     }
                 }
             }

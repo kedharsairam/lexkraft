@@ -25,30 +25,6 @@ class VoiceStore internal constructor(private val prefs: SharedPreferences) {
 
     fun loadVoiceName(): String? = prefs.getString(KEY_VOICE, null)
 
-    fun loadPackEnabled(): Boolean = prefs.getBoolean(KEY_PACK_ENABLED, true)
-
-    fun loadPackCast(): Map<String, String> = prefs.all.entries.mapNotNull { (key, value) ->
-        if (key.startsWith(KEY_PACKCAST_PREFIX) && value is String) {
-            key.removePrefix(KEY_PACKCAST_PREFIX) to value
-        } else {
-            null
-        }
-    }.toMap()
-
-    @SuppressLint("ApplySharedPref")
-    fun savePackCast(key: String, voiceId: String?) {
-        val editor = prefs.edit()
-        if (voiceId == null) editor.remove(KEY_PACKCAST_PREFIX + key)
-        else editor.putString(KEY_PACKCAST_PREFIX + key, voiceId)
-        editor.commit()
-    }
-
-    @SuppressLint("ApplySharedPref")
-    fun savePackEnabled(on: Boolean) {
-        prefs.edit().putBoolean(KEY_PACK_ENABLED, on).commit()
-    }
-
-    @SuppressLint("ApplySharedPref")
 
     fun saveVoiceName(name: String?) {
         val editor = prefs.edit()
@@ -73,7 +49,5 @@ class VoiceStore internal constructor(private val prefs: SharedPreferences) {
         const val KEY_RATE = "speech_rate"
         const val KEY_VOICE = "voice_name"
         const val KEY_CAST_PREFIX = "cast_"
-        const val KEY_PACKCAST_PREFIX = "packcast_"
-        const val KEY_PACK_ENABLED = "pack_enabled"
     }
 }

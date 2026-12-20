@@ -1,9 +1,0 @@
-Bundled voice pack (offline, no network, no Google services):
-- Voice model: de_DE-thorsten-medium (Piper), converted for sherpa-onnx.
-  Source repo: csukuangfj/vits-piper-de_DE-thorsten-medium (Hugging Face).
-  Training dataset license: CC0 (Thorsten-Voice), rdh base CC0.
-- Runtime: sherpa-onnx 1.12.28 AAR (last 1.x, native eSpeak data-dir support) (Apache-2.0), k2-fsa/sherpa-onnx.
-- Phonemizer data: espeak-ng-data subset (German dictionary and phoneme
-  tables) from the same sherpa-onnx model repo; eSpeak NG is GPL-3.0.
-  Corresponding source: https://github.com/espeak-ng/espeak-ng
-Keeping this file in the APK preserves attribution inside the app.

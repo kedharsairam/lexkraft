@@ -1,10 +1,6 @@
 package com.kedharsairam.lexkraft.audio
 
 import android.content.Context
-import android.media.AudioAttributes
-import android.util.Log
-import android.media.AudioFormat
-import android.media.AudioTrack
 import android.os.Handler
 import android.os.Looper
 import android.speech.tts.TextToSpeech
@@ -15,7 +11,6 @@ import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import java.util.Locale
-import java.util.concurrent.Executors
 
 /** One recurring story role that can carry its own voice. */
 data class CastRole(val key: String, val display: String, val sample: String)
@@ -79,26 +74,6 @@ class Speaker(
         castAssignments = assignments
     }
 
-    /** Per-role bundled-pack voice choices, keyed like castAssignments. */
-    var packCastAssignments by mutableStateOf<Map<String, String>>(emptyMap())
-        private set
-
-    fun loadPackCast(assignments: Map<String, String>) {
-        packCastAssignments = assignments
-    }
-
-    /** Default pack voices for protagonist and companion. */
-    var packYouVoice: String = VoicePack.DEFAULT_VOICE
-        private set
-
-    var packCompanionVoice: String = VoicePack.DEFAULT_VOICE
-        private set
-
-    fun loadPackDefaults(youVoice: String, companionVoice: String) {
-        packYouVoice = youVoice
-        packCompanionVoice = companionVoice
-    }
-
     /** The companion's story name, set by the owner from the creator profile. */
     var companionName: String? = null
         private set
@@ -120,64 +95,27 @@ class Speaker(
 
     private val mainHandler = Handler(Looper.getMainLooper())
 
-    /**
-     * Bundled offline voice (sherpa-onnx + Piper German, in APK
-     * assets). When enabled and loaded, speech plays through it
-     * with no system TTS involved; otherwise the system engine
-     * path below runs unchanged.
-     */
-    val voicePack: VoicePack = VoicePack(context.applicationContext)
-
-    var packReady by mutableStateOf(false)
-        private set
-
-    var packEnabled by mutableStateOf(true)
-        private set
-
-    fun applyPackEnabled(on: Boolean) {
-        packEnabled = on
-        if (on) ensurePackAsync()
-    }
-
-    private val packExecutor = Executors.newSingleThreadExecutor()
-    private val packLock = Any()
-    private var packToken = 0
-    private var packTrack: AudioTrack? = null
-
-    private fun ensurePackAsync() {
-        packExecutor.execute {
-            if (voicePack.ensure() != null) {
-                packReady = true
-                if (status == Status.Unavailable) status = Status.Ready
-            }
-        }
-    }
-
-    // If no engine answers at all (missing/disabled TTS service), the
-    // init callback may never fire. Time out into Unavailable after 8s
-    // so the UI can explain itself instead of staying silently queued.
     private val initTimeout = Runnable {
-        if (status == Status.Initialising && !packReady) status = if (packReady) Status.Ready else Status.Unavailable
+        if (status == Status.Initialising) status = Status.Unavailable
     }
 
     init {
         tts = TextToSpeech(context.applicationContext) { code -> onInit(code) }
         engineName = runCatching { tts?.defaultEngine }.getOrNull()
         mainHandler.postDelayed(initTimeout, 8_000)
-        ensurePackAsync()
     }
 
     private fun onInit(code: Int) {
         mainHandler.removeCallbacks(initTimeout)
         val engine = tts ?: return
         if (code != TextToSpeech.SUCCESS) {
-            status = if (packReady) Status.Ready else Status.Unavailable
+            status = Status.Unavailable
             return
         }
         engineName = runCatching { engine.defaultEngine }.getOrNull()
         val result = engine.setLanguage(Locale.forLanguageTag(bcp47))
         if (result == TextToSpeech.LANG_MISSING_DATA || result == TextToSpeech.LANG_NOT_SUPPORTED) {
-            status = if (packReady) Status.Ready else Status.Unavailable
+            status = Status.Unavailable
             return
         }
         // Usable voices for this locale are what matter. Some engines
@@ -192,7 +130,7 @@ class Speaker(
             ?.sortedWith(compareBy<Voice> { it.isNetworkConnectionRequired }.thenBy { it.name })
             ?: emptyList()
         if (voices.isEmpty()) {
-            status = if (packReady) Status.Ready else Status.Unavailable
+            status = Status.Unavailable
             return
         }
         engine.setSpeechRate(rate)
@@ -275,16 +213,8 @@ class Speaker(
 
     /** Speak as a story character; the voice switches per line. */
     fun speakAs(speakerLabel: String?, text: String, queue: Boolean = false, utteranceId: String? = null) {
-        val id = utteranceId ?: "lexkraft-${utteranceSeq++}"
-        if (packEnabled) {
-            enqueuePack(speakerLabel, text, queue, id)
-            return
-        }
-        speakSystem(speakerLabel, text, queue, id)
-    }
-
-    private fun speakSystem(speakerLabel: String?, text: String, queue: Boolean, id: String) {
         val engine = tts ?: return
+        val id = utteranceId ?: "lexkraft-${utteranceSeq++}"
         when (status) {
             Status.Ready -> {
                 applyCastFor(speakerLabel)
@@ -300,107 +230,13 @@ class Speaker(
         }
     }
 
-    private fun enqueuePack(label: String?, text: String, queue: Boolean, id: String) {
-        val token = synchronized(packLock) {
-            if (!queue) {
-                packToken++
-                runCatching { packTrack?.stop() }
-            }
-            packToken
-        }
-        packExecutor.execute { playPack(label, text, id, token) }
-    }
-
-    private fun playPack(label: String?, text: String, id: String, token: Int) {
-        Log.d("LexVoicePack", "playPack start id=$id label=$label text=${text.take(40)}")
-        fun cancelled(): Boolean = synchronized(packLock) { token != packToken }
-        val castKey = label?.let { keyForLabel(it) }
-        val packVoice = castKey?.let { packCastAssignments[it] }
-            ?: when (castKey) {
-                "You" -> packYouVoice
-                "Companion" -> packCompanionVoice
-                else -> VoicePack.DEFAULT_VOICE
-            }
-        val engine = voicePack.ensure(packVoice)
-        if (engine == null) {
-            mainHandler.post { speakSystem(label, text, false, id) }
-            return
-        }
-        packReady = true
-        if (status == Status.Unavailable) status = Status.Ready
-        if (cancelled()) return
-        // One bundled voice carries every role; cast character comes
-        // from the gentle per-role pitch, expressed as speed here.
-        val key = label?.let { keyForLabel(it) }
-        val speed = (rate * (key?.let { pitchForKey(it) } ?: 1f)).coerceIn(0.5f, 2.0f)
-        val pcm = voicePack.synthesizePcm(cleanSpeech(text), speed, packVoice)
-        Log.d("LexVoicePack", "synthesized bytes=${pcm?.size} speed=$speed voice=$packVoice cancelled=${cancelled()}")
-        if (pcm == null) {
-            mainHandler.post { speakSystem(label, text, false, id) }
-            return
-        }
-        if (cancelled()) return
-        mainHandler.post { utteranceListener?.invoke(id, true) }
-        val track = AudioTrack.Builder()
-            .setAudioAttributes(
-                AudioAttributes.Builder()
-                    .setUsage(AudioAttributes.USAGE_MEDIA)
-                    .setContentType(AudioAttributes.CONTENT_TYPE_SPEECH)
-                    .build()
-            )
-            .setAudioFormat(
-                AudioFormat.Builder()
-                    .setEncoding(AudioFormat.ENCODING_PCM_16BIT)
-                    .setSampleRate(voicePack.sampleRate(packVoice))
-                    .setChannelMask(AudioFormat.CHANNEL_OUT_MONO)
-                    .build()
-            )
-            .setBufferSizeInBytes(maxOf(pcm.size, AudioTrack.getMinBufferSize(
-                voicePack.sampleRate(packVoice), AudioFormat.CHANNEL_OUT_MONO, AudioFormat.ENCODING_PCM_16BIT
-            )))
-            .setTransferMode(AudioTrack.MODE_STATIC)
-            .build()
-        synchronized(packLock) { packTrack = track }
-        try {
-            // MODE_STATIC holds the whole utterance; write first,
-            // then play and wait for the head to drain. (Streaming
-            // into an oversized buffer and releasing at once would
-            // discard the buffered audio before it sounds.)
-            track.write(pcm, 0, pcm.size)
-            track.play()
-            val totalFrames = pcm.size / 2
-            while (!cancelled() && track.playbackHeadPosition < totalFrames) {
-                Thread.sleep(50)
-            }
-        } catch (e: Exception) {
-            // Playback interruption is a normal stop/flush path.
-        } finally {
-            runCatching { track.stop() }
-            runCatching { track.release() }
-            synchronized(packLock) { if (packTrack === track) packTrack = null }
-        }
-        if (!cancelled()) {
-            mainHandler.post { utteranceListener?.invoke(id, false) }
-        }
-    }
-
     fun stop() {
         tts?.stop()
-        synchronized(packLock) {
-            packToken++
-            runCatching { packTrack?.stop() }
-        }
     }
 
     fun shutdown() {
         mainHandler.removeCallbacks(initTimeout)
         pending.clear()
-        synchronized(packLock) {
-            packToken++
-            runCatching { packTrack?.stop() }
-        }
-        packExecutor.shutdownNow()
-        voicePack.release()
         tts?.stop()
         tts?.shutdown()
         tts = null
