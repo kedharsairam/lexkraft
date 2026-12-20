@@ -14,6 +14,9 @@ a placeholder (`{city}`, `{name}`, `{companion}`). `tools/check_unit_vocab.py` f
 | | German | English |
 |---|---|---|
 | `{companion}`, over breakfast | Hast du die Nachrichten gelesen? | Have you read the news? |
+| `{companion}` | [DE] Die ARD berichtet auch. | ARD reports too (Germany). |
+| `{companion}` | [AT] Der ORF berichtet auch. | ORF reports too (Austria). |
+| `{companion}` | [CH] Das SRF berichtet auch. | SRF reports too (Switzerland). |
 | You | Nur die Schlagzeilen. Es heißt, der Zugverkehr streikt morgen. | Only the headlines. They say the trains strike tomorrow. |
 | `{companion}` | Oh nein, schon wieder? Dann fahren wir mit dem Bus zur Arbeit. | Oh no, again? Then we’ll take the bus to work. |
 | You | Ja. Ich habe schon gegessen, wir haben Zeit. | Yes. I’ve already eaten; we have time. |
@@ -125,10 +128,10 @@ es heißt, der Zugverkehr streikt morgen · dann fahren wir mit dem Bus ·
 ich habe schon gegessen · wir haben Zeit · morgen bewölkt, acht Grad ·
 kein Regen · `{city}` · `{name}` · `{companion}`
 
-**Nouns**: die Nachrichten, · die Schlagzeilen, · das Wetter, - · der Bus, -e · die Zeitung, -en · der Sport, -s ·
+**Nouns**: die Nachrichten, · die Schlagzeilen, · das Wetter, - · der Bus, -e · die Zeitung, -en · der Sport, -s · die ARD, -s · der ORF, -s · das SRF, -s
 der Zugverkehr, - · der Ersatz, -e · der Grad, -e · die Schlagzeile, -n
 
-**Verbs**: lesen · streiken · fahren · essen · haben · regnen
+**Verbs**: lesen · streiken · fahren · essen · haben · regnen · berichten (berichtet)
 
 **Preposition**: statt
 

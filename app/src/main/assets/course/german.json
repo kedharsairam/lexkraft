@@ -9141,6 +9141,21 @@
          "No problem. Tomorrow I’ll show you the way."
         ],
         [
+         "`{companion}`",
+         "[DE] Die Süddeutsche Zeitung ist hier.",
+         "The Süddeutsche Zeitung is here (Germany)."
+        ],
+        [
+         "`{companion}`",
+         "[AT] Der Standard ist hier.",
+         "Der Standard is here (Austria)."
+        ],
+        [
+         "`{companion}`",
+         "[CH] Die Neue Zürcher Zeitung ist hier.",
+         "The Neue Zürcher Zeitung is here (Switzerland)."
+        ],
+        [
          "You",
          "Am Sonntag lese ich die Zeitung und höre Musik.",
          "On Sunday I read the newspaper and listen to music."
@@ -9410,7 +9425,7 @@
     },
     {
      "type": "para",
-     "text": "**Nouns**: die Woche, -n · der Montag, -e · der Freitag, -e · die Arbeit, -en · die Ruhe, - · der Arbeitstag, -e · die Umzugshilfe, -n · der Weg, -e · die Zeitung, -en · die Musik, -en"
+     "text": "**Nouns**: die Woche, -n · der Montag, -e · der Freitag, -e · die Arbeit, -en · die Ruhe, - · der Arbeitstag, -e · die Umzugshilfe, -n · der Weg, -e · die Süddeutsche Zeitung, -en · der Standard, -s · die Neue Zürcher Zeitung, -en die Zeitung, -en · die Musik, -en"
     },
     {
      "type": "para",
@@ -12613,6 +12628,21 @@
          "Have you read the news?"
         ],
         [
+         "`{companion}`",
+         "[DE] Die ARD berichtet auch.",
+         "ARD reports too (Germany)."
+        ],
+        [
+         "`{companion}`",
+         "[AT] Der ORF berichtet auch.",
+         "ORF reports too (Austria)."
+        ],
+        [
+         "`{companion}`",
+         "[CH] Das SRF berichtet auch.",
+         "SRF reports too (Switzerland)."
+        ],
+        [
          "You",
          "Nur die Schlagzeilen. Es heißt, der Zugverkehr streikt morgen.",
          "Only the headlines. They say the trains strike tomorrow."
@@ -12921,11 +12951,11 @@
     },
     {
      "type": "para",
-     "text": "**Nouns**: die Nachrichten, · die Schlagzeilen, · das Wetter, - · der Bus, -e · die Zeitung, -en · der Sport, -s · der Zugverkehr, - · der Ersatz, -e · der Grad, -e · die Schlagzeile, -n"
+     "text": "**Nouns**: die Nachrichten, · die Schlagzeilen, · das Wetter, - · der Bus, -e · die Zeitung, -en · der Sport, -s · die ARD, -s · der ORF, -s · das SRF, -s der Zugverkehr, - · der Ersatz, -e · der Grad, -e · die Schlagzeile, -n"
     },
     {
      "type": "para",
-     "text": "**Verbs**: lesen · streiken · fahren · essen · haben · regnen"
+     "text": "**Verbs**: lesen · streiken · fahren · essen · haben · regnen · berichten (berichtet)"
     },
     {
      "type": "para",

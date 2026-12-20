@@ -22,6 +22,9 @@ person's name, or is a placeholder (`{city}`, `{name}`, `{companion}`).
 | CHOICE B | Ein bisschen nervös, noch nicht bereit. | A bit nervous, not ready yet. |
 | `{companion}` | [1] Das ist normal. Morgen zeige ich dir den Weg. | That’s normal. Tomorrow I’ll show you the way. |
 | `{companion}` | [2] Kein Problem. Morgen zeige ich dir den Weg. | No problem. Tomorrow I’ll show you the way. |
+| `{companion}` | [DE] Die Süddeutsche Zeitung ist hier. | The Süddeutsche Zeitung is here (Germany). |
+| `{companion}` | [AT] Der Standard ist hier. | Der Standard is here (Austria). |
+| `{companion}` | [CH] Die Neue Zürcher Zeitung ist hier. | The Neue Zürcher Zeitung is here (Switzerland). |
 | You | Am Sonntag lese ich die Zeitung und höre Musik. | On Sunday I read the newspaper and listen to music. |
 | `{companion}` | Das ist Ruhe pur. | That is pure rest. |
 
@@ -124,7 +127,7 @@ dann war ich einkaufen · am Freitag habe ich beim Umzug geholfen ·
 nächste Woche fängt die Arbeit an · klingt nach einem echten Start ·
 ein bisschen nervös, aber bereit · `{city}` · `{name}` · `{companion}`
 
-**Nouns**: die Woche, -n · der Montag, -e · der Freitag, -e · die Arbeit, -en · die Ruhe, - · der Arbeitstag, -e · die Umzugshilfe, -n · der Weg, -e ·
+**Nouns**: die Woche, -n · der Montag, -e · der Freitag, -e · die Arbeit, -en · die Ruhe, - · der Arbeitstag, -e · die Umzugshilfe, -n · der Weg, -e · die Süddeutsche Zeitung, -en · der Standard, -s · die Neue Zürcher Zeitung, -en
 die Zeitung, -en · die Musik, -en
 
 **Adjective**: normal
