@@ -29,7 +29,10 @@ a placeholder (`{city}`, `{name}`, `{companion}`). `tools/check_unit_vocab.py` f
 | Pharmacist | Und die Augen? Die Ohren? | And your eyes? Your ears? |
 | You | Die Augen sind gut. Die Ohren auch. | My eyes are fine. My ears too. |
 | Pharmacist | Und der Zahn? | And the tooth? |
-| You | Der Zahn tut nicht weh. | My tooth doesn’t hurt. |
+| CHOICE A | Der Zahn tut nicht weh. | My tooth doesn’t hurt. |
+| CHOICE B | Ja, der Zahn tut weh. | Yes, my tooth hurts. |
+| Pharmacist | [1] Gut. Viel trinken! | Good. Drink plenty! |
+| Pharmacist | [2] Gut. Dann bitte zum Zahnarzt. | Good. Then please to the dentist. |
 
 ---
 
@@ -125,7 +128,7 @@ Unit closes on 2 of 2. Settling In continues with the phone contract.
 kein Fieber · nur der Hals tut weh · dreimal täglich, nach dem Essen ·
 viel trinken · gute Besserung! · `{city}` · `{name}` · `{companion}`
 
-**Nouns**: die Apotheke, -n · die Tabletten, · das Fieber, - · der Husten, - · der Kopf, ¨-e ·
+**Nouns**: die Apotheke, -n · die Tabletten, · das Fieber, - · der Husten, - · der Kopf, ¨-e · der Zahnarzt, ¨-e
 der Bauch, ¨-e · das Auge, -n · das Ohr, -en · der Zahn, ¨-e · die Schulter, -n · der Arm, -e
 die Halsschmerzen, · die Bauchschmerzen, · die Packung, -en
 

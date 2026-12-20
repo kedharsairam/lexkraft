@@ -2630,7 +2630,12 @@
       },
       {
        "type": "quote",
-       "text": "Geschafft! → **Jetzt bin ich offiziell hier.**",
+       "text": "[1] Geschafft! → **Jetzt bin ich offiziell hier.**",
+       "reveal": true
+      },
+      {
+       "type": "quote",
+       "text": "[2] Geschafft! → **Jetzt bin ich offiziell hier. Danke!**",
        "reveal": true
       },
       {
@@ -4373,9 +4378,24 @@
          "And the tooth?"
         ],
         [
-         "You",
+         "CHOICE A",
          "Der Zahn tut nicht weh.",
          "My tooth doesn’t hurt."
+        ],
+        [
+         "CHOICE B",
+         "Ja, der Zahn tut weh.",
+         "Yes, my tooth hurts."
+        ],
+        [
+         "Pharmacist",
+         "[1] Gut. Viel trinken!",
+         "Good. Drink plenty!"
+        ],
+        [
+         "Pharmacist",
+         "[2] Gut. Dann bitte zum Zahnarzt.",
+         "Good. Then please to the dentist."
         ]
        ],
        "dialog": true
@@ -4622,7 +4642,7 @@
     },
     {
      "type": "para",
-     "text": "**Nouns**: die Apotheke, -n · die Tabletten, · das Fieber, - · der Husten, - · der Kopf, ¨-e · der Bauch, ¨-e · das Auge, -n · das Ohr, -en · der Zahn, ¨-e · die Schulter, -n · der Arm, -e die Halsschmerzen, · die Bauchschmerzen, · die Packung, -en"
+     "text": "**Nouns**: die Apotheke, -n · die Tabletten, · das Fieber, - · der Husten, - · der Kopf, ¨-e · der Zahnarzt, ¨-e der Bauch, ¨-e · das Auge, -n · das Ohr, -en · der Zahn, ¨-e · die Schulter, -n · der Arm, -e die Halsschmerzen, · die Bauchschmerzen, · die Packung, -en"
     },
     {
      "type": "para",

@@ -115,7 +115,9 @@ Shadow until the clerk exchange runs without reading.
 
 Outside, {companion} grins. Answer in one line.
 
-> Geschafft! → **Jetzt bin ich offiziell hier.**
+> [1] Geschafft! → **Jetzt bin ich offiziell hier.**
+
+> [2] Geschafft! → **Jetzt bin ich offiziell hier. Danke!**
 
 1. Wo meldest du dich an? → **Im Büro.**
 2. Ist das kostenlos? → **Ja.**
