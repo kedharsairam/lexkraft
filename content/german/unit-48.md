@@ -106,7 +106,9 @@ Grammar named in Notice leaves across the course now runs unaided. This episode 
 
 A second traveller approaches. Run the whole Episode 1 routine, unaided, in German.
 
-> Entschuldigung, wo ist der Zug? → **Auf Gleis drei. Gern geschehen!**
+> [1] Entschuldigung, wo ist der Zug? → **Auf Gleis drei. Gern geschehen!**
+
+> [2] Entschuldigung, wo ist der Zug? → **Auf Gleis drei. Komm mit!**
 
 1. Wo ist der Zug? → **Auf Gleis drei.**
 2. Was zeigst du dem Neuen? → **Den Weg.**

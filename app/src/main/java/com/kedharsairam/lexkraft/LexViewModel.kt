@@ -50,6 +50,14 @@ class LexViewModel(application: Application) : AndroidViewModel(application) {
 
     val creatorDone: Boolean get() = creatorProfile != null
 
+    /** DE, AT or CH from the creator city (legacy English names included). */
+    val countryCode: String
+        get() = when (creatorProfile?.city) {
+            "Wien", "Vienna" -> "AT"
+            "Zürich", "Zurich" -> "CH"
+            else -> "DE"
+        }
+
     var paletteId by mutableStateOf(paletteStore.load())
         private set
 

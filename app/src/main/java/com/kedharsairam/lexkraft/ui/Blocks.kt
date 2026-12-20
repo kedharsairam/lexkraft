@@ -134,6 +134,8 @@ fun BlockColumn(
     choices: Map<String, Int> = emptyMap(),
     choiceScope: String = "",
     onChoiceMade: (String, Int) -> Unit = { _, _ -> },
+    countryCode: String = "DE",
+    unitId: String = "",
 ) {
     Column(modifier) {
         blocks.forEach { block ->
@@ -148,8 +150,19 @@ fun BlockColumn(
                         }
                     }
                 }
-                is TableBlock -> TableView(block, speaker, wordMeanings, choices, choiceScope, onChoiceMade)
-                is QuoteBlock -> QuoteView(block, speaker, passageTitle)
+                is TableBlock -> TableView(block, speaker, wordMeanings, choices, choiceScope, onChoiceMade, countryCode)
+                is QuoteBlock -> {
+                    // Cross-leaf memory: a [1]/[2] quote belongs to the
+                    // choice made in this unit's Scene leaf (leaf 1).
+                    val quoteBranch = numericBranch(block.text)
+                    val sceneChoice = if (unitId.isNotBlank()) choices["$unitId-leaf1"] else null
+                    if (quoteBranch == null || unitId.isBlank() || sceneChoice == quoteBranch) {
+                        val stripped = block.copy(
+                            text = block.text.replace(Regex("^\\[\\d+\\]\\s*"), ""),
+                        )
+                        QuoteView(stripped, speaker, passageTitle)
+                    }
+                }
                 is ListBlock -> ListView(block)
             }
         }

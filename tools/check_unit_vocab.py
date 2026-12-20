@@ -250,6 +250,8 @@ def _unused(path: Path) -> list[str]:
 def tokens(strings: list[str]) -> set[str]:
     found = set()
     for s in strings:
+        # Branch tags ([1], [DE], [AT], [CH]) are engine markers, not German.
+        s = re.sub(r"^\s*\[(?:\d+|DE|AT|CH)\]\s*", "", s)
         s = re.sub(r"\*\([^)]*\)\*", "", s).replace("*", "")
         for t in re.findall(r"[A-Za-zÄÖÜäöüß]{2,}", s):
             found.add(t.lower())

@@ -181,6 +181,7 @@ fun UnitScreen(
     speaker: Speaker,
     choices: Map<String, Int> = emptyMap(),
     onChoiceMade: (String, Int) -> Unit = { _, _ -> },
+    countryCode: String = "DE",
 ) {
     val t = LocalInstrument.current
 
@@ -339,7 +340,7 @@ fun UnitScreen(
                     modifier = Modifier.padding(top = 4.dp, bottom = 14.dp),
                 )
 
-                BlockColumn(blocks = leaf.blocks, speaker = speaker, ruledAfter = leaf.label == "Write", passageTitle = leaf.title, wordMeanings = wordMeanings, choices = choices, choiceScope = "${unit.id}-leaf$leafIndex", onChoiceMade = onChoiceMade)
+                BlockColumn(blocks = leaf.blocks, speaker = speaker, ruledAfter = leaf.label == "Write", passageTitle = leaf.title, wordMeanings = wordMeanings, choices = choices, choiceScope = "${unit.id}-leaf$leafIndex", onChoiceMade = onChoiceMade, countryCode = countryCode, unitId = unit.id)
 
                 if (leafIndex == unit.leaves.size) {
                     Spacer(Modifier.height(8.dp))

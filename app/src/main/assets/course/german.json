@@ -2240,6 +2240,21 @@
          "Of course. Do you have your passport and the confirmation from your landlord with you?"
         ],
         [
+         "Clerk",
+         "[DE] Hier ist Ihre Wohnungsgeberbestätigung.",
+         "Here is your landlord confirmation (Germany)."
+        ],
+        [
+         "Clerk",
+         "[AT] Hier ist Ihr Meldezettel.",
+         "Here is your registration slip (Austria)."
+        ],
+        [
+         "Clerk",
+         "[CH] Hier ist Ihre Bestätigung aus der Einwohnerkontrolle.",
+         "Here is your confirmation from the residents’ control office (Switzerland)."
+        ],
+        [
          "You",
          "Ja, hier. Und das Formular ist schon ausgefüllt.",
          "Yes, here. And the form is already filled in."
@@ -2546,7 +2561,7 @@
     },
     {
      "type": "para",
-     "text": "**Nouns**: der Pass, ¨-e · die Bestätigung, -en · der Vermieter, - · das Formular, -e · die Adresse, -n · das Büro, -s · die Anmeldung, -en · das Bezirksamt, ¨-er · die Einwohnerkontrolle, -n"
+     "text": "**Nouns**: der Pass, ¨-e · die Bestätigung, -en · der Vermieter, - · das Formular, -e · die Adresse, -n · das Büro, -s · die Anmeldung, -en · das Bezirksamt, ¨-er · die Einwohnerkontrolle, -n · die Wohnungsgeberbestätigung, -en · der Meldezettel, -"
     },
     {
      "type": "para",
@@ -17721,7 +17736,12 @@
       },
       {
        "type": "quote",
-       "text": "Entschuldigung, wo ist der Zug? → **Auf Gleis drei. Gern geschehen!**",
+       "text": "[1] Entschuldigung, wo ist der Zug? → **Auf Gleis drei. Gern geschehen!**",
+       "reveal": true
+      },
+      {
+       "type": "quote",
+       "text": "[2] Entschuldigung, wo ist der Zug? → **Auf Gleis drei. Komm mit!**",
        "reveal": true
       },
       {

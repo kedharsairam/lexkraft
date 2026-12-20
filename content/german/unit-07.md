@@ -17,6 +17,9 @@ is a person's name, or is a placeholder (`{city}`, `{name}`, `{companion}`).
 |---|---|---|
 | You | Guten Morgen. Ich möchte mich anmelden. | Good morning. I’d like to register. |
 | Clerk | Gern. Haben Sie Ihren Pass und die Bestätigung von Ihrem Vermieter dabei? | Of course. Do you have your passport and the confirmation from your landlord with you? |
+| Clerk | [DE] Hier ist Ihre Wohnungsgeberbestätigung. | Here is your landlord confirmation (Germany). |
+| Clerk | [AT] Hier ist Ihr Meldezettel. | Here is your registration slip (Austria). |
+| Clerk | [CH] Hier ist Ihre Bestätigung aus der Einwohnerkontrolle. | Here is your confirmation from the residents’ control office (Switzerland). |
 | You | Ja, hier. Und das Formular ist schon ausgefüllt. | Yes, here. And the form is already filled in. |
 | Clerk | Sehr gut. Ihre Adresse ist jetzt registriert. | Very good. Your address is registered now. |
 | You | Muss ich noch etwas bezahlen? | Do I still have to pay anything? |
@@ -129,7 +132,7 @@ jetzt bist du offiziell hier · `{city}` · `{name}` · `{companion}`
 
 **Nouns**: der Pass, ¨-e · die Bestätigung, -en · der Vermieter, - · das Formular, -e ·
 die Adresse, -n · das Büro, -s · die Anmeldung, -en · das Bezirksamt, ¨-er ·
-die Einwohnerkontrolle, -n
+die Einwohnerkontrolle, -n · die Wohnungsgeberbestätigung, -en · der Meldezettel, -
 
 **Verbs**: anmelden · melden · haben · ausfüllen (ausgefüllt) · registrieren · bezahlen · kommen · aufbewahren · unterschreiben
 

@@ -53,9 +53,10 @@ internal fun TableView(
     choices: Map<String, Int> = emptyMap(),
     choiceScope: String = "",
     onChoiceMade: (String, Int) -> Unit = { _, _ -> },
+    countryCode: String = "DE",
 ) {
     if (block.dialog) {
-        DialogTable(block, speaker, wordMeanings, choices, choiceScope, onChoiceMade)
+        DialogTable(block, speaker, wordMeanings, choices, choiceScope, onChoiceMade, countryCode)
         return
     }
     val t = LocalInstrument.current
