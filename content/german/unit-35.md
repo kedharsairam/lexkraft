@@ -26,7 +26,11 @@ a placeholder (`{city}`, `{name}`, `{companion}`). `tools/check_unit_vocab.py` f
 | CHOICE B | Und der See? | And the lake? |
 | `{companion}` | [1] Der Turm ist hoch. | The tower is tall. |
 | `{companion}` | [2] Am See gibt es Boote und einen Spielplatz. | At the lake there are boats and a playground. |
-| You | Gut für Kinder. Und ein Café am Wasser? | Good for children. And a café by the water? |
+| You | Gut für Kinder. | Good for children. |
+| CHOICE A | Und ein Café am Wasser? | And a café by the water? |
+| CHOICE B | Und die Boote am Wasser? | And the boats by the water? |
+| `{companion}` | [1] Ja, ein Café am Wasser. | Yes, a café by the water. |
+| `{companion}` | [2] Ja, die Boote sind am Wasser. | Yes, the boats are by the water. |
 
 ---
 

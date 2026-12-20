@@ -13488,8 +13488,28 @@
         ],
         [
          "You",
-         "Gut für Kinder. Und ein Café am Wasser?",
-         "Good for children. And a café by the water?"
+         "Gut für Kinder.",
+         "Good for children."
+        ],
+        [
+         "CHOICE A",
+         "Und ein Café am Wasser?",
+         "And a café by the water?"
+        ],
+        [
+         "CHOICE B",
+         "Und die Boote am Wasser?",
+         "And the boats by the water?"
+        ],
+        [
+         "`{companion}`",
+         "[1] Ja, ein Café am Wasser.",
+         "Yes, a café by the water."
+        ],
+        [
+         "`{companion}`",
+         "[2] Ja, die Boote sind am Wasser.",
+         "Yes, the boats are by the water."
         ]
        ],
        "dialog": true
