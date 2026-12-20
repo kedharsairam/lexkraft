@@ -26,8 +26,10 @@ a placeholder (`{city}`, `{name}`, `{companion}`). `tools/check_unit_vocab.py` f
 | Clerk / librarian | Das Formular hat fünf Felder: Name, Adresse, Geburtsdatum, Beruf und Unterschrift. | The form has five fields: name, address, date of birth, profession and signature. |
 | You | Beruf? Ich schreibe: Student. | Profession? I’ll write: student. |
 | Librarian, next desk | Möchten Sie einen Bibliotheksausweis? | Would you like a library card? |
-| You | Ja, gern. Was brauche ich dafür? | Yes please. What do I need for that? |
-| Librarian | Nur Ihren Pass. Das dauert zwei Minuten. | Only your passport. That takes two minutes. |
+| CHOICE A | Ja, gern. Was brauche ich dafür? | Yes please. What do I need for that? |
+| CHOICE B | Nein, danke. Nur die Bescheinigung. | No thanks. Only the certificate. |
+| Librarian | [1] Nur Ihren Pass. Das dauert zwei Minuten. | Only your passport. That takes two minutes. |
+| Librarian | [2] Gut. Die Bescheinigung ist fertig. | Good. The certificate is done. |
 
 ---
 

@@ -24,7 +24,10 @@ already owns the words.
 | `{companion}` | Später zeige ich dir die Straße. Jetzt Kaffee? | Later I’ll show you the street. Coffee now? |
 | `{companion}` | Das Bad ist neben der Küche, und der Flur ist dort. | The bathroom is next to the kitchen, and the hall is there. |
 | You | Gut. Ich schaue später. | Good. I’ll look later. |
-| You | Gern! Kaffee ist gut. | Gladly! Coffee is good. |
+| CHOICE A | Gern! Kaffee ist gut. | Gladly! Coffee is good. |
+| CHOICE B | Nein, danke. Später gern. | No thanks. Gladly later. |
+| `{companion}` | [1] Gut. Kaffee jetzt. | Good. Coffee now. |
+| `{companion}` | [2] Gut. Später zeige ich dir die Straße. | Good. Later I’ll show you the street. |
 
 ---
 

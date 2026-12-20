@@ -21,7 +21,10 @@ a placeholder (`{city}`, `{name}`, `{companion}`). `tools/check_unit_vocab.py` f
 | You | Ich trage den Tisch nach oben. | I’ll carry the table upstairs. |
 | Neighbour | Vorsicht, der Schrank fällt! | Careful, the cupboard is falling! |
 | Neighbour | Nein, das ist alles. Möchtest du einen Kaffee? | No, that’s all. Would you like a coffee? |
-| You | Gern. Vielen Dank! | Gladly. Thank you very much! |
+| CHOICE A | Gern. Vielen Dank! | Gladly. Thank you very much! |
+| CHOICE B | Nein, danke. Ich muss gehen. | No thanks. I have to go. |
+| Neighbour | [1] Gern geschehen. | You’re welcome. |
+| Neighbour | [2] Kein Problem. Auf Wiedersehen! | No problem. Goodbye! |
 
 ---
 

@@ -829,9 +829,24 @@
          "Good. I’ll look later."
         ],
         [
-         "You",
+         "CHOICE A",
          "Gern! Kaffee ist gut.",
          "Gladly! Coffee is good."
+        ],
+        [
+         "CHOICE B",
+         "Nein, danke. Später gern.",
+         "No thanks. Gladly later."
+        ],
+        [
+         "`{companion}`",
+         "[1] Gut. Kaffee jetzt.",
+         "Good. Coffee now."
+        ],
+        [
+         "`{companion}`",
+         "[2] Gut. Später zeige ich dir die Straße.",
+         "Good. Later I’ll show you the street."
         ]
        ],
        "dialog": true
@@ -8468,9 +8483,24 @@
          "No, that’s all. Would you like a coffee?"
         ],
         [
-         "You",
+         "CHOICE A",
          "Gern. Vielen Dank!",
          "Gladly. Thank you very much!"
+        ],
+        [
+         "CHOICE B",
+         "Nein, danke. Ich muss gehen.",
+         "No thanks. I have to go."
+        ],
+        [
+         "Neighbour",
+         "[1] Gern geschehen.",
+         "You’re welcome."
+        ],
+        [
+         "Neighbour",
+         "[2] Kein Problem. Auf Wiedersehen!",
+         "No problem. Goodbye!"
         ]
        ],
        "dialog": true
@@ -11502,14 +11532,24 @@
          "Would you like a library card?"
         ],
         [
-         "You",
+         "CHOICE A",
          "Ja, gern. Was brauche ich dafür?",
          "Yes please. What do I need for that?"
         ],
         [
+         "CHOICE B",
+         "Nein, danke. Nur die Bescheinigung.",
+         "No thanks. Only the certificate."
+        ],
+        [
          "Librarian",
-         "Nur Ihren Pass. Das dauert zwei Minuten.",
+         "[1] Nur Ihren Pass. Das dauert zwei Minuten.",
          "Only your passport. That takes two minutes."
+        ],
+        [
+         "Librarian",
+         "[2] Gut. Die Bescheinigung ist fertig.",
+         "Good. The certificate is done."
         ]
        ],
        "dialog": true
@@ -14886,9 +14926,24 @@
          "What did you see at the sea?"
         ],
         [
-         "You",
-         "Wir haben den Leuchtturm und die Boote gesehen.",
-         "We saw the lighthouse and the boats."
+         "CHOICE A",
+         "Wir haben den Leuchtturm gesehen.",
+         "We saw the lighthouse."
+        ],
+        [
+         "CHOICE B",
+         "Wir haben die Boote gesehen.",
+         "We saw the boats."
+        ],
+        [
+         "`{companion}`",
+         "[1] Ein Leuchtturm am Meer, schön!",
+         "A lighthouse at the sea, lovely!"
+        ],
+        [
+         "`{companion}`",
+         "[2] Boote am Meer, schön!",
+         "Boats at the sea, lovely!"
         ]
        ],
        "dialog": true

@@ -20,7 +20,10 @@ a placeholder (`{city}`, `{name}`, `{companion}`). `tools/check_unit_vocab.py` f
 | You | Wir fuhren mit dem Zug und sahen das Meer. | We travelled by train and saw the sea. |
 | You | Am Ende waren wir müde, aber glücklich. Es war eine schöne Reise. | In the end we were tired, but happy. It was a lovely trip. |
 | `{companion}` | Was habt ihr am Meer gesehen? | What did you see at the sea? |
-| You | Wir haben den Leuchtturm und die Boote gesehen. | We saw the lighthouse and the boats. |
+| CHOICE A | Wir haben den Leuchtturm gesehen. | We saw the lighthouse. |
+| CHOICE B | Wir haben die Boote gesehen. | We saw the boats. |
+| `{companion}` | [1] Ein Leuchtturm am Meer, schön! | A lighthouse at the sea, lovely! |
+| `{companion}` | [2] Boote am Meer, schön! | Boats at the sea, lovely! |
 
 ---
 
