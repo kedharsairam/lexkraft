@@ -109,7 +109,9 @@ Time first, verb second. The day tells itself in that order.
 
 Lights down. One line carries you into tomorrow.
 
-> Neun Uhr? → **Ja, neun Uhr. Bis morgen!**
+> [1] Neun Uhr? → **Ja, neun Uhr. Bis morgen!**
+
+> [2] Zehn Uhr? → **Ja, zehn Uhr. Bis morgen!**
 
 1. Wie war dein erster Tag? → **Gut.**
 2. Was machst du morgen? → **Zur Anmeldung gehen.**

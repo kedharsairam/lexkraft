@@ -108,7 +108,9 @@ Directions then come in three chunks: geradeaus, links, rechts.
 
 You burst in with the bag. `{companion}` smells success before you say a word.
 
-> Ich habe die Bäckerei gefunden! → **Perfekt. Frühstück!**
+> [1] Ich habe die Bäckerei gefunden! → **Perfekt. Frühstück!**
+
+> [2] Ich habe die Bäckerei gefunden! → **Perfekt. Noch einmal langsam.**
 
 1. Wo ist die Bäckerei? → **An der Ecke.**
 2. Was hast du gefunden? → **Die Bäckerei.**

@@ -1111,7 +1111,12 @@
       },
       {
        "type": "quote",
-       "text": "Morgen gehe ich zur Anmeldung. → **Gut. Ich komme mit.**",
+       "text": "[1] Morgen gehe ich zur Anmeldung. → **Gut. Ich komme mit.**",
+       "reveal": true
+      },
+      {
+       "type": "quote",
+       "text": "[2] Morgen gehe ich zur Anmeldung. → **Gut. Später zur Anmeldung.**",
        "reveal": true
       },
       {
@@ -1492,7 +1497,12 @@
       },
       {
        "type": "quote",
-       "text": "Ich hole Brötchen. → **Gern. Viel Erfolg!**",
+       "text": "[1] Ich hole Brötchen. → **Gern. Viel Erfolg hier!**",
+       "reveal": true
+      },
+      {
+       "type": "quote",
+       "text": "[2] Ich hole Brötchen. → **Gern. Viel Erfolg morgen!**",
        "reveal": true
       },
       {
@@ -1513,7 +1523,7 @@
    "vocabulary": [
     {
      "type": "para",
-     "text": "**Chunks**: guten Morgen · kaffee? · ich möchte einen kaffee · kuchen auch? · nur kaffee · was kostet das? · zum hier trinken · mitnehmen · hier, bitte · `{city}` · `{name}` · `{companion}`"
+     "text": "**Chunks**: guten Morgen · kaffee? · ich möchte einen kaffee · kuchen auch? · nur kaffee · · im Café was kostet das? · zum hier trinken · mitnehmen · hier, bitte · `{city}` · `{name}` · `{companion}`"
     },
     {
      "type": "para",
@@ -1855,7 +1865,12 @@
       },
       {
        "type": "quote",
-       "text": "Ich habe die Bäckerei gefunden! → **Perfekt. Frühstück!**",
+       "text": "[1] Ich habe die Bäckerei gefunden! → **Perfekt. Frühstück!**",
+       "reveal": true
+      },
+      {
+       "type": "quote",
+       "text": "[2] Ich habe die Bäckerei gefunden! → **Perfekt. Noch einmal langsam.**",
        "reveal": true
       },
       {
@@ -2236,7 +2251,12 @@
       },
       {
        "type": "quote",
-       "text": "Neun Uhr? → **Ja, neun Uhr. Bis morgen!**",
+       "text": "[1] Neun Uhr? → **Ja, neun Uhr. Bis morgen!**",
+       "reveal": true
+      },
+      {
+       "type": "quote",
+       "text": "[2] Zehn Uhr? → **Ja, zehn Uhr. Bis morgen!**",
        "reveal": true
       },
       {

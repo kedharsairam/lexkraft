@@ -113,7 +113,9 @@ Proper place names stay as they are. The pattern is the chunk, not the geography
 
 Evening. Phone in hand, you tell {companion} the plan for tomorrow in one line.
 
-> Morgen gehe ich zur Anmeldung. → **Gut. Ich komme mit.**
+> [1] Morgen gehe ich zur Anmeldung. → **Gut. Ich komme mit.**
+
+> [2] Morgen gehe ich zur Anmeldung. → **Gut. Später zur Anmeldung.**
 
 1. Woher kommst du? → **Aus `{origin}`.**
 2. Was zeigt dir {companion} später? → **Die Straße.**

@@ -107,7 +107,9 @@ By ear: Kaffee stretches its long vowels; Kuchen does not. Shadow the order unti
 
 {companion} has errands. You offer to fetch rolls. Say the whole errand in two lines.
 
-> Ich hole Brötchen. → **Gern. Viel Erfolg!**
+> [1] Ich hole Brötchen. → **Gern. Viel Erfolg hier!**
+
+> [2] Ich hole Brötchen. → **Gern. Viel Erfolg morgen!**
 
 1. Was möchtest du? → **Einen Kaffee.**
 2. Was kostet der Kaffee? → **Drei Euro fünfzig.**
@@ -118,7 +120,7 @@ Unit closes on 2 of 2. The drills did not decide it.
 
 ## Vocabulary: Episode 4 words and chunks
 
-**Chunks**: guten Morgen · kaffee? · ich möchte einen kaffee · kuchen auch? · nur kaffee ·
+**Chunks**: guten Morgen · kaffee? · ich möchte einen kaffee · kuchen auch? · nur kaffee · · im Café
 was kostet das? · zum hier trinken · mitnehmen · hier, bitte · `{city}` · `{name}` · `{companion}`
 
 **Nouns**: der Kaffee, -s · der Kuchen, - · der Erdbeerkuchen, - · das Frühstück, -e · der Cappuccino, -s
