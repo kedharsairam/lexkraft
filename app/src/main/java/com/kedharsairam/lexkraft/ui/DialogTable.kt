@@ -488,6 +488,12 @@ internal fun DialogTable(
                         onTextLayout = { layoutState.value = it },
                         modifier = Modifier.pointerInput(r, wordAnnotated) {
                             detectTapGestures(
+                                onTap = {
+                                    // The word detector would otherwise swallow
+                                    // the tap before the row's clickable sees it.
+                                    shadowMode = false
+                                    speakRowRepeated(r)
+                                },
                                 onLongPress = { offset ->
                                     val layout = layoutState.value
                                     if (layout != null) {

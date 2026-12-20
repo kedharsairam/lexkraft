@@ -2,6 +2,7 @@ package com.kedharsairam.lexkraft.audio
 
 import android.content.Context
 import android.media.AudioAttributes
+import android.util.Log
 import android.media.AudioFormat
 import android.media.AudioTrack
 import android.os.Handler
@@ -291,6 +292,7 @@ class Speaker(
     }
 
     private fun playPack(label: String?, text: String, id: String, token: Int) {
+        Log.d("LexVoicePack", "playPack start id=$id label=$label text=${text.take(40)}")
         fun cancelled(): Boolean = synchronized(packLock) { token != packToken }
         val engine = voicePack.ensure()
         if (engine == null) {
@@ -305,6 +307,7 @@ class Speaker(
         val key = label?.let { keyForLabel(it) }
         val speed = (rate * (key?.let { pitchForKey(it) } ?: 1f)).coerceIn(0.5f, 2.0f)
         val pcm = voicePack.synthesizePcm(cleanSpeech(text), speed)
+        Log.d("LexVoicePack", "synthesized bytes=${pcm?.size} speed=$speed cancelled=${cancelled()}")
         if (pcm == null) {
             mainHandler.post { speakSystem(label, text, false, id) }
             return

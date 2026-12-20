@@ -1,6 +1,7 @@
 package com.kedharsairam.lexkraft.audio
 
 import android.content.Context
+import android.util.Log
 import android.content.res.AssetManager
 import java.io.File
 import com.k2fsa.sherpa.onnx.OfflineTts
@@ -43,7 +44,7 @@ class VoicePack(context: Context) {
                 provider = "cpu",
             )
             OfflineTts(assets, OfflineTtsConfig(model = model)).also { tts = it }
-        }.getOrNull()
+        }.onFailure { Log.e("LexVoicePack", "init failed", it) }.getOrNull()
     }
 
     /**
@@ -98,7 +99,7 @@ class VoicePack(context: Context) {
                 out[i * 2 + 1] = ((v shr 8) and 0xFF).toByte()
             }
             out
-        }.getOrNull()
+        }.onFailure { Log.e("LexVoicePack", "synthesize failed", it) }.getOrNull()
     }
 
     @Synchronized
