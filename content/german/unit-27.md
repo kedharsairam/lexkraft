@@ -107,7 +107,9 @@ The <code>weil</code> clause sends its verb to the end. Hear it land last.
 
 Chat after the meeting. Confirm the new plan in two lines.
 
-> Montag also? → **Ja. Montag um zehn Uhr. Einverstanden.**
+> [1] Montag also? → **Ja. Montag um zehn Uhr. Einverstanden.**
+
+> [2] Montag also? → **Ja. Montag um zehn Uhr. Gut.**
 
 1. Was denkst du? → **Meiner Meinung nach Montag.**
 2. Stimmst du zu? → **Ja, ich stimme zu.**

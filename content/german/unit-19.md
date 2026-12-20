@@ -111,7 +111,9 @@ Units 1-19, is a person's name, or is a placeholder (`{city}`, `{name}`, `{compa
 
 The card arrived in the post. Tell {companion} the plan.
 
-> Die Karte ist da! → **Jetzt aktiviere ich sie am Automaten.**
+> [1] Die Karte ist da! → **Jetzt aktiviere ich mein Girokonto am Automaten.**
+
+> [2] Die Karte ist da! → **Jetzt aktiviere ich sie am Automaten.**
 
 1. Was möchtest du eröffnen? → **Ein Konto.**
 2. Wann kommt die Karte? → **In einer Woche.**

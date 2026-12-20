@@ -7340,7 +7340,12 @@
       },
       {
        "type": "quote",
-       "text": "Die Karte ist da! → **Jetzt aktiviere ich sie am Automaten.**",
+       "text": "[1] Die Karte ist da! → **Jetzt aktiviere ich mein Girokonto am Automaten.**",
+       "reveal": true
+      },
+      {
+       "type": "quote",
+       "text": "[2] Die Karte ist da! → **Jetzt aktiviere ich sie am Automaten.**",
        "reveal": true
       },
       {
@@ -10410,7 +10415,12 @@
       },
       {
        "type": "quote",
-       "text": "Montag also? → **Ja. Montag um zehn Uhr. Einverstanden.**",
+       "text": "[1] Montag also? → **Ja. Montag um zehn Uhr. Einverstanden.**",
+       "reveal": true
+      },
+      {
+       "type": "quote",
+       "text": "[2] Montag also? → **Ja. Montag um zehn Uhr. Gut.**",
        "reveal": true
       },
       {
@@ -15783,7 +15793,12 @@
       },
       {
        "type": "quote",
-       "text": "Gesendet? → **Ja, gesendet! Freitag um zehn Uhr.**",
+       "text": "[1] Gesendet? → **Ja, gesendet! Mit freundlichen Grüßen.**",
+       "reveal": true
+      },
+      {
+       "type": "quote",
+       "text": "[2] Gesendet? → **Ja, gesendet! Mit Dank.**",
        "reveal": true
       },
       {
@@ -16178,7 +16193,12 @@
       },
       {
        "type": "quote",
-       "text": "Gesendet? → **Ja, gesendet. Antwort bis zum 20. Mai, bitte.**",
+       "text": "[1] Gesendet? → **Ja, gesendet. Umtausch, bitte.**",
+       "reveal": true
+      },
+      {
+       "type": "quote",
+       "text": "[2] Gesendet? → **Ja, gesendet. Rückerstattung, bitte.**",
        "reveal": true
       },
       {

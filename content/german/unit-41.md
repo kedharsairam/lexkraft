@@ -103,7 +103,9 @@ a placeholder (`{city}`, `{name}`, `{companion}`). `tools/check_unit_vocab.py` f
 
 {companion} asks if it went through. Confirm in two lines.
 
-> Gesendet? → **Ja, gesendet! Freitag um zehn Uhr.**
+> [1] Gesendet? → **Ja, gesendet! Mit freundlichen Grüßen.**
+
+> [2] Gesendet? → **Ja, gesendet! Mit Dank.**
 
 1. Was ist der Betreff? → **Termin am Freitag.**
 2. Wie schließt du? → **Mit freundlichen Grüßen.**

@@ -110,7 +110,9 @@ a placeholder (`{city}`, `{name}`, `{companion}`). `tools/check_unit_vocab.py` f
 
 {companion} asks if the letter went out. Confirm in two lines.
 
-> Gesendet? → **Ja, gesendet. Antwort bis zum 20. Mai, bitte.**
+> [1] Gesendet? → **Ja, gesendet. Umtausch, bitte.**
+
+> [2] Gesendet? → **Ja, gesendet. Rückerstattung, bitte.**
 
 1. Was ist der Mangel? → **Der Knopf ist ab.**
 2. Um was bittest du? → **Um Umtausch oder Rückerstattung.**
