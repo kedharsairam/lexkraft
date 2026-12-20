@@ -19,7 +19,10 @@ a placeholder (`{city}`, `{name}`, `{companion}`). `tools/check_unit_vocab.py` f
 | You | Ja. Zuerst spare ich Geld, dann kaufe ich die Tickets. | Yes. First I’ll save money, then I’ll buy the tickets. |
 | You | Wenn ich Zeit hätte, würde ich länger bleiben. | If I had time, I would stay longer. |
 | `{companion}` | Trägst du den Termin in den Kalender ein? | Will you put the date in the calendar? |
-| You | Ja, ich trage ihn heute ein. | Yes, I’ll put it in today. |
+| CHOICE A | Ja, ich trage ihn heute ein. | Yes, I’ll put it in today. |
+| CHOICE B | Ja, ich trage ihn morgen ein. | Yes, I’ll put it in tomorrow. |
+| `{companion}` | [1] Gut. Heute gleich. | Good. Today, right away. |
+| `{companion}` | [2] Gut. Morgen gleich. | Good. Tomorrow, right away. |
 | `{companion}` | Plane ich gleich mit. Nächstes Jahr vielleicht zusammen? | I’ll plan along right away. Maybe together next year? |
 | `{companion}` | Im Juni ist das Wetter warm. | In June the weather is warm. |
 | You | Ja. Im Juni fahre ich ans Meer, im Juli bleibe ich hier. | Yes. In June I travel to the sea, in July I stay here. |

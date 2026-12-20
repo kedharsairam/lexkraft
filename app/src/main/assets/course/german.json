@@ -50,19 +50,34 @@
          "The train is at platform three, over there."
         ],
         [
-         "You",
+         "CHOICE A",
          "Gleis drei? Ist das weit von hier?",
          "Platform three? Is that far from here?"
         ],
         [
+         "CHOICE B",
+         "Gleis drei? Nur zwei Minuten?",
+         "Platform three? Just two minutes?"
+        ],
+        [
          "Staff",
-         "Nein, nur zwei Minuten. Folgen Sie den Schildern.",
+         "[1] Nein, nur zwei Minuten. Folgen Sie den Schildern.",
          "No, just two minutes. Follow the signs."
         ],
         [
+         "Staff",
+         "[2] Nur zwei Minuten. Gleis drei ist dort hinten.",
+         "Just two minutes. Platform three is over there."
+        ],
+        [
          "You",
-         "Den Schildern? Entschuldigung, langsam, bitte.",
+         "[1] Den Schildern? Entschuldigung, langsam, bitte.",
          "The signs? Sorry, slowly, please."
+        ],
+        [
+         "You",
+         "[2] Dort hinten? Entschuldigung, langsam, bitte.",
+         "Over there? Sorry, slowly, please."
         ],
         [
          "Staff",
@@ -10380,14 +10395,24 @@
          "Everything fine with the task?"
         ],
         [
-         "You",
-         "Leider gibt es ein Problem. Die Datei ist weg, und die Daten sind alt.",
-         "Unfortunately there’s a problem. The file is gone, and the data is old."
+         "CHOICE A",
+         "Leider gibt es ein Problem. Die Datei ist weg.",
+         "Unfortunately there’s a problem. The file is gone."
+        ],
+        [
+         "CHOICE B",
+         "Leider gibt es ein Problem. Die Datei ist zu groß.",
+         "Unfortunately there’s a problem. The file is too big."
         ],
         [
          "Lead / lecturer",
-         "Kein Problem. Schicken Sie mir die alte Version. Wir finden eine Lösung.",
+         "[1] Kein Problem. Schicken Sie mir die alte Version. Wir finden eine Lösung.",
          "No problem. Send me the old version. We’ll find a solution."
+        ],
+        [
+         "Lead / lecturer",
+         "[2] Kein Problem. Wir sichern die Datei auf dem Server.",
+         "No problem. We’ll back up the file on the server."
         ],
         [
          "You",
@@ -10398,11 +10423,6 @@
          "You",
          "Der Computer ist langsam. Die Datei ist zu groß.",
          "The computer is slow. The file is too big."
-        ],
-        [
-         "Lead / lecturer",
-         "Wir sichern die Datei auf dem Server.",
-         "We’ll back up the file on the server."
         ],
         [
          "Colleague / fellow student",
@@ -12321,9 +12341,24 @@
          "And the weather?"
         ],
         [
-         "You",
+         "CHOICE A",
          "Morgen bewölkt, acht Grad. Kein Regen.",
          "Tomorrow cloudy, eight degrees. No rain."
+        ],
+        [
+         "CHOICE B",
+         "Morgen sonnig, achtzehn Grad. Kein Regen.",
+         "Tomorrow sunny, eighteen degrees. No rain."
+        ],
+        [
+         "`{companion}`",
+         "[1] Gut. Dann nehmen wir einen Schirm mit.",
+         "Good. Then we’ll take an umbrella along."
+        ],
+        [
+         "`{companion}`",
+         "[2] Gut. Dann gehen wir zu Fuß zur Arbeit.",
+         "Good. Then we’ll walk to work."
         ]
        ],
        "dialog": true
@@ -14602,9 +14637,24 @@
          "Will you put the date in the calendar?"
         ],
         [
-         "You",
+         "CHOICE A",
          "Ja, ich trage ihn heute ein.",
          "Yes, I’ll put it in today."
+        ],
+        [
+         "CHOICE B",
+         "Ja, ich trage ihn morgen ein.",
+         "Yes, I’ll put it in tomorrow."
+        ],
+        [
+         "`{companion}`",
+         "[1] Gut. Heute gleich.",
+         "Good. Today, right away."
+        ],
+        [
+         "`{companion}`",
+         "[2] Gut. Morgen gleich.",
+         "Good. Tomorrow, right away."
         ],
         [
          "`{companion}`",
@@ -16458,9 +16508,24 @@
          "The newspaper writes the weather will be good tomorrow. What do you think?"
         ],
         [
-         "You",
+         "CHOICE A",
          "Ich denke, sie hat recht. Morgen wird es schön.",
          "I think she’s right. Tomorrow will be fine."
+        ],
+        [
+         "CHOICE B",
+         "Ich denke, morgen wird es regnen.",
+         "I think it will rain tomorrow."
+        ],
+        [
+         "`{companion}`",
+         "[1] Gut. Morgen ohne Regen.",
+         "Good. Tomorrow without rain."
+        ],
+        [
+         "`{companion}`",
+         "[2] Gut. Dann nehmen wir einen Schirm mit.",
+         "Good. Then we’ll take an umbrella along."
         ],
         [
          "`{companion}`",

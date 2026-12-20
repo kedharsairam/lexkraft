@@ -19,7 +19,10 @@ a placeholder (`{city}`, `{name}`, `{companion}`). `tools/check_unit_vocab.py` f
 | You | Dann wird er wohl morgen fahren. Hoffentlich ohne Verspätung. | Then he will presumably travel tomorrow. Hopefully without delay. |
 | You | Gestern hat es geregnet, sagt der Wetterbericht. | Yesterday it rained, says the weather report. |
 | `{companion}` | Die Zeitung schreibt, das Wetter sei morgen gut. Was denkst du? | The newspaper writes the weather will be good tomorrow. What do you think? |
-| You | Ich denke, sie hat recht. Morgen wird es schön. | I think she’s right. Tomorrow will be fine. |
+| CHOICE A | Ich denke, sie hat recht. Morgen wird es schön. | I think she’s right. Tomorrow will be fine. |
+| CHOICE B | Ich denke, morgen wird es regnen. | I think it will rain tomorrow. |
+| `{companion}` | [1] Gut. Morgen ohne Regen. | Good. Tomorrow without rain. |
+| `{companion}` | [2] Gut. Dann nehmen wir einen Schirm mit. | Good. Then we’ll take an umbrella along. |
 | `{companion}` | Und der Sport heute? | And sport today? |
 | You | Fußball um achtzehn Uhr. Die Zeitung schreibt, das Spiel sei heute Abend. | Football at six. The newspaper writes the match is this evening. |
 

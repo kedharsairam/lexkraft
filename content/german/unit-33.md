@@ -18,7 +18,10 @@ a placeholder (`{city}`, `{name}`, `{companion}`). `tools/check_unit_vocab.py` f
 | `{companion}` | Oh nein, schon wieder? Dann fahren wir mit dem Bus zur Arbeit. | Oh no, again? Then we’ll take the bus to work. |
 | You | Ja. Ich habe schon gegessen, wir haben Zeit. | Yes. I’ve already eaten; we have time. |
 | `{companion}` | Und das Wetter? | And the weather? |
-| You | Morgen bewölkt, acht Grad. Kein Regen. | Tomorrow cloudy, eight degrees. No rain. |
+| CHOICE A | Morgen bewölkt, acht Grad. Kein Regen. | Tomorrow cloudy, eight degrees. No rain. |
+| CHOICE B | Morgen sonnig, achtzehn Grad. Kein Regen. | Tomorrow sunny, eighteen degrees. No rain. |
+| `{companion}` | [1] Gut. Dann nehmen wir einen Schirm mit. | Good. Then we’ll take an umbrella along. |
+| `{companion}` | [2] Gut. Dann gehen wir zu Fuß zur Arbeit. | Good. Then we’ll walk to work. |
 
 ---
 

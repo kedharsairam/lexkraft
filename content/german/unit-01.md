@@ -20,9 +20,12 @@ Listen once with the text covered.
 | Staff | Guten Tag! Willkommen in `{city}`. | Good day! Welcome to `{city}`. |
 | You | Guten Tag. Ich heiße `{name}`. Ich suche den Zug in die Stadt. | Good day. I’m `{name}`. I’m looking for the train into the city. |
 | Staff | Der Zug ist auf Gleis drei, dort hinten. | The train is at platform three, over there. |
-| You | Gleis drei? Ist das weit von hier? | Platform three? Is that far from here? |
-| Staff | Nein, nur zwei Minuten. Folgen Sie den Schildern. | No, just two minutes. Follow the signs. |
-| You | Den Schildern? Entschuldigung, langsam, bitte. | The signs? Sorry, slowly, please. |
+| CHOICE A | Gleis drei? Ist das weit von hier? | Platform three? Is that far from here? |
+| CHOICE B | Gleis drei? Nur zwei Minuten? | Platform three? Just two minutes? |
+| Staff | [1] Nein, nur zwei Minuten. Folgen Sie den Schildern. | No, just two minutes. Follow the signs. |
+| Staff | [2] Nur zwei Minuten. Gleis drei ist dort hinten. | Just two minutes. Platform three is over there. |
+| You | [1] Den Schildern? Entschuldigung, langsam, bitte. | The signs? Sorry, slowly, please. |
+| You | [2] Dort hinten? Entschuldigung, langsam, bitte. | Over there? Sorry, slowly, please. |
 | Staff | Gleis drei ist dort hinten. Zwei Minuten zu Fuß. | Platform three is over there. Two minutes on foot. |
 | You | Ah, verstehe. Danke schön! | Ah, I understand. Thank you! |
 | Staff | Gern geschehen. Gute Reise! | You’re welcome. Have a good trip! |

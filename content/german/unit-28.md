@@ -14,11 +14,12 @@ a placeholder (`{city}`, `{name}`, `{companion}`). `tools/check_unit_vocab.py` f
 | | German | English |
 |---|---|---|
 | Lead / lecturer | Alles gut bei der Aufgabe? | Everything fine with the task? |
-| You | Leider gibt es ein Problem. Die Datei ist weg, und die Daten sind alt. | Unfortunately there’s a problem. The file is gone, and the data is old. |
-| Lead / lecturer | Kein Problem. Schicken Sie mir die alte Version. Wir finden eine Lösung. | No problem. Send me the old version. We’ll find a solution. |
+| CHOICE A | Leider gibt es ein Problem. Die Datei ist weg. | Unfortunately there’s a problem. The file is gone. |
+| CHOICE B | Leider gibt es ein Problem. Die Datei ist zu groß. | Unfortunately there’s a problem. The file is too big. |
+| Lead / lecturer | [1] Kein Problem. Schicken Sie mir die alte Version. Wir finden eine Lösung. | No problem. Send me the old version. We’ll find a solution. |
+| Lead / lecturer | [2] Kein Problem. Wir sichern die Datei auf dem Server. | No problem. We’ll back up the file on the server. |
 | You | Gut, heute Abend. Hoffentlich ist alles bald fertig. | Good, this evening. Hopefully everything is finished soon. |
 | You | Der Computer ist langsam. Die Datei ist zu groß. | The computer is slow. The file is too big. |
-| Lead / lecturer | Wir sichern die Datei auf dem Server. | We’ll back up the file on the server. |
 | Colleague / fellow student | Brauchst du die alte Version? Ich habe sie noch. | Do you need the old version? I still have it. |
 | You | Ja, bitte! Vielen Dank! | Yes, please! Thank you very much! |
 
