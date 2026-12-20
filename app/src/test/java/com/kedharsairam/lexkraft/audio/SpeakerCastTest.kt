@@ -18,6 +18,8 @@ class SpeakerCastTest {
     fun `companion and announcement variants share one cast key`() {
         assertEquals("Companion", Speaker.castKey("`{companion}`"))
         assertEquals("Companion", Speaker.castKey("`{companion}`, supermarket"))
+        assertEquals("Companion", Speaker.castKey("`Lena` (message)", "Lena"))
+        assertEquals("Companion", Speaker.castKey("`Lena`, supermarket", "Lena"))
         assertEquals("Announcement", Speaker.castKey("Announcement, station speakers"))
     }
 

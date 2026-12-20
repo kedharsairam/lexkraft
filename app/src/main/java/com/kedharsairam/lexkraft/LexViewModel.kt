@@ -87,6 +87,29 @@ class LexViewModel(application: Application) : AndroidViewModel(application) {
     var packEnabled by mutableStateOf(voiceStore.loadPackEnabled())
         private set
 
+    var packCastAssignments by mutableStateOf(voiceStore.loadPackCast())
+        private set
+
+    fun applyPackCast(key: String, voiceId: String?) {
+        voiceStore.savePackCast(key, voiceId)
+        packCastAssignments = if (voiceId == null) {
+            packCastAssignments - key
+        } else {
+            packCastAssignments + (key to voiceId)
+        }
+        speakerInstance?.loadPackCast(packCastAssignments)
+    }
+
+    /** Bundled-voice defaults from the creator profile: the
+     * protagonist follows the chosen gender, the companion the
+     * other bundled voice. */
+    private fun packDefaults(): Pair<String, String> {
+        val female = creatorProfile?.gender?.contains("fem", ignoreCase = true) == true
+        val you = if (female) "kerstin" else "thorsten"
+        val companion = if (female) "thorsten" else "kerstin"
+        return you to companion
+    }
+
     fun applyPackEnabled(on: Boolean) {
         voiceStore.savePackEnabled(on)
         packEnabled = on
@@ -131,6 +154,10 @@ class LexViewModel(application: Application) : AndroidViewModel(application) {
         creatorStore.save(profile)
         creatorProfile = profile
         speakerInstance?.setCompanionName(profile.companionName)
+        speakerInstance?.loadPackDefaults(
+            if (profile.gender.contains("fem", ignoreCase = true)) "kerstin" else "thorsten",
+            if (profile.gender.contains("fem", ignoreCase = true)) "thorsten" else "kerstin",
+        )
         val fileName = loadedFile ?: loadingFor ?: return
         loadedFile = null
         loadCourse(fileName)
@@ -206,6 +233,8 @@ class LexViewModel(application: Application) : AndroidViewModel(application) {
         ).also {
             it.loadCast(castAssignments)
             it.applyPackEnabled(packEnabled)
+            it.loadPackCast(packCastAssignments)
+            packDefaults().let { (you, companion) -> it.loadPackDefaults(you, companion) }
             it.setCompanionName((creatorProfile ?: com.kedharsairam.lexkraft.core.creator.CreatorProfile()).companionName)
             speakerInstance = it
             speakerLocale = course.locale

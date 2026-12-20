@@ -79,6 +79,26 @@ class Speaker(
         castAssignments = assignments
     }
 
+    /** Per-role bundled-pack voice choices, keyed like castAssignments. */
+    var packCastAssignments by mutableStateOf<Map<String, String>>(emptyMap())
+        private set
+
+    fun loadPackCast(assignments: Map<String, String>) {
+        packCastAssignments = assignments
+    }
+
+    /** Default pack voices for protagonist and companion. */
+    var packYouVoice: String = VoicePack.DEFAULT_VOICE
+        private set
+
+    var packCompanionVoice: String = VoicePack.DEFAULT_VOICE
+        private set
+
+    fun loadPackDefaults(youVoice: String, companionVoice: String) {
+        packYouVoice = youVoice
+        packCompanionVoice = companionVoice
+    }
+
     /** The companion's story name, set by the owner from the creator profile. */
     var companionName: String? = null
         private set
@@ -294,7 +314,14 @@ class Speaker(
     private fun playPack(label: String?, text: String, id: String, token: Int) {
         Log.d("LexVoicePack", "playPack start id=$id label=$label text=${text.take(40)}")
         fun cancelled(): Boolean = synchronized(packLock) { token != packToken }
-        val engine = voicePack.ensure()
+        val castKey = label?.let { keyForLabel(it) }
+        val packVoice = castKey?.let { packCastAssignments[it] }
+            ?: when (castKey) {
+                "You" -> packYouVoice
+                "Companion" -> packCompanionVoice
+                else -> VoicePack.DEFAULT_VOICE
+            }
+        val engine = voicePack.ensure(packVoice)
         if (engine == null) {
             mainHandler.post { speakSystem(label, text, false, id) }
             return
@@ -306,8 +333,8 @@ class Speaker(
         // from the gentle per-role pitch, expressed as speed here.
         val key = label?.let { keyForLabel(it) }
         val speed = (rate * (key?.let { pitchForKey(it) } ?: 1f)).coerceIn(0.5f, 2.0f)
-        val pcm = voicePack.synthesizePcm(cleanSpeech(text), speed)
-        Log.d("LexVoicePack", "synthesized bytes=${pcm?.size} speed=$speed cancelled=${cancelled()}")
+        val pcm = voicePack.synthesizePcm(cleanSpeech(text), speed, packVoice)
+        Log.d("LexVoicePack", "synthesized bytes=${pcm?.size} speed=$speed voice=$packVoice cancelled=${cancelled()}")
         if (pcm == null) {
             mainHandler.post { speakSystem(label, text, false, id) }
             return
@@ -324,12 +351,12 @@ class Speaker(
             .setAudioFormat(
                 AudioFormat.Builder()
                     .setEncoding(AudioFormat.ENCODING_PCM_16BIT)
-                    .setSampleRate(voicePack.sampleRate())
+                    .setSampleRate(voicePack.sampleRate(packVoice))
                     .setChannelMask(AudioFormat.CHANNEL_OUT_MONO)
                     .build()
             )
             .setBufferSizeInBytes(maxOf(pcm.size, AudioTrack.getMinBufferSize(
-                voicePack.sampleRate(), AudioFormat.CHANNEL_OUT_MONO, AudioFormat.ENCODING_PCM_16BIT
+                voicePack.sampleRate(packVoice), AudioFormat.CHANNEL_OUT_MONO, AudioFormat.ENCODING_PCM_16BIT
             )))
             .setTransferMode(AudioTrack.MODE_STATIC)
             .build()
@@ -398,7 +425,9 @@ class Speaker(
          */
         fun castKey(label: String, companionName: String?): String {
             val trimmed = label.trim()
-            val bare = trimmed.removeSurrounding("`")
+            // Templating leaves backticks around substituted names
+            // ("`Lena` (message)"), so compare on the bare text.
+            val bare = trimmed.replace("`", "").trim()
             return when {
                 companionName != null && bare.startsWith(companionName) -> "Companion"
                 trimmed.startsWith("You") -> "You"

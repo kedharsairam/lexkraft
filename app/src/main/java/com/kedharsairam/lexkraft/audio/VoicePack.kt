@@ -9,6 +9,37 @@ import com.k2fsa.sherpa.onnx.OfflineTtsConfig
 import com.k2fsa.sherpa.onnx.OfflineTtsModelConfig
 import com.k2fsa.sherpa.onnx.OfflineTtsVitsModelConfig
 
+/** One bundled Piper voice: model and tokens asset paths. */
+data class PackVoice(
+    val id: String,
+    val display: String,
+    val modelPath: String,
+    val tokensPath: String,
+    val noiseScale: Float,
+    val noiseScaleW: Float,
+)
+
+/** Voices shipped in the APK. Thorsten (male, CC0) and Kerstin
+ * (female, sherpa-converted low-16kHz, dataset CC0). */
+val PACK_VOICES: List<PackVoice> = listOf(
+    PackVoice(
+        id = "thorsten",
+        display = "Thorsten · bundled male",
+        modelPath = "piper-de/de_DE-thorsten-medium.onnx",
+        tokensPath = "piper-de/tokens.txt",
+        noiseScale = 0.5f,
+        noiseScaleW = 0.333f,
+    ),
+    PackVoice(
+        id = "kerstin",
+        display = "Kerstin · bundled female",
+        modelPath = "piper-de-kerstin/de_DE-kerstin-low.onnx",
+        tokensPath = "piper-de-kerstin/tokens.txt",
+        noiseScale = 0.667f,
+        noiseScaleW = 0.8f,
+    ),
+)
+
 /**
  * Bundled offline German voice: sherpa-onnx (Apache-2.0) running the
  * CC0 Thorsten Piper voice from the APK assets. No network, no Google
@@ -19,32 +50,36 @@ import com.k2fsa.sherpa.onnx.OfflineTtsVitsModelConfig
 class VoicePack(context: Context) {
     private val assets: AssetManager = context.applicationContext.assets
     private val filesDir: File = context.applicationContext.filesDir
-    private var tts: OfflineTts? = null
+    private val engines = mutableMapOf<String, OfflineTts>()
+
+    /** Bundled voice ids and display names, for settings UI. */
+    val voices: List<PackVoice> = PACK_VOICES
 
     /** Display name for settings UI. */
     val description: String = "Bundled German voice (offline)"
 
     @Synchronized
-    fun ensure(): OfflineTts? {
-        tts?.let { return it }
+    fun ensure(voiceId: String = DEFAULT_VOICE): OfflineTts? {
+        engines[voiceId]?.let { return it }
+        val spec = PACK_VOICES.firstOrNull { it.id == voiceId } ?: PACK_VOICES.first()
         return runCatching {
             val model = OfflineTtsModelConfig(
                 vits = OfflineTtsVitsModelConfig(
-                    model = "piper-de/de_DE-thorsten-medium.onnx",
+                    model = spec.modelPath,
                     lexicon = "",
-                    tokens = "piper-de/tokens.txt",
+                    tokens = spec.tokensPath,
                     dataDir = copyDataDir().absolutePath,
                     dictDir = "",
-                    noiseScale = 0.5f,
-                    noiseScaleW = 0.333f,
+                    noiseScale = spec.noiseScale,
+                    noiseScaleW = spec.noiseScaleW,
                     lengthScale = 1.0f,
                 ),
                 numThreads = 2,
                 debug = false,
                 provider = "cpu",
             )
-            OfflineTts(assets, OfflineTtsConfig(model = model)).also { tts = it }
-        }.onFailure { Log.e("LexVoicePack", "init failed", it) }.getOrNull()
+            OfflineTts(assets, OfflineTtsConfig(model = model)).also { engines[spec.id] = it }
+        }.onFailure { Log.e("LexVoicePack", "init failed voice=$voiceId", it) }.getOrNull()
     }
 
     /**
@@ -76,10 +111,10 @@ class VoicePack(context: Context) {
         return dest
     }
 
-    /** True once the model loaded successfully at least once. */
-    val ready: Boolean get() = tts != null
+    /** True once any bundled model loaded successfully. */
+    val ready: Boolean get() = engines.isNotEmpty()
 
-    fun sampleRate(): Int = ensure()?.sampleRate() ?: 22050
+    fun sampleRate(voiceId: String = DEFAULT_VOICE): Int = ensure(voiceId)?.sampleRate() ?: 22050
 
     /**
      * Synthesize [text] to 16-bit PCM bytes at the model sample rate.
@@ -87,8 +122,8 @@ class VoicePack(context: Context) {
      * variations ride on it). Blocks until generation finishes;
      * callers must use a background thread.
      */
-    fun synthesizePcm(text: String, speed: Float = 1.0f): ByteArray? {
-        val engine = ensure() ?: return null
+    fun synthesizePcm(text: String, speed: Float = 1.0f, voiceId: String = DEFAULT_VOICE): ByteArray? {
+        val engine = ensure(voiceId) ?: return null
         return runCatching {
             val audio = engine.generate(text, 0, speed)
             val samples = audio.samples
@@ -106,7 +141,11 @@ class VoicePack(context: Context) {
 
     @Synchronized
     fun release() {
-        runCatching { tts?.release() }
-        tts = null
+        engines.values.forEach { runCatching { it.release() } }
+        engines.clear()
+    }
+
+    companion object {
+        const val DEFAULT_VOICE = "thorsten"
     }
 }
