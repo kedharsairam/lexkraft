@@ -105,7 +105,9 @@ Reasons follow with `weil` when asked. Order: sorry, reason, plan.
 
 Out the door together, still five minutes behind, in good humour.
 
-> Bereit? → **Ja, jetzt bin ich bereit.**
+> [1] Bereit? → **Ja, jetzt bin ich bereit.**
+
+> [2] Bereit? → **Ja, bereit. Wir gehen jetzt.**
 
 1. Warum bist du spät? → **Ich habe verschlafen.**
 2. Wer wartet unten? → **`{companion}`.**

@@ -112,7 +112,9 @@ No grammar name needed. Hands learn first; names come later.
 
 Next Sunday you lead. Give {companion} the first instruction.
 
-> Heute koche ich. → **Schneide bitte die Zwiebeln klein.**
+> [1] Heute koche ich. → **Schneide bitte die Tomaten klein.**
+
+> [2] Heute koche ich. → **Noch etwas Salz, bitte.**
 
 1. Was schneidest du zuerst? → **Die Zwiebeln.**
 2. Wie lange kocht die Suppe? → **Zehn Minuten.**

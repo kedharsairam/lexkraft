@@ -111,7 +111,9 @@ Quantities ride on numbers you own since Episode 2.
 
 Checkout, no companion this time. Close it cleanly.
 
-> Das macht vierzehn Euro zwanzig. → **Mit Karte, bitte. Danke!**
+> [1] Das macht vierzehn Euro zwanzig. → **Mit Karte, bitte. Danke!**
+
+> [2] Das macht vierzehn Euro zwanzig. → **Das Brot ist frisch. Danke!**
 
 1. Was kaufst du zuerst? → **Brot und Brötchen.**
 2. Wie zahlst du? → **Mit Karte.**

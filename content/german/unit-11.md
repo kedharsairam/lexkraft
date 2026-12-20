@@ -106,7 +106,9 @@ Plans bend with one <code>wenn</code> clause. No future tense lecture yet.
 
 Saturday morning, window view grey. Tell {companion} the adjusted plan.
 
-> Es stürmt heute. → **Dann bleiben wir zu Hause.**
+> [1] Es stürmt heute. → **Dann bleiben wir zu Hause.**
+
+> [2] Es stürmt heute. → **Dann bleiben wir zu Hause und schauen einen Film.**
 
 1. Was wird es am Samstag? → **Regnen.**
 2. Was macht ihr am Sonntag? → **Einen Spaziergang im Park.**

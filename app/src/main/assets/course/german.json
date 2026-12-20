@@ -3868,7 +3868,12 @@
       },
       {
        "type": "quote",
-       "text": "Das macht vierzehn Euro zwanzig. → **Mit Karte, bitte. Danke!**",
+       "text": "[1] Das macht vierzehn Euro zwanzig. → **Mit Karte, bitte. Danke!**",
+       "reveal": true
+      },
+      {
+       "type": "quote",
+       "text": "[2] Das macht vierzehn Euro zwanzig. → **Das Brot ist frisch. Danke!**",
        "reveal": true
       },
       {
@@ -4243,7 +4248,12 @@
       },
       {
        "type": "quote",
-       "text": "Es stürmt heute. → **Dann bleiben wir zu Hause.**",
+       "text": "[1] Es stürmt heute. → **Dann bleiben wir zu Hause.**",
+       "reveal": true
+      },
+      {
+       "type": "quote",
+       "text": "[2] Es stürmt heute. → **Dann bleiben wir zu Hause und schauen einen Film.**",
        "reveal": true
       },
       {
@@ -5799,7 +5809,12 @@
       },
       {
        "type": "quote",
-       "text": "Bereit? → **Ja, jetzt bin ich bereit.**",
+       "text": "[1] Bereit? → **Ja, jetzt bin ich bereit.**",
+       "reveal": true
+      },
+      {
+       "type": "quote",
+       "text": "[2] Bereit? → **Ja, bereit. Wir gehen jetzt.**",
        "reveal": true
       },
       {
@@ -6208,7 +6223,12 @@
       },
       {
        "type": "quote",
-       "text": "Heute koche ich. → **Schneide bitte die Zwiebeln klein.**",
+       "text": "[1] Heute koche ich. → **Schneide bitte die Tomaten klein.**",
+       "reveal": true
+      },
+      {
+       "type": "quote",
+       "text": "[2] Heute koche ich. → **Noch etwas Salz, bitte.**",
        "reveal": true
       },
       {
