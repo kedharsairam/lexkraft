@@ -23,9 +23,10 @@ is a person's name, or is a placeholder (`{city}`, `{name}`, `{companion}`).
 | Clerk | Nein, das ist kostenlos. Hier ist Ihre Bestätigung. Willkommen in `{city}`! | No, that’s free. Here is your confirmation. Welcome to `{city}`! |
 | `{companion}`, outside | Geschafft! Jetzt bist du offiziell hier. | Done! Now you’re officially here. |
 | Clerk | Bitte unterschreiben Sie hier unten, bei der Adresse. | Please sign here below, by the address. |
-| You A | Gern. Einen Moment, bitte. | Gladly. One moment, please. |
-| You B | Wo genau? Hier unten? | Where exactly? Down here? |
-| You | Unten? Gern. So? | Below? Gladly. Like this? |
+| CHOICE A | Gern. Einen Moment, bitte. | Gladly. One moment, please. |
+| CHOICE B | Wo genau? Hier unten? | Where exactly? Down here? |
+| You | [1] Unten? Gern. So? | Below? Gladly. Like this? |
+| You | [2] Hier unten. Gern. So? | Down here. Gladly. Like this? |
 
 Country packs: DE Bürgeramt with Wohnungsgeberbestätigung, two weeks. AT Gemeinde (Vienna Bezirksamt), Meldezettel, three days. CH Einwohnerkontrolle, fourteen days, personal appearance.
 

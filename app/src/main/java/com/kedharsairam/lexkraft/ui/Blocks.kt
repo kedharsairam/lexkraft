@@ -131,6 +131,9 @@ fun BlockColumn(
     ruledAfter: Boolean = false,
     passageTitle: String? = null,
     wordMeanings: Map<String, String> = emptyMap(),
+    choices: Map<String, Int> = emptyMap(),
+    choiceScope: String = "",
+    onChoiceMade: (String, Int) -> Unit = { _, _ -> },
 ) {
     Column(modifier) {
         blocks.forEach { block ->
@@ -145,7 +148,7 @@ fun BlockColumn(
                         }
                     }
                 }
-                is TableBlock -> TableView(block, speaker, wordMeanings)
+                is TableBlock -> TableView(block, speaker, wordMeanings, choices, choiceScope, onChoiceMade)
                 is QuoteBlock -> QuoteView(block, speaker, passageTitle)
                 is ListBlock -> ListView(block)
             }

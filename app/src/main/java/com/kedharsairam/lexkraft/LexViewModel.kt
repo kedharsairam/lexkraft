@@ -42,6 +42,7 @@ class LexViewModel(application: Application) : AndroidViewModel(application) {
     private val voiceStore = VoiceStore(appContext)
     private val creatorStore = CreatorStore(appContext)
     private val reviewStore = com.kedharsairam.lexkraft.core.progress.ReviewStore(appContext)
+    private val choiceStore = com.kedharsairam.lexkraft.core.progress.ChoiceStore(appContext)
 
     /** Story identity; null until the learner finishes character setup. */
     var creatorProfile by mutableStateOf(creatorStore.load())
@@ -54,6 +55,14 @@ class LexViewModel(application: Application) : AndroidViewModel(application) {
 
     var textScale by mutableStateOf(paletteStore.loadTextScale())
         private set
+
+    var choices by mutableStateOf(choiceStore.loadAll())
+        private set
+
+    fun makeChoice(scope: String, option: Int) {
+        choiceStore.save(scope, option)
+        choices = choices + (scope to option)
+    }
 
     var reviewSchedule by mutableStateOf(reviewStore.loadAll())
         private set

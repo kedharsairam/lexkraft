@@ -62,6 +62,9 @@ internal fun DialogTable(
     block: TableBlock,
     speaker: Speaker?,
     wordMeanings: Map<String, String> = emptyMap(),
+    choices: Map<String, Int> = emptyMap(),
+    choiceScope: String = "",
+    onChoiceMade: (String, Int) -> Unit = { _, _ -> },
 ) {
     val t = LocalInstrument.current
     val hasSpeakerCol = block.header.firstOrNull()?.isBlank() == true
@@ -94,12 +97,43 @@ internal fun DialogTable(
     var utteranceCounter by remember(block) { mutableIntStateOf(0) }
     val uiHandler = remember { Handler(Looper.getMainLooper()) }
 
+    // Branching: CHOICE A/B rows are tappable options. Lines whose
+    // German starts with [1] or [2] belong to that option and only
+    // appear (and play) once the learner has chosen.
+    fun choiceOptionIndex(label: String): Int? {
+        val upper = label.trim().uppercase()
+        if (!upper.startsWith("CHOICE")) return null
+        return when {
+            upper.endsWith("B") || upper.endsWith("2") -> 1
+            else -> 0
+        }
+    }
+
+    fun branchIndex(text: String): Int? =
+        Regex("^\\[(\\d+)\\]\\s*").find(text)?.groupValues?.get(1)?.toIntOrNull()?.minus(1)
+
+    fun stripBranch(text: String): String =
+        text.replace(Regex("^\\[\\d+\\]\\s*"), "")
+
+    val chosenChoice: Int? = choiceScope.takeIf { it.isNotBlank() }?.let { choices[it] }
+    val playbackIndices: List<Int> = block.rows.indices.filter { idx ->
+        val row = block.rows[idx]
+        val label = if (hasSpeakerCol) row.getOrNull(0) ?: "" else ""
+        val option = choiceOptionIndex(label)
+        val branch = branchIndex(row.getOrNull(targetCol) ?: "")
+        when {
+            option != null -> chosenChoice == option
+            branch != null -> chosenChoice == branch
+            else -> true
+        }
+    }
+
     fun speakRow(index: Int, queue: Boolean) {
         val spk = speaker ?: return
         val row = block.rows.getOrNull(index) ?: return
         val id = "dlg-$index-${utteranceCounter++}"
         utteranceIds[id] = index
-        val text = row.getOrNull(targetCol) ?: ""
+        val text = stripBranch(row.getOrNull(targetCol) ?: "")
         if (hasSpeakerCol) {
             spk.speakAs(row.getOrNull(0) ?: "", text, queue = queue, utteranceId = id)
         } else {
@@ -122,13 +156,14 @@ internal fun DialogTable(
                 if (started) {
                     currentIndex = idx
                 } else if (shadowMode) {
-                    if (idx < block.rows.lastIndex) {
-                        uiHandler.postDelayed({ speakRow(idx + 1, queue = false) }, 1_200)
+                    val next = playbackIndices.getOrNull(playbackIndices.indexOf(idx) + 1)
+                    if (next != null) {
+                        uiHandler.postDelayed({ speakRow(next, queue = false) }, 1_200)
                     } else {
                         shadowMode = false
                         currentIndex = -1
                     }
-                } else if (idx == block.rows.lastIndex) {
+                } else if (idx == playbackIndices.lastOrNull()) {
                     currentIndex = -1
                 }
             }
@@ -166,7 +201,7 @@ internal fun DialogTable(
                     .background(Brush.horizontalGradient(listOf(t.accent1, t.accent2)))
                     .clickable(interactionSource = playInteraction, indication = null) {
                         shadowMode = false
-                        block.rows.indices.forEach { i -> speakRow(i, queue = i != 0) }
+                        playbackIndices.forEachIndexed { pos, original -> speakRow(original, queue = pos != 0) }
                     }
                     .padding(horizontal = 22.dp, vertical = 13.dp),
             ) {
@@ -189,7 +224,7 @@ internal fun DialogTable(
                     .border(1.dp, t.rule, RoundedCornerShape(999.dp))
                     .clickable {
                         shadowMode = true
-                        if (block.rows.isNotEmpty()) speakRow(0, queue = false)
+                        playbackIndices.firstOrNull()?.let { speakRow(it, queue = false) }
                     }
                     .padding(horizontal = 16.dp, vertical = 10.dp),
             ) {
@@ -308,6 +343,62 @@ internal fun DialogTable(
         block.rows.forEachIndexed { r, row ->
             val speakerLabel = if (hasSpeakerCol) (row.getOrNull(0) ?: "") else ""
             val avatarColor = avatarColors[(speakerLabel.hashCode().mod(avatarColors.size) + avatarColors.size) % avatarColors.size]
+            val choiceOption = choiceOptionIndex(speakerLabel)
+            val branch = branchIndex(row.getOrNull(targetCol) ?: "")
+            if (choiceOption != null) {
+                val isChosen = chosenChoice == choiceOption
+                Column(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(vertical = 6.dp)
+                        .clip(RoundedCornerShape(18.dp))
+                        .background(if (isChosen) t.accent1.copy(alpha = 0.18f) else t.card.copy(alpha = 0.82f))
+                        .border(1.dp, if (isChosen) t.accent1 else t.rule, RoundedCornerShape(18.dp))
+                        .clickable {
+                            if (choiceScope.isNotBlank()) {
+                                onChoiceMade(choiceScope, choiceOption)
+                            }
+                            speaker?.speakAs("You", stripBranch(row.getOrNull(targetCol) ?: ""))
+                        }
+                        .padding(horizontal = 15.dp, vertical = 12.dp),
+                ) {
+                    Text(
+                        text = "YOUR CHOICE · TAP ONE",
+                        color = t.accent1,
+                        fontSize = 11.sp,
+                        fontWeight = FontWeight.Bold,
+                        letterSpacing = 1.sp,
+                    )
+                    Text(
+                        text = inlineMarkdown(row.getOrNull(targetCol) ?: ""),
+                        color = t.ink,
+                        fontSize = 16.sp,
+                        lineHeight = 22.sp,
+                        fontWeight = FontWeight.SemiBold,
+                        fontFamily = FontFamily.SansSerif,
+                        modifier = Modifier.padding(top = 4.dp),
+                    )
+                    val optionGloss = row.getOrNull(glossCol)
+                    if (!optionGloss.isNullOrBlank()) {
+                        Text(
+                            text = inlineMarkdown(optionGloss, codeFamily = FontFamily.SansSerif),
+                            color = t.inkMuted,
+                            fontSize = 12.5.sp,
+                            lineHeight = 17.sp,
+                            modifier = Modifier.padding(top = 3.dp),
+                        )
+                    }
+                    if (isChosen) {
+                        Text(
+                            text = "Chosen. The story continues this way.",
+                            color = t.accent1,
+                            fontSize = 12.sp,
+                            fontWeight = FontWeight.Bold,
+                            modifier = Modifier.padding(top = 6.dp),
+                        )
+                    }
+                }
+            } else if (branch == null || branch == chosenChoice) {
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
@@ -352,7 +443,7 @@ internal fun DialogTable(
                         )
                         .padding(horizontal = 15.dp, vertical = 12.dp),
                 ) {
-                    val plainAnnotated = inlineMarkdown(row.getOrNull(targetCol) ?: "")
+                    val plainAnnotated = inlineMarkdown(stripBranch(row.getOrNull(targetCol) ?: ""))
                     val wordAnnotated = remember(plainAnnotated.text) {
                         val builder = AnnotatedString.Builder(plainAnnotated)
                         Regex("[A-Za-zÄÖÜäöüß]+").findAll(plainAnnotated.text).forEach { match ->
@@ -402,7 +493,7 @@ internal fun DialogTable(
                     val gloss = row.getOrNull(glossCol)
                     if (!gloss.isNullOrBlank()) {
                         Text(
-                            text = inlineMarkdown(gloss, codeFamily = FontFamily.SansSerif),
+                            text = inlineMarkdown(stripBranch(gloss), codeFamily = FontFamily.SansSerif),
                             color = t.inkMuted,
                             fontSize = 12.5.sp,
                             lineHeight = 17.sp,
@@ -432,6 +523,7 @@ internal fun DialogTable(
                         )
                     }
                 }
+            }
             }
         }
     }

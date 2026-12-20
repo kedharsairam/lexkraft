@@ -17,9 +17,10 @@ fails the build otherwise.
 | Newcomer | Entschuldigung, wo ist der Zug in die Stadt? | Excuse me, where is the train into the city? |
 | You | Willkommen in `{city}`! Der Zug ist auf Gleis drei, dort hinten. Eine Fahrkarte kostet zwölf Euro fünfzig. | Welcome to `{city}`! The train is at platform three, over there. A ticket costs twelve fifty. |
 | Newcomer | Danke! Sprechen Sie langsam, bitte. Ich verstehe noch wenig. | Thanks! Please speak slowly. I still understand little. |
-| You A | Gern geschehen. Ich zeige dir den Weg. | You’re welcome. I’ll show you the way. |
-| You B | Gern geschehen. Komm, wir gehen zusammen. | You’re welcome. Come, we’ll go together. |
-| You | Gleich bist du da. | You’ll be there soon. |
+| CHOICE A | Gern geschehen. Ich zeige dir den Weg. | You’re welcome. I’ll show you the way. |
+| CHOICE B | Gern geschehen. Komm, wir gehen zusammen. | You’re welcome. Come, we’ll go together. |
+| You | [1] Gleich bist du da. | You’ll be there soon. |
+| You | [2] Gleich sind wir da. | We’ll be there soon. |
 | You, to `{companion}` nearby | Siehst du? Jetzt helfe ich. | You see? Now I’m the one helping. |
 | `{companion}` | Ich sehe es. Willkommen zu Hause. | I see it. Welcome home. |
 

@@ -104,6 +104,7 @@ fun SettingsScreen(
     onOpenRecaps: () -> Unit = {},
     onOpenMissions: () -> Unit = {},
     onOpenPassPlay: () -> Unit = {},
+    onOpenPostCredits: () -> Unit = {},
     onOpenWhatsNew: () -> Unit = {},
     onExportProgress: () -> Unit = {},
     textScale: Float = 1f,
@@ -235,6 +236,8 @@ fun SettingsScreen(
             GroupNavRow("Real-world missions", "Use this week's chunks out in the world", onOpenMissions)
             Hairline(t.rule)
             GroupNavRow("Pass and play", "Two players, one phone, one scene", onOpenPassPlay)
+            Hairline(t.rule)
+            GroupNavRow("Post-credits lines", "The closing line of every episode", onOpenPostCredits)
         }
 
         SectionHeader("APPEARANCE")

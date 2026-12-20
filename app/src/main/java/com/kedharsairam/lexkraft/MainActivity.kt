@@ -92,6 +92,7 @@ import com.kedharsairam.lexkraft.ui.CultureScreen
 import com.kedharsairam.lexkraft.ui.MissionsScreen
 import com.kedharsairam.lexkraft.ui.PassPlayScreen
 import com.kedharsairam.lexkraft.ui.RecapsScreen
+import com.kedharsairam.lexkraft.ui.PostCreditsScreen
 import com.kedharsairam.lexkraft.ui.FirstRunScreen
 
 class MainActivity : ComponentActivity() {
@@ -227,6 +228,7 @@ class MainActivity : ComponentActivity() {
                                 "recaps" -> RecapsScreen(course = course, speaker = speaker, onBack = { nav = nav.openSettings("root") })
                                 "missions" -> MissionsScreen(course = course, speaker = speaker, onBack = { nav = nav.openSettings("root") })
                                 "passplay" -> PassPlayScreen(course = course, speaker = speaker, onBack = { nav = nav.openSettings("root") })
+                                "postcredits" -> PostCreditsScreen(course = course, speaker = speaker, onBack = { nav = nav.openSettings("root") })
                                 "placement" -> PlacementScreen(course = course, speaker = speaker, onBack = { nav = nav.openSettings("root") }, onOpenUnit = { nav = nav.openUnitAt(it) })
                                 "whatsnew" -> WhatsNewScreen(onBack = { nav = nav.openSettings("root") })
                                 "voice" -> VoiceScreen(
@@ -266,6 +268,7 @@ class MainActivity : ComponentActivity() {
                                     onOpenRecaps = { nav = nav.openSettings("recaps") },
                                     onOpenMissions = { nav = nav.openSettings("missions") },
                                     onOpenPassPlay = { nav = nav.openSettings("passplay") },
+                                    onOpenPostCredits = { nav = nav.openSettings("postcredits") },
                                     onOpenWhatsNew = { nav = nav.openSettings("whatsnew") },
                                     textScale = vm.textScale,
                                     onSelectTextScale = { vm.selectTextScale(it) },
@@ -322,6 +325,8 @@ class MainActivity : ComponentActivity() {
                                     onBack = { nav = nav.closeUnit() },
                                     onGear = { nav = nav.openSettings("root") },
                                     speaker = speaker,
+                                    choices = vm.choices,
+                                    onChoiceMade = { scope, option -> vm.makeChoice(scope, option) },
                                 )
                             }
                         }

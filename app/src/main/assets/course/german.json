@@ -2270,19 +2270,24 @@
          "Please sign here below, by the address."
         ],
         [
-         "You A",
+         "CHOICE A",
          "Gern. Einen Moment, bitte.",
          "Gladly. One moment, please."
         ],
         [
-         "You B",
+         "CHOICE B",
          "Wo genau? Hier unten?",
          "Where exactly? Down here?"
         ],
         [
          "You",
-         "Unten? Gern. So?",
+         "[1] Unten? Gern. So?",
          "Below? Gladly. Like this?"
+        ],
+        [
+         "You",
+         "[2] Hier unten. Gern. So?",
+         "Down here. Gladly. Like this?"
         ]
        ],
        "dialog": true
@@ -17425,19 +17430,24 @@
          "Thanks! Please speak slowly. I still understand little."
         ],
         [
-         "You A",
+         "CHOICE A",
          "Gern geschehen. Ich zeige dir den Weg.",
          "You’re welcome. I’ll show you the way."
         ],
         [
-         "You B",
+         "CHOICE B",
          "Gern geschehen. Komm, wir gehen zusammen.",
          "You’re welcome. Come, we’ll go together."
         ],
         [
          "You",
-         "Gleich bist du da.",
+         "[1] Gleich bist du da.",
          "You’ll be there soon."
+        ],
+        [
+         "You",
+         "[2] Gleich sind wir da.",
+         "We’ll be there soon."
         ],
         [
          "You, to `{companion}` nearby",

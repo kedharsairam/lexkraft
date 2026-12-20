@@ -46,9 +46,16 @@ import com.kedharsairam.lexkraft.ui.theme.LocalInstrument
 import com.kedharsairam.lexkraft.ui.theme.LocalReducedMotion
 
 @Composable
-internal fun TableView(block: TableBlock, speaker: Speaker?, wordMeanings: Map<String, String> = emptyMap()) {
+internal fun TableView(
+    block: TableBlock,
+    speaker: Speaker?,
+    wordMeanings: Map<String, String> = emptyMap(),
+    choices: Map<String, Int> = emptyMap(),
+    choiceScope: String = "",
+    onChoiceMade: (String, Int) -> Unit = { _, _ -> },
+) {
     if (block.dialog) {
-        DialogTable(block, speaker, wordMeanings)
+        DialogTable(block, speaker, wordMeanings, choices, choiceScope, onChoiceMade)
         return
     }
     val t = LocalInstrument.current
