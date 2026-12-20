@@ -109,7 +109,9 @@ a placeholder (`{city}`, `{name}`, `{companion}`). `tools/check_unit_vocab.py` f
 
 `{companion}` asks what you decided. Answer in two lines.
 
-> Und? → **Die Wohnung ist frei ab Mai. Ich melde mich morgen.**
+> [1] Und? → **Die Küche ist neu. Ich melde mich morgen.**
+
+> [2] Und? → **Der Balkon ist klein, aber sonnig. Ich melde mich morgen.**
 
 1. Ist die Wohnung frei? → **Ja, ab Mai.**
 2. Wann kannst du einziehen? → **Am ersten Juni.**

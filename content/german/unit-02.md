@@ -115,7 +115,9 @@ Numbers before nouns need no article. The price is the sentence.
 
 The train rolls. {companion}’s message is still on your phone. Answer it in German, out loud.
 
-> Ich warte an der Tür. Bis gleich! → **Gleich bin ich da!**
+> [1] Ich warte an der Tür. Bis gleich! → **Gleich bin ich da!**
+
+> [2] Ich warte an der Tür. Bis gleich! → **Gleich bin ich da! Zwölf Euro fünfzig.**
 
 1. Was kostet die Fahrkarte? → **Zwölf Euro fünfzig.**
 2. Wie zahlst du? → **Mit Karte.**

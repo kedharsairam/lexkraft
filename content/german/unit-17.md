@@ -108,7 +108,9 @@ a placeholder (`{city}`, `{name}`, `{companion}`). `tools/check_unit_vocab.py` f
 
 Reminder note on the fridge. Say the plan back to {companion}.
 
-> Morgen um neun Uhr. → **Ja. Ich bringe meine Karte mit.**
+> [1] Morgen um neun Uhr. → **Ja. Ich bringe meine Karte mit. Foto vom Rücken.**
+
+> [2] Morgen um neun Uhr. → **Ja. Ich bringe meine Karte mit. Foto vom Arm.**
 
 1. Seit wann hast du Schmerzen? → **Seit gestern.**
 2. Wann ist der Termin? → **Morgen um neun Uhr.**

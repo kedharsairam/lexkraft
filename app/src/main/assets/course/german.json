@@ -711,7 +711,12 @@
       },
       {
        "type": "quote",
-       "text": "Ich warte an der Tür. Bis gleich! → **Gleich bin ich da!**",
+       "text": "[1] Ich warte an der Tür. Bis gleich! → **Gleich bin ich da!**",
+       "reveal": true
+      },
+      {
+       "type": "quote",
+       "text": "[2] Ich warte an der Tür. Bis gleich! → **Gleich bin ich da! Zwölf Euro fünfzig.**",
        "reveal": true
       },
       {
@@ -3039,7 +3044,12 @@
       },
       {
        "type": "quote",
-       "text": "Und? → **Die Wohnung ist frei ab Mai. Ich melde mich morgen.**",
+       "text": "[1] Und? → **Die Küche ist neu. Ich melde mich morgen.**",
+       "reveal": true
+      },
+      {
+       "type": "quote",
+       "text": "[2] Und? → **Der Balkon ist klein, aber sonnig. Ich melde mich morgen.**",
        "reveal": true
       },
       {
@@ -6565,7 +6575,12 @@
       },
       {
        "type": "quote",
-       "text": "Morgen um neun Uhr. → **Ja. Ich bringe meine Karte mit.**",
+       "text": "[1] Morgen um neun Uhr. → **Ja. Ich bringe meine Karte mit. Foto vom Rücken.**",
+       "reveal": true
+      },
+      {
+       "type": "quote",
+       "text": "[2] Morgen um neun Uhr. → **Ja. Ich bringe meine Karte mit. Foto vom Arm.**",
        "reveal": true
       },
       {
@@ -12722,7 +12737,12 @@
       },
       {
        "type": "quote",
-       "text": "Bus statt Zug? → **Ja. Dann fahren wir mit dem Bus.**",
+       "text": "[1] Bus statt Zug? → **Ja. Dann fahren wir mit dem Bus.**",
+       "reveal": true
+      },
+      {
+       "type": "quote",
+       "text": "[2] Bus statt Zug? → **Ja. Dann fahren wir mit dem Bus. Morgen ist es sonnig.**",
        "reveal": true
       },
       {

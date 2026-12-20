@@ -107,7 +107,9 @@ You report what is said. You do not claim it. Full reported speech lives in the 
 
 {companion} zips the bag. Confirm the plan in two lines.
 
-> Bus statt Zug? → **Ja. Dann fahren wir mit dem Bus.**
+> [1] Bus statt Zug? → **Ja. Dann fahren wir mit dem Bus.**
+
+> [2] Bus statt Zug? → **Ja. Dann fahren wir mit dem Bus. Morgen ist es sonnig.**
 
 1. Was hast du gelesen? → **Nur die Schlagzeilen.**
 2. Was heißt es morgen? → **Der Zug streikt.**
