@@ -86,6 +86,8 @@ import com.kedharsairam.lexkraft.ui.TravelScreen
 import com.kedharsairam.lexkraft.ui.CreatorScreen
 import com.kedharsairam.lexkraft.ui.PhrasesScreen
 import com.kedharsairam.lexkraft.ui.ReviewScreen
+import com.kedharsairam.lexkraft.ui.CompanionScreen
+import com.kedharsairam.lexkraft.ui.SessionScreen
 import com.kedharsairam.lexkraft.ui.FirstRunScreen
 
 class MainActivity : ComponentActivity() {
@@ -187,7 +189,8 @@ class MainActivity : ComponentActivity() {
                         label = "screen",
                     ) { destState ->
                         when (destState) {
-                            Dest.Review -> ReviewScreen(course = course, done = done, speaker = speaker)
+                            Dest.Review -> ReviewScreen(course = course, done = done, speaker = speaker, schedule = vm.reviewSchedule, onGrade = { term, good -> vm.gradeReview(term, good) })
+                            Dest.Session -> SessionScreen(course = course, done = done, onOpenLeaf = { unitIndex, leafIndex -> nav = nav.openUnitAt(unitIndex); openLeaf = leafIndex }, onOpenPractice = { nav = nav.openSettings(it) }, onOpenReview = { nav = nav.openReview() })
                             Dest.Phrases -> PhrasesScreen(course = course, done = done, speaker = speaker)
                             Dest.Creator -> CreatorScreen(
                                 initial = vm.creatorProfile,
@@ -215,6 +218,7 @@ class MainActivity : ComponentActivity() {
                                 "numbers" -> NumberDrillsScreen(speaker = speaker, onBack = { nav = nav.openSettings("root") })
                                 "letters" -> LettersScreen(speaker = speaker, onBack = { nav = nav.openSettings("root") })
                                 "patterns" -> PatternShelfScreen(course = course, speaker = speaker, onBack = { nav = nav.openSettings("root") })
+                                "companion" -> CompanionScreen(course = course, speaker = speaker, onBack = { nav = nav.openSettings("root") })
                                 "placement" -> PlacementScreen(course = course, speaker = speaker, onBack = { nav = nav.openSettings("root") }, onOpenUnit = { nav = nav.openUnitAt(it) })
                                 "whatsnew" -> WhatsNewScreen(onBack = { nav = nav.openSettings("root") })
                                 "voice" -> VoiceScreen(
@@ -249,6 +253,7 @@ class MainActivity : ComponentActivity() {
                                     onOpenLetters = { nav = nav.openSettings("letters") },
                                     onOpenPatterns = { nav = nav.openSettings("patterns") },
                                     onOpenPlacement = { nav = nav.openSettings("placement") },
+                                    onOpenCompanion = { nav = nav.openSettings("companion") },
                                     onOpenWhatsNew = { nav = nav.openSettings("whatsnew") },
                                     textScale = vm.textScale,
                                     onSelectTextScale = { vm.selectTextScale(it) },
@@ -288,6 +293,7 @@ class MainActivity : ComponentActivity() {
                                 },
                                 onOpenSettings = { nav = nav.openSettings("root") },
                                 onOpenMeter = { nav = nav.openMeter() },
+                                onOpenSession = { nav = nav.openSession() },
                                 showLanguageHint = !vm.languageHintSeen,
                                 onDismissLanguageHint = { vm.dismissLanguageHint() },
                             )

@@ -20,6 +20,7 @@ sealed interface Dest {
     data class SettingsDest(val section: String) : Dest
     data object Creator : Dest
     data object Review : Dest
+    data object Session : Dest
     data object Phrases : Dest
 }
 
@@ -27,6 +28,7 @@ sealed interface Dest {
 fun Dest.depth(): Int = when (this) {
     Dest.Creator -> 0
     Dest.Review -> 0
+    Dest.Session -> 0
     Dest.Phrases -> 0
     is Dest.UnitDest -> 1
     Dest.Meter -> 1
@@ -44,11 +46,13 @@ data class NavState(
     val showCreator: Boolean = false,
     val showReview: Boolean = false,
     val showPhrases: Boolean = false,
+    val showSession: Boolean = false,
 ) {
     fun dest(unitCount: Int, hasReport: Boolean): Dest = when {
         showCreator -> Dest.Creator
         settingsSection != null -> Dest.SettingsDest(settingsSection)
         showReview -> Dest.Review
+        showSession -> Dest.Session
         showPhrases -> Dest.Phrases
         showProgress && hasReport -> Dest.Meter
         openUnit in 0 until unitCount -> Dest.UnitDest(openUnit)
@@ -63,6 +67,7 @@ data class NavState(
     fun onBack(unitCount: Int, hasReport: Boolean): NavState = when (val d = dest(unitCount, hasReport)) {
         Dest.Creator -> copy(showCreator = false)
         Dest.Review -> copy(showReview = false)
+        Dest.Session -> copy(showSession = false)
         Dest.Phrases -> copy(showPhrases = false)
         is Dest.SettingsDest -> copy(settingsSection = if (d.section == "root") null else "root")
         Dest.Meter -> copy(showProgress = false)
@@ -84,16 +89,18 @@ data class NavState(
 
     fun closeCreator(): NavState = copy(showCreator = false)
 
-    fun openReview(): NavState = copy(showReview = true, showPhrases = false)
+    fun openReview(): NavState = copy(showReview = true, showPhrases = false, showSession = false)
 
-    fun openPhrases(): NavState = copy(showPhrases = true, showReview = false)
+    fun openPhrases(): NavState = copy(showPhrases = true, showReview = false, showSession = false)
 
-    fun goHomeTab(): NavState = copy(showReview = false, showPhrases = false)
+    fun openSession(): NavState = copy(showSession = true, showReview = false, showPhrases = false)
+
+    fun goHomeTab(): NavState = copy(showReview = false, showPhrases = false, showSession = false)
 }
 
 /** Saveable-state encoding (process-death safe); section null <-> "" sentinel. */
 internal fun NavState.encode(): List<Any> =
-    listOf(settingsSection ?: "", showProgress, openUnit, showCreator, showReview, showPhrases)
+    listOf(settingsSection ?: "", showProgress, openUnit, showCreator, showReview, showPhrases, showSession)
 
 internal fun decodeNavState(saved: List<Any>): NavState = NavState(
     settingsSection = (saved[0] as String).ifEmpty { null },
@@ -102,6 +109,7 @@ internal fun decodeNavState(saved: List<Any>): NavState = NavState(
     showCreator = saved.getOrNull(3) as? Boolean ?: false,
     showReview = saved.getOrNull(4) as? Boolean ?: false,
     showPhrases = saved.getOrNull(5) as? Boolean ?: false,
+    showSession = saved.getOrNull(6) as? Boolean ?: false,
 )
 
 val NavStateSaver: Saver<MutableState<NavState>, List<Any>> = Saver(

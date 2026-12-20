@@ -72,6 +72,14 @@ internal fun DialogTable(block: TableBlock, speaker: Speaker?) {
     var currentIndex by remember(block) { mutableIntStateOf(-1) }
     var shadowMode by remember(block) { mutableStateOf(false) }
     var repeatThree by remember(block) { mutableStateOf(false) }
+    var sleepMinutes by remember(block) { mutableIntStateOf(0) }
+    val sleepStop = remember {
+        Runnable {
+            speaker?.stop()
+            shadowMode = false
+            currentIndex = -1
+        }
+    }
     val reportContext = LocalContext.current
     val utteranceIds = remember(block) { mutableMapOf<String, Int>() }
     var utteranceCounter by remember(block) { mutableIntStateOf(0) }
@@ -120,6 +128,15 @@ internal fun DialogTable(block: TableBlock, speaker: Speaker?) {
             speaker?.utteranceListener = null
             uiHandler.removeCallbacksAndMessages(null)
         }
+    }
+
+    // Sleep timer: stops speech after the chosen minutes and
+    // cancels itself when the choice changes or the scene leaves.
+    DisposableEffect(sleepMinutes) {
+        if (sleepMinutes > 0) {
+            uiHandler.postDelayed(sleepStop, sleepMinutes * 60_000L)
+        }
+        onDispose { uiHandler.removeCallbacks(sleepStop) }
     }
 
     if (speaker != null && speaker.status == Speaker.Status.Ready) {
@@ -205,6 +222,34 @@ internal fun DialogTable(block: TableBlock, speaker: Speaker?) {
                 Text(
                     text = "Repeat x3",
                     color = if (repeatThree) t.paper else t.ink,
+                    fontSize = 13.sp,
+                    fontWeight = FontWeight.Bold,
+                )
+            }
+            Box(
+                modifier = Modifier
+                    .heightIn(min = 44.dp)
+                    .clip(RoundedCornerShape(999.dp))
+                    .background(if (sleepMinutes > 0) t.accent1 else t.card)
+                    .border(1.dp, if (sleepMinutes > 0) t.accent1 else t.rule, RoundedCornerShape(999.dp))
+                    .clickable {
+                        sleepMinutes = when (sleepMinutes) {
+                            0 -> 5
+                            5 -> 10
+                            10 -> 20
+                            else -> 0
+                        }
+                    }
+                    .padding(horizontal = 16.dp, vertical = 10.dp),
+            ) {
+                Text(
+                    text = when (sleepMinutes) {
+                        0 -> "Sleep: off"
+                        5 -> "Sleep 5m"
+                        10 -> "Sleep 10m"
+                        else -> "Sleep 20m"
+                    },
+                    color = if (sleepMinutes > 0) t.paper else t.ink,
                     fontSize = 13.sp,
                     fontWeight = FontWeight.Bold,
                 )

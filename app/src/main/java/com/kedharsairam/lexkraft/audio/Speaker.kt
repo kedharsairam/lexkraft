@@ -70,6 +70,17 @@ class Speaker(
         castAssignments = assignments
     }
 
+    /** The companion's story name, set by the owner from the creator profile. */
+    var companionName: String? = null
+        private set
+
+    fun setCompanionName(name: String?) {
+        companionName = name?.takeIf { it.isNotBlank() }
+    }
+
+    /** Cast key for a dialog label from the templated course. */
+    fun keyForLabel(label: String): String = castKey(label, companionName)
+
     /** Reports (utteranceId, started) on the main thread; one owner at a time. */
     var utteranceListener: ((String, Boolean) -> Unit)? = null
 
@@ -175,7 +186,7 @@ class Speaker(
             engine.setPitch(1.0f)
             return
         }
-        val key = castKey(label)
+        val key = keyForLabel(label)
         val assigned = castAssignments[key]?.let { wanted ->
             voices.firstOrNull { it.name == wanted }
         }
@@ -232,9 +243,19 @@ class Speaker(
          * platform announcements share one voice, and all other
          * roles keep their own name.
          */
-        fun castKey(label: String): String {
+        fun castKey(label: String): String = castKey(label, null)
+
+        /**
+         * The course loader substitutes the companion's real name
+         * into labels, so the placeholder form is only half the
+         * story: a label starting with the companion's name (with
+         * any ", supermarket" style suffix) is the companion too.
+         */
+        fun castKey(label: String, companionName: String?): String {
             val trimmed = label.trim()
+            val bare = trimmed.removeSurrounding("`")
             return when {
+                companionName != null && bare.startsWith(companionName) -> "Companion"
                 trimmed.startsWith("You") -> "You"
                 trimmed.contains("{companion}") -> "Companion"
                 trimmed.contains("Announcement") -> "Announcement"

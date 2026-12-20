@@ -99,6 +99,7 @@ fun SettingsScreen(
     onOpenLetters: () -> Unit = {},
     onOpenPatterns: () -> Unit = {},
     onOpenPlacement: () -> Unit = {},
+    onOpenCompanion: () -> Unit = {},
     onOpenWhatsNew: () -> Unit = {},
     onExportProgress: () -> Unit = {},
     textScale: Float = 1f,
@@ -220,6 +221,8 @@ fun SettingsScreen(
             GroupNavRow("Pattern shelf", "The one pattern from each episode", onOpenPatterns)
             Hairline(t.rule)
             GroupNavRow("Find my level", "Ten questions, a suggested starting episode", onOpenPlacement)
+            Hairline(t.rule)
+            GroupNavRow("Companion messages", "Every line your companion speaks, in order", onOpenCompanion)
         }
 
         SectionHeader("APPEARANCE")

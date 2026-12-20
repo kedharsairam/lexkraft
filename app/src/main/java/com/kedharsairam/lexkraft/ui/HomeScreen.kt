@@ -69,6 +69,7 @@ fun HomeScreen(
     onOpenUnit: (unitIndex: Int, leafIndex: Int) -> Unit,
     onOpenSettings: () -> Unit,
     onOpenMeter: () -> Unit,
+    onOpenSession: () -> Unit = {},
     showLanguageHint: Boolean,
     onDismissLanguageHint: () -> Unit,
 ) {
@@ -301,6 +302,35 @@ fun HomeScreen(
                     )
                     ArrowRightIcon(18.dp, t.paper)
                 }
+            }
+            // Ten-minute session: one scene, one dictation, one drill.
+            Spacer(Modifier.height(12.dp))
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .heightIn(min = 54.dp)
+                    .clip(RoundedCornerShape(16.dp))
+                    .background(t.card)
+                    .border(1.dp, t.rule, RoundedCornerShape(16.dp))
+                    .clickable { onOpenSession() }
+                    .padding(horizontal = 18.dp, vertical = 12.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Column(Modifier.weight(1f)) {
+                    Text(
+                        text = "Today in about 10 minutes",
+                        color = t.ink,
+                        fontSize = 15.sp,
+                        fontWeight = FontWeight.Bold,
+                    )
+                    Text(
+                        text = "One scene, one dictation, one quick drill.",
+                        color = t.inkMuted,
+                        fontSize = 12.5.sp,
+                        modifier = Modifier.padding(top = 2.dp),
+                    )
+                }
+                ArrowRightIcon(18.dp, t.inkMuted)
             }
             if (showLanguageHint) {
                 Spacer(Modifier.height(18.dp))

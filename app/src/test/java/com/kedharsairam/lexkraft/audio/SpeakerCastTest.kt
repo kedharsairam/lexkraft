@@ -22,6 +22,15 @@ class SpeakerCastTest {
     }
 
     @Test
+    fun `templated companion names map to Companion`() {
+        assertEquals("Companion", Speaker.castKey("Lena", "Lena"))
+        assertEquals("Companion", Speaker.castKey("Lena, supermarket", "Lena"))
+        assertEquals("Companion", Speaker.castKey("Lena (message)", "Lena"))
+        assertEquals("Clerk", Speaker.castKey("Clerk", "Lena"))
+        assertEquals("You", Speaker.castKey("You, at the door", "Lena"))
+    }
+
+    @Test
     fun `other roles keep their own name`() {
         assertEquals("Clerk", Speaker.castKey("Clerk"))
         assertEquals("Lead / lecturer", Speaker.castKey("  Lead / lecturer "))

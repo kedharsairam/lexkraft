@@ -41,6 +41,7 @@ class LexViewModel(application: Application) : AndroidViewModel(application) {
     private val languageStore = LanguageStore(appContext)
     private val voiceStore = VoiceStore(appContext)
     private val creatorStore = CreatorStore(appContext)
+    private val reviewStore = com.kedharsairam.lexkraft.core.progress.ReviewStore(appContext)
 
     /** Story identity; null until the learner finishes character setup. */
     var creatorProfile by mutableStateOf(creatorStore.load())
@@ -53,6 +54,14 @@ class LexViewModel(application: Application) : AndroidViewModel(application) {
 
     var textScale by mutableStateOf(paletteStore.loadTextScale())
         private set
+
+    var reviewSchedule by mutableStateOf(reviewStore.loadAll())
+        private set
+
+    fun gradeReview(term: String, good: Boolean) {
+        val next = reviewStore.grade(term, good, System.currentTimeMillis())
+        reviewSchedule = reviewSchedule + (term to next)
+    }
 
     var castAssignments by mutableStateOf(
         voiceStore.loadCast(com.kedharsairam.lexkraft.audio.MAIN_CAST.map { it.key })
@@ -91,6 +100,7 @@ class LexViewModel(application: Application) : AndroidViewModel(application) {
     fun saveCreator(profile: CreatorProfile) {
         creatorStore.save(profile)
         creatorProfile = profile
+        speakerInstance?.setCompanionName(profile.companionName)
         val fileName = loadedFile ?: loadingFor ?: return
         loadedFile = null
         loadCourse(fileName)
@@ -165,6 +175,7 @@ class LexViewModel(application: Application) : AndroidViewModel(application) {
             initialVoiceName = voiceStore.loadVoiceName(),
         ).also {
             it.loadCast(castAssignments)
+            it.setCompanionName((creatorProfile ?: com.kedharsairam.lexkraft.core.creator.CreatorProfile()).companionName)
             speakerInstance = it
             speakerLocale = course.locale
         }

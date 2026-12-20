@@ -38,14 +38,18 @@ import com.kedharsairam.lexkraft.ui.theme.Space
 
 /**
  * Review deck (Obsidian v5): vocab items from finished episodes as
- * tap-to-flip cards. Again/Good advance locally; scheduling depth
- * (per-item intervals) lands with the full deck build.
+ * tap-to-flip cards. Terms seen before come first when due, oldest
+ * due first; new terms follow in story order. Again brings a term
+ * back in ten minutes. Good climbs 1, 3, 7, 16, 35, 90 days. The
+ * schedule lives on device in ReviewStore.
  */
 @Composable
 fun ReviewScreen(
     course: CourseDoc,
     done: Set<String>,
     speaker: Speaker?,
+    schedule: Map<String, com.kedharsairam.lexkraft.core.progress.ReviewState> = emptyMap(),
+    onGrade: (String, Boolean) -> Unit = { _, _ -> },
 ) {
     val t = LocalInstrument.current
     val finished = course.units.filter { unit ->
@@ -65,7 +69,15 @@ fun ReviewScreen(
             }
         } ?: emptyList()
     }
-    val cards = if (deck.isNotEmpty()) deck else fallback
+    val allCards = if (deck.isNotEmpty()) deck else fallback
+    val cards = remember(allCards, schedule) {
+        val now = System.currentTimeMillis()
+        val dueKnown = allCards
+            .filter { (item, _) -> schedule[item]?.let { it.dueMs <= now } == true }
+            .sortedBy { (item, _) -> schedule[item]?.dueMs ?: Long.MAX_VALUE }
+        val fresh = allCards.filter { (item, _) -> item !in schedule }
+        dueKnown + fresh
+    }
     var index by remember(course) { mutableIntStateOf(0) }
     var flipped by remember(course) { mutableStateOf(false) }
 
@@ -79,7 +91,7 @@ fun ReviewScreen(
     ) {
         Spacer(Modifier.height(20.dp))
         Text(
-            text = "Today · ${cards.size - index.coerceAtMost(cards.size)} due",
+            text = "Today · ${cards.size} due",
             color = t.inkMuted,
             fontSize = 13.sp,
             fontWeight = FontWeight.SemiBold,
@@ -166,7 +178,7 @@ fun ReviewScreen(
                         .background(t.card)
                         .border(1.dp, t.rule, RoundedCornerShape(16.dp))
                         .clickable {
-                            index += 1
+                            onGrade(item, false)
                             flipped = false
                         }
                         .padding(vertical = 14.dp),
@@ -183,7 +195,7 @@ fun ReviewScreen(
                         .background(t.accent1.copy(alpha = 0.25f))
                         .border(1.dp, t.accent1, RoundedCornerShape(16.dp))
                         .clickable {
-                            index += 1
+                            onGrade(item, true)
                             flipped = false
                         }
                         .padding(vertical = 14.dp),
