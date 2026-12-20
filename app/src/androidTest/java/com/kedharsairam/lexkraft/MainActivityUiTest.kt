@@ -128,10 +128,10 @@ class MainActivityUiTest {
         waitForText("Voice & sound")
         composeRule.onNodeWithText("Settings").assertIsDisplayed()
         // Normalize first: Mesh selected regardless of any earlier run.
-        composeRule.onNodeWithContentDescription("Mesh").performClick()
+        composeRule.onNodeWithContentDescription("Mesh").performScrollTo().performClick()
         composeRule.onNodeWithContentDescription("Mesh").assertIsSelected()
         composeRule.onNodeWithContentDescription("Ember").assertIsNotSelected()
-        composeRule.onNodeWithContentDescription("Ember").performClick()
+        composeRule.onNodeWithContentDescription("Ember").performScrollTo().performClick()
         composeRule.onNodeWithContentDescription("Ember").assertIsSelected()
         composeRule.onNodeWithContentDescription("Mesh").assertIsNotSelected()
     }

@@ -73,6 +73,10 @@ import com.kedharsairam.lexkraft.ui.theme.LexKraftTheme
 import com.kedharsairam.lexkraft.ui.WarningTriangleIcon
 import com.kedharsairam.lexkraft.ui.BottomTabBar
 import com.kedharsairam.lexkraft.ui.HeritageScreen
+import com.kedharsairam.lexkraft.ui.DictationScreen
+import com.kedharsairam.lexkraft.ui.DictionaryScreen
+import com.kedharsairam.lexkraft.ui.LettersScreen
+import com.kedharsairam.lexkraft.ui.NumberDrillsScreen
 import com.kedharsairam.lexkraft.ui.TranslatorScreen
 import com.kedharsairam.lexkraft.ui.TravelScreen
 import com.kedharsairam.lexkraft.ui.CreatorScreen
@@ -202,6 +206,10 @@ class MainActivity : ComponentActivity() {
                                 "translator" -> TranslatorScreen(course = course, speaker = speaker, onBack = { nav = nav.openSettings("root") })
                                 "heritage" -> HeritageScreen(speaker = speaker, onBack = { nav = nav.openSettings("root") })
                                 "travel" -> TravelScreen(speaker = speaker, onBack = { nav = nav.openSettings("root") })
+                                "dictation" -> DictationScreen(course = course, speaker = speaker, onBack = { nav = nav.openSettings("root") })
+                                "dictionary" -> DictionaryScreen(course = course, speaker = speaker, onBack = { nav = nav.openSettings("root") })
+                                "numbers" -> NumberDrillsScreen(speaker = speaker, onBack = { nav = nav.openSettings("root") })
+                                "letters" -> LettersScreen(speaker = speaker, onBack = { nav = nav.openSettings("root") })
                                 "voice" -> VoiceScreen(
                                     speaker = speaker,
                                     locale = course.locale,
@@ -224,6 +232,10 @@ class MainActivity : ComponentActivity() {
                                     onOpenTranslator = { nav = nav.openSettings("translator") },
                                     onOpenHeritage = { nav = nav.openSettings("heritage") },
                                     onOpenTravel = { nav = nav.openSettings("travel") },
+                                    onOpenDictation = { nav = nav.openSettings("dictation") },
+                                    onOpenDictionary = { nav = nav.openSettings("dictionary") },
+                                    onOpenNumbers = { nav = nav.openSettings("numbers") },
+                                    onOpenLetters = { nav = nav.openSettings("letters") },
                                 )
                             }
                             Dest.Meter -> report?.let { MeterScreen(report = it, onBack = { nav = nav.closeMeter() }, onGear = { nav = nav.openSettings("root") }) }

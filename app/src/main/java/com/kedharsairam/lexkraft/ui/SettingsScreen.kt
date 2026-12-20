@@ -93,6 +93,10 @@ fun SettingsScreen(
     onOpenTranslator: () -> Unit = {},
     onOpenHeritage: () -> Unit = {},
     onOpenTravel: () -> Unit = {},
+    onOpenDictation: () -> Unit = {},
+    onOpenDictionary: () -> Unit = {},
+    onOpenNumbers: () -> Unit = {},
+    onOpenLetters: () -> Unit = {},
 ) {
     val t = LocalInstrument.current
     val context = LocalContext.current
@@ -198,6 +202,14 @@ fun SettingsScreen(
             GroupNavRow("Travel cards", "Big lines to show, tap to hear", onOpenTravel)
             Hairline(t.rule)
             GroupNavRow("World Heritage", "Every UNESCO site worldwide, offline", onOpenHeritage)
+            Hairline(t.rule)
+            GroupNavRow("Dictation", "Hear a story line, type it in German", onOpenDictation)
+            Hairline(t.rule)
+            GroupNavRow("Word dictionary", "Every course word, its episode and example", onOpenDictionary)
+            Hairline(t.rule)
+            GroupNavRow("Number drills", "Hear German numbers, tap the digits", onOpenNumbers)
+            Hairline(t.rule)
+            GroupNavRow("Letters", "Trace a to z, ä ö ü ß and digraphs", onOpenLetters)
         }
 
         SectionHeader("APPEARANCE")
