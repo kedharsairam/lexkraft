@@ -20639,6 +20639,714 @@
      ]
     }
    ]
+  },
+  {
+   "id": "unit-54",
+   "number": 54,
+   "language": "German",
+   "title": "Arbeit und Team",
+   "station": "B2",
+   "totalUnits": 60,
+   "targetMinutes": "25-30",
+   "entries": "Formal & Future, Episode 54 (after the journey)",
+   "meta": "Station B2 · Unit 54 of 60 (+ German plates) · target time 25-30 minutes · Formal & Future, Episode 54 (after the journey)",
+   "provenance": [
+    "Provenance: original story episode. Job and study lines reuse Episode 25 exactly; every other German word is in Units 1-54, is a person's name, or is a placeholder (`{city}`, `{name}`, `{companion}`). `tools/check_unit_vocab.py` fails the build otherwise.",
+    "**Authoring rule:** the team lunch is the grammar. Short lines, real choices."
+   ],
+   "leaves": [
+    {
+     "index": 1,
+     "label": "Scene",
+     "title": "lunch with the team",
+     "blocks": [
+      {
+       "type": "table",
+       "header": [
+        "",
+        "German",
+        "English"
+       ],
+       "rows": [
+        [
+         "Lead / lecturer",
+         "Willkommen im Team! Heute essen wir zusammen.",
+         "Welcome to the team! Today we eat together."
+        ],
+        [
+         "You",
+         "[JOB] Ich arbeite hier als …",
+         "I work here as …"
+        ],
+        [
+         "You",
+         "[STUDY] Ich lerne hier jeden Tag.",
+         "I learn here every day."
+        ],
+        [
+         "Colleague / fellow student",
+         "Ich nehme Pasta. Und du?",
+         "I’ll have pasta. And you?"
+        ],
+        [
+         "CHOICE A",
+         "Ich nehme Pasta, bitte.",
+         "I’ll have pasta, please."
+        ],
+        [
+         "CHOICE B",
+         "Ich nehme Salat, bitte.",
+         "I’ll have salad, please."
+        ],
+        [
+         "Colleague / fellow student",
+         "[1] Gut. Pasta um zwölf Uhr.",
+         "Good. Pasta at twelve."
+        ],
+        [
+         "Colleague / fellow student",
+         "[2] Gut. Salat um zwölf Uhr.",
+         "Good. Salad at twelve."
+        ],
+        [
+         "You",
+         "Vielen Dank! Sehr gut.",
+         "Thank you very much! Very good."
+        ]
+       ],
+       "dialog": true
+      }
+     ]
+    },
+    {
+     "index": 2,
+     "label": "Shadow",
+     "title": "lunch lines",
+     "blocks": [
+      {
+       "type": "table",
+       "header": [
+        "Line",
+        "English"
+       ],
+       "rows": [
+        [
+         "Willkommen im Team!",
+         "Welcome to the team!"
+        ],
+        [
+         "Heute essen wir zusammen.",
+         "Today we eat together."
+        ],
+        [
+         "Ich nehme Pasta.",
+         "I’ll have pasta."
+        ],
+        [
+         "Ich nehme Salat.",
+         "I’ll have salad."
+        ],
+        [
+         "Um zwölf Uhr.",
+         "At twelve o’clock."
+        ],
+        [
+         "Sehr gut!",
+         "Very good!"
+        ]
+       ],
+       "speakFirst": true
+      }
+     ]
+    },
+    {
+     "index": 3,
+     "label": "Respond",
+     "title": "at lunch",
+     "blocks": [
+      {
+       "type": "table",
+       "header": [
+        "Heard",
+        "Model answer"
+       ],
+       "rows": [
+        [
+         "Was nimmst du?",
+         "Ich nehme Pasta, bitte."
+        ],
+        [
+         "Um zwölf Uhr, oder?",
+         "Ja, um zwölf Uhr."
+        ],
+        [
+         "Heute zusammen?",
+         "Ja, gern zusammen."
+        ],
+        [
+         "Vielen Dank!",
+         "Gern geschehen."
+        ]
+       ],
+       "maskLast": true
+      }
+     ]
+    },
+    {
+     "index": 4,
+     "label": "Notice",
+     "title": "one pattern only",
+     "blocks": [
+      {
+       "type": "para",
+       "text": "**At lunch:** `Ich nehme Pasta.`"
+      },
+      {
+       "type": "table",
+       "header": [
+        "German",
+        "English"
+       ],
+       "rows": [
+        [
+         "Ich nehme Pasta.",
+         "I’ll have pasta."
+        ],
+        [
+         "Ich nehme Salat.",
+         "I’ll have salad."
+        ],
+        [
+         "Um zwölf Uhr.",
+         "At twelve o’clock."
+        ]
+       ]
+      },
+      {
+       "type": "para",
+       "text": "One pattern only. The nehmen forms stay chunks here; Episode 14 already drilled the imperative."
+      }
+     ]
+    },
+    {
+     "index": 5,
+     "label": "Drill",
+     "title": "lunch in order",
+     "blocks": [
+      {
+       "type": "para",
+       "text": "**5.1** Say the lunch lines in scene order, then alone: welcome → pasta or salad → twelve o’clock → thanks."
+      },
+      {
+       "type": "para",
+       "text": "**5.2** Circle pairs:"
+      },
+      {
+       "type": "table",
+       "header": [
+        "Given",
+        "Answer"
+       ],
+       "rows": [
+        [
+         "die Pasta",
+         "Pasta"
+        ],
+        [
+         "der Salat",
+         "Salat"
+        ],
+        [
+         "das Team",
+         "Team"
+        ]
+       ],
+       "maskLast": true
+      }
+     ]
+    },
+    {
+     "index": 6,
+     "label": "Read",
+     "title": "the team lunch",
+     "blocks": [
+      {
+       "type": "table",
+       "header": [
+        "",
+        "German",
+        "English"
+       ],
+       "rows": [
+        [
+         "Lead / lecturer",
+         "Willkommen im Team!",
+         "Welcome to the team!"
+        ],
+        [
+         "Colleague / fellow student",
+         "Ich nehme Pasta. Und du?",
+         "I’ll have pasta. And you?"
+        ],
+        [
+         "You",
+         "Ich nehme Salat, bitte.",
+         "I’ll have salad, please."
+        ],
+        [
+         "Colleague / fellow student",
+         "Gut. Salat um zwölf Uhr.",
+         "Good. Salad at twelve."
+        ]
+       ],
+       "dialog": true
+      },
+      {
+       "type": "quote",
+       "text": "{city}: Team heute. Mittag zusammen. Um zwölf Uhr gegessen."
+      }
+     ]
+    },
+    {
+     "index": 7,
+     "label": "Write",
+     "title": "the lunch line",
+     "blocks": [
+      {
+       "type": "para",
+       "text": "**Copy:** `Ich nehme Pasta, bitte.` · `Um zwölf Uhr.`"
+      },
+      {
+       "type": "para",
+       "text": "**From memory:** write your lunch line without looking, then check."
+      },
+      {
+       "type": "quote",
+       "text": "Ich nehme Pasta, bitte.",
+       "reveal": true
+      }
+     ]
+    },
+    {
+     "index": 8,
+     "label": "Live",
+     "title": "after lunch",
+     "blocks": [
+      {
+       "type": "para",
+       "text": "{companion} asks about the new team. Answer in one line."
+      },
+      {
+       "type": "quote",
+       "text": "[1] Und dein Mittagessen? → **Pasta um zwölf Uhr. Sehr gut!**",
+       "reveal": true
+      },
+      {
+       "type": "quote",
+       "text": "[2] Und dein Mittagessen? → **Salat um zwölf Uhr. Sehr frisch.**",
+       "reveal": true
+      },
+      {
+       "type": "list",
+       "ordered": true,
+       "items": [
+        "Wann esst ihr? → **Um zwölf Uhr.**",
+        "Wer ist neu hier? → **Ich.**"
+       ]
+      },
+      {
+       "type": "para",
+       "text": "Unit closes on 2 of 2. The journey continues with a flat of your own."
+      }
+     ]
+    }
+   ],
+   "vocabulary": [
+    {
+     "type": "para",
+     "text": "**Chunks**: willkommen im team! · heute essen wir zusammen · ich nehme pasta · ich nehme salat · um zwölf uhr · `{city}` · `{name}` · `{companion}`"
+    },
+    {
+     "type": "para",
+     "text": "**Nouns**: die Pasta, - · der Salat, -e · das Team, -s · das Mittagessen, - · der Mittag, -e"
+    },
+    {
+     "type": "para",
+     "text": "**Verbs**: nehmen (nehme, nimmst) · essen · arbeiten · lernen"
+    },
+    {
+     "type": "para",
+     "text": "**Function words**: heute · zusammen · alle"
+    },
+    {
+     "type": "para",
+     "text": "**Reused from Episodes 1-53**: job and study introductions (Ep 25) · lunch order lines (Ep 14)"
+    },
+    {
+     "type": "para",
+     "text": "**Proper names:** placeholders resolve from your character creator choices."
+    }
+   ],
+   "limits": [
+    {
+     "type": "list",
+     "ordered": false,
+     "items": [
+      "**No new grammar.** Recombination only, by design.",
+      "**No certificate claim.** Coverage and can-dos are estimates; exams are external.",
+      "**No spoken exam.** Speaking here remains rehearsed aloud, unrecorded, unscored."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "unit-55",
+   "number": 55,
+   "language": "German",
+   "title": "Die eigene Wohnung",
+   "station": "B2",
+   "totalUnits": 60,
+   "targetMinutes": "25-30",
+   "entries": "Formal & Future, Episode 55 (after the journey)",
+   "meta": "Station B2 · Unit 55 of 60 (+ German plates) · target time 25-30 minutes · Formal & Future, Episode 55 (after the journey)",
+   "provenance": [
+    "Provenance: original story episode. Every German word below is in Units 1-55, is a person's name, or is a placeholder (`{city}`, `{name}`, `{companion}`). `tools/check_unit_vocab.py` fails the build otherwise.",
+    "**Authoring rule:** your own flat, in the same short lines as the first viewing in Episode 8."
+   ],
+   "leaves": [
+    {
+     "index": 1,
+     "label": "Scene",
+     "title": "the viewing, decided",
+     "blocks": [
+      {
+       "type": "table",
+       "header": [
+        "",
+        "German",
+        "English"
+       ],
+       "rows": [
+        [
+         "You",
+         "Guten Tag. Ich suche eine eigene Wohnung.",
+         "Hello. I’m looking for a flat of my own."
+        ],
+        [
+         "Landlord / flatmate",
+         "Die Wohnung ist klein, aber ruhig. Die Miete ist warm achthundert Euro.",
+         "The flat is small, but quiet. The rent is eight hundred euros, utilities included."
+        ],
+        [
+         "CHOICE A",
+         "Die Wohnung ist gut. Ich nehme sie.",
+         "The flat is good. I’ll take it."
+        ],
+        [
+         "CHOICE B",
+         "Die Wohnung ist klein. Ich suche weiter.",
+         "The flat is small. I’ll keep looking."
+        ],
+        [
+         "Landlord / flatmate",
+         "[1] Gut. Der Vertrag ist fertig.",
+         "Good. The contract is ready."
+        ],
+        [
+         "Landlord / flatmate",
+         "[2] Gut. Die andere Wohnung ist größer.",
+         "Good. The other flat is bigger."
+        ],
+        [
+         "You",
+         "Vielen Dank für Ihre Hilfe.",
+         "Thank you very much for your help."
+        ]
+       ],
+       "dialog": true
+      }
+     ]
+    },
+    {
+     "index": 2,
+     "label": "Shadow",
+     "title": "viewing lines",
+     "blocks": [
+      {
+       "type": "table",
+       "header": [
+        "Line",
+        "English"
+       ],
+       "rows": [
+        [
+         "Ich suche eine eigene Wohnung.",
+         "I’m looking for a flat of my own."
+        ],
+        [
+         "Die Wohnung ist klein, aber ruhig.",
+         "The flat is small, but quiet."
+        ],
+        [
+         "Ich nehme sie.",
+         "I’ll take it."
+        ],
+        [
+         "Ich suche weiter.",
+         "I’ll keep looking."
+        ],
+        [
+         "Der Vertrag ist fertig.",
+         "The contract is ready."
+        ],
+        [
+         "Vielen Dank für Ihre Hilfe.",
+         "Thank you very much for your help."
+        ]
+       ],
+       "speakFirst": true
+      }
+     ]
+    },
+    {
+     "index": 3,
+     "label": "Respond",
+     "title": "at the viewing",
+     "blocks": [
+      {
+       "type": "table",
+       "header": [
+        "Heard",
+        "Model answer"
+       ],
+       "rows": [
+        [
+         "Ist die Wohnung frei?",
+         "Ja, ab Mai frei."
+        ],
+        [
+         "Wie viel ist die Miete?",
+         "Achthundert Euro, warm."
+        ],
+        [
+         "Nehmen Sie sie?",
+         "Ja, ich nehme sie."
+        ],
+        [
+         "Vielen Dank!",
+         "Gern geschehen."
+        ]
+       ],
+       "maskLast": true
+      }
+     ]
+    },
+    {
+     "index": 4,
+     "label": "Notice",
+     "title": "one pattern only",
+     "blocks": [
+      {
+       "type": "para",
+       "text": "**Taking a flat:** `Ich nehme sie.`"
+      },
+      {
+       "type": "table",
+       "header": [
+        "German",
+        "English"
+       ],
+       "rows": [
+        [
+         "Ich nehme sie.",
+         "I’ll take it."
+        ],
+        [
+         "Der Vertrag ist fertig.",
+         "The contract is ready."
+        ],
+        [
+         "Die andere Wohnung ist größer.",
+         "The other flat is bigger."
+        ]
+       ]
+      },
+      {
+       "type": "para",
+       "text": "One pattern only. Comparing flats stays with chunks from Episode 37."
+      }
+     ]
+    },
+    {
+     "index": 5,
+     "label": "Drill",
+     "title": "flat words in order",
+     "blocks": [
+      {
+       "type": "para",
+       "text": "**5.1** Say the viewing lines in scene order, then alone: search → small but quiet → take it → contract → thanks."
+      },
+      {
+       "type": "para",
+       "text": "**5.2** Circle pairs:"
+      },
+      {
+       "type": "table",
+       "header": [
+        "Given",
+        "Answer"
+       ],
+       "rows": [
+        [
+         "die Wohnung",
+         "Wohnung"
+        ],
+        [
+         "die Miete",
+         "Miete"
+        ],
+        [
+         "der Vertrag",
+         "Vertrag"
+        ]
+       ],
+       "maskLast": true
+      }
+     ]
+    },
+    {
+     "index": 6,
+     "label": "Read",
+     "title": "the contract day",
+     "blocks": [
+      {
+       "type": "table",
+       "header": [
+        "",
+        "German",
+        "English"
+       ],
+       "rows": [
+        [
+         "Landlord / flatmate",
+         "Die Wohnung ist klein, aber ruhig.",
+         "The flat is small, but quiet."
+        ],
+        [
+         "You",
+         "Ich nehme sie.",
+         "I’ll take it."
+        ],
+        [
+         "Landlord / flatmate",
+         "Der Vertrag ist fertig.",
+         "The contract is ready."
+        ],
+        [
+         "You",
+         "Vielen Dank für Ihre Hilfe.",
+         "Thank you very much for your help."
+        ]
+       ],
+       "dialog": true
+      },
+      {
+       "type": "quote",
+       "text": "{city}: Wohnung heute. Vertrag fertig. Ruhe gefunden."
+      }
+     ]
+    },
+    {
+     "index": 7,
+     "label": "Write",
+     "title": "the taking line",
+     "blocks": [
+      {
+       "type": "para",
+       "text": "**Copy:** `Ich nehme sie.` · `Der Vertrag ist fertig.`"
+      },
+      {
+       "type": "para",
+       "text": "**From memory:** write your taking line without looking, then check."
+      },
+      {
+       "type": "quote",
+       "text": "Ich nehme sie.",
+       "reveal": true
+      }
+     ]
+    },
+    {
+     "index": 8,
+     "label": "Live",
+     "title": "key in hand",
+     "blocks": [
+      {
+       "type": "para",
+       "text": "{companion} waits at the door of the new flat. Answer in one line."
+      },
+      {
+       "type": "quote",
+       "text": "[1] Und jetzt? → **Jetzt habe ich meine eigene Wohnung.**",
+       "reveal": true
+      },
+      {
+       "type": "quote",
+       "text": "[2] Und jetzt? → **Jetzt suche ich weiter.**",
+       "reveal": true
+      },
+      {
+       "type": "list",
+       "ordered": true,
+       "items": [
+        "Was suchst du? → **Eine eigene Wohnung.**",
+        "Wie ist die Wohnung? → **Klein, aber ruhig.**"
+       ]
+      },
+      {
+       "type": "para",
+       "text": "Unit closes on 2 of 2. The journey continues at the market like a local."
+      }
+     ]
+    }
+   ],
+   "vocabulary": [
+    {
+     "type": "para",
+     "text": "**Chunks**: ich suche eine eigene wohnung · die wohnung ist klein, aber ruhig · ich nehme sie · ich suche weiter · der vertrag ist fertig · vielen dank für ihre hilfe · `{city}` · `{name}` · `{companion}`"
+    },
+    {
+     "type": "para",
+     "text": "**Nouns**: die Wohnung, -en · die Miete, -n · der Vertrag, -e · der Schlüssel, -"
+    },
+    {
+     "type": "para",
+     "text": "**Verbs**: suchen · nehmen (nehme) · wohnen · finden"
+    },
+    {
+     "type": "para",
+     "text": "**Adjectives**: eigen · andere · größer"
+    },
+    {
+     "type": "para",
+     "text": "**Reused from Episodes 1-54**: flat viewing lines (Ep 8) · contract talk (Ep 13) · comparison chunks (Ep 37)"
+    },
+    {
+     "type": "para",
+     "text": "**Proper names:** placeholders resolve from your character creator choices."
+    }
+   ],
+   "limits": [
+    {
+     "type": "list",
+     "ordered": false,
+     "items": [
+      "**No new grammar.** Recombination only, by design.",
+      "**No certificate claim.** Coverage and can-dos are estimates; exams are external.",
+      "**No spoken exam.** Speaking here remains rehearsed aloud, unrecorded, unscored."
+     ]
+    }
+   ]
   }
  ]
 }
