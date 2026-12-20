@@ -15,6 +15,7 @@ import androidx.compose.animation.core.spring
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.background
+import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
@@ -36,6 +37,9 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.text.AnnotatedString
+import androidx.compose.ui.text.TextLayoutResult
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
@@ -54,7 +58,11 @@ import com.kedharsairam.lexkraft.ui.theme.LocalInstrument
  * (three times when Repeat x3 is on).
  */
 @Composable
-internal fun DialogTable(block: TableBlock, speaker: Speaker?) {
+internal fun DialogTable(
+    block: TableBlock,
+    speaker: Speaker?,
+    wordMeanings: Map<String, String> = emptyMap(),
+) {
     val t = LocalInstrument.current
     val hasSpeakerCol = block.header.firstOrNull()?.isBlank() == true
     val targetCol = if (hasSpeakerCol) 1 else 0
@@ -73,6 +81,7 @@ internal fun DialogTable(block: TableBlock, speaker: Speaker?) {
     var shadowMode by remember(block) { mutableStateOf(false) }
     var repeatThree by remember(block) { mutableStateOf(false) }
     var sleepMinutes by remember(block) { mutableIntStateOf(0) }
+    var tappedWord by remember(block) { mutableStateOf<Pair<String, String>?>(null) }
     val sleepStop = remember {
         Runnable {
             speaker?.stop()
@@ -255,11 +264,43 @@ internal fun DialogTable(block: TableBlock, speaker: Speaker?) {
                 )
             }
             Text(
-                "tap a line to hear it",
+                "tap a line to hear it · long-press a word",
                 color = t.inkMuted,
                 fontSize = 11.sp,
                 modifier = Modifier.weight(1f).align(Alignment.CenterVertically),
             )
+        }
+    }
+
+    val tapped = tappedWord
+    if (tapped != null) {
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(bottom = 12.dp)
+                .clip(RoundedCornerShape(16.dp))
+                .background(t.card)
+                .border(1.dp, t.accent1, RoundedCornerShape(16.dp))
+                .padding(horizontal = 16.dp, vertical = 12.dp),
+        ) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Column(Modifier.weight(1f)) {
+                    Text(tapped.first, color = t.ink, fontSize = 17.sp, fontWeight = FontWeight.ExtraBold)
+                    Text(
+                        text = tapped.second.ifBlank { "From this episode's word list." },
+                        color = t.inkMuted,
+                        fontSize = 13.sp,
+                        modifier = Modifier.padding(top = 2.dp),
+                    )
+                }
+                Text(
+                    text = "Close",
+                    color = t.accent1,
+                    fontSize = 13.sp,
+                    fontWeight = FontWeight.Bold,
+                    modifier = Modifier.clickable { tappedWord = null },
+                )
+            }
         }
     }
 
@@ -311,13 +352,52 @@ internal fun DialogTable(block: TableBlock, speaker: Speaker?) {
                         )
                         .padding(horizontal = 15.dp, vertical = 12.dp),
                 ) {
+                    val plainAnnotated = inlineMarkdown(row.getOrNull(targetCol) ?: "")
+                    val wordAnnotated = remember(plainAnnotated.text) {
+                        val builder = AnnotatedString.Builder(plainAnnotated)
+                        Regex("[A-Za-zÄÖÜäöüß]+").findAll(plainAnnotated.text).forEach { match ->
+                            if (match.value.length >= 2) {
+                                builder.addStringAnnotation("WORD", match.value, match.range.first, match.range.last + 1)
+                            }
+                        }
+                        builder.toAnnotatedString()
+                    }
+                    val layoutState = remember(r) { mutableStateOf<TextLayoutResult?>(null) }
                     Text(
-                        text = inlineMarkdown(row.getOrNull(targetCol) ?: ""),
+                        text = wordAnnotated,
                         color = t.ink,
                         fontSize = 17.sp,
                         lineHeight = 24.sp,
                         fontWeight = FontWeight.SemiBold,
                         fontFamily = FontFamily.SansSerif,
+                        onTextLayout = { layoutState.value = it },
+                        modifier = Modifier.pointerInput(r, wordAnnotated) {
+                            detectTapGestures(
+                                onLongPress = { offset ->
+                                    val layout = layoutState.value
+                                    if (layout != null) {
+                                        val position = layout.getOffsetForPosition(offset)
+                                        val word = wordAnnotated
+                                            .getStringAnnotations("WORD", position, position)
+                                            .firstOrNull()?.item
+                                        if (word != null) {
+                                            val meaning = wordMeanings[word]
+                                                ?: wordMeanings[word.lowercase()]
+                                                ?: wordMeanings.entries
+                                                    .firstOrNull { it.key.lowercase() == word.lowercase() }
+                                                    ?.value
+                                                ?: ""
+                                            tappedWord = word to meaning
+                                            if (hasSpeakerCol) {
+                                                speaker?.speakAs(speakerLabel, word)
+                                            } else {
+                                                speaker?.speak(word)
+                                            }
+                                        }
+                                    }
+                                },
+                            )
+                        },
                     )
                     val gloss = row.getOrNull(glossCol)
                     if (!gloss.isNullOrBlank()) {

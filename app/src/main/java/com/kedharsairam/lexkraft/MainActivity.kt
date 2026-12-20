@@ -88,6 +88,10 @@ import com.kedharsairam.lexkraft.ui.PhrasesScreen
 import com.kedharsairam.lexkraft.ui.ReviewScreen
 import com.kedharsairam.lexkraft.ui.CompanionScreen
 import com.kedharsairam.lexkraft.ui.SessionScreen
+import com.kedharsairam.lexkraft.ui.CultureScreen
+import com.kedharsairam.lexkraft.ui.MissionsScreen
+import com.kedharsairam.lexkraft.ui.PassPlayScreen
+import com.kedharsairam.lexkraft.ui.RecapsScreen
 import com.kedharsairam.lexkraft.ui.FirstRunScreen
 
 class MainActivity : ComponentActivity() {
@@ -219,6 +223,10 @@ class MainActivity : ComponentActivity() {
                                 "letters" -> LettersScreen(speaker = speaker, onBack = { nav = nav.openSettings("root") })
                                 "patterns" -> PatternShelfScreen(course = course, speaker = speaker, onBack = { nav = nav.openSettings("root") })
                                 "companion" -> CompanionScreen(course = course, speaker = speaker, onBack = { nav = nav.openSettings("root") })
+                                "culture" -> CultureScreen(course = course, speaker = speaker, onBack = { nav = nav.openSettings("root") })
+                                "recaps" -> RecapsScreen(course = course, speaker = speaker, onBack = { nav = nav.openSettings("root") })
+                                "missions" -> MissionsScreen(course = course, speaker = speaker, onBack = { nav = nav.openSettings("root") })
+                                "passplay" -> PassPlayScreen(course = course, speaker = speaker, onBack = { nav = nav.openSettings("root") })
                                 "placement" -> PlacementScreen(course = course, speaker = speaker, onBack = { nav = nav.openSettings("root") }, onOpenUnit = { nav = nav.openUnitAt(it) })
                                 "whatsnew" -> WhatsNewScreen(onBack = { nav = nav.openSettings("root") })
                                 "voice" -> VoiceScreen(
@@ -254,6 +262,10 @@ class MainActivity : ComponentActivity() {
                                     onOpenPatterns = { nav = nav.openSettings("patterns") },
                                     onOpenPlacement = { nav = nav.openSettings("placement") },
                                     onOpenCompanion = { nav = nav.openSettings("companion") },
+                                    onOpenCulture = { nav = nav.openSettings("culture") },
+                                    onOpenRecaps = { nav = nav.openSettings("recaps") },
+                                    onOpenMissions = { nav = nav.openSettings("missions") },
+                                    onOpenPassPlay = { nav = nav.openSettings("passplay") },
                                     onOpenWhatsNew = { nav = nav.openSettings("whatsnew") },
                                     textScale = vm.textScale,
                                     onSelectTextScale = { vm.selectTextScale(it) },

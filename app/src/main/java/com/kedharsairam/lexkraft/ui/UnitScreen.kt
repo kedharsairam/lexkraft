@@ -67,7 +67,9 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.kedharsairam.lexkraft.audio.Speaker
+import com.kedharsairam.lexkraft.core.content.TableBlock
 import com.kedharsairam.lexkraft.core.content.UnitDoc
+import com.kedharsairam.lexkraft.core.content.parseVocabGroups
 import com.kedharsairam.lexkraft.ui.theme.LocalInstrument
 import com.kedharsairam.lexkraft.ui.theme.LocalReducedMotion
 import com.kedharsairam.lexkraft.ui.theme.Space
@@ -179,6 +181,48 @@ fun UnitScreen(
     speaker: Speaker,
 ) {
     val t = LocalInstrument.current
+
+    // Long-press dictionary for this episode: each vocabulary term
+    // (and its bare core word) maps to the English of the first
+    // story line in this episode that uses it.
+    val wordMeanings = remember(unit.id) {
+        val pairs = buildList {
+            unit.leaves.forEach { leaf ->
+                leaf.blocks.filterIsInstance<TableBlock>().forEach { block ->
+                    if (!block.dialog) return@forEach
+                    val hasSpeakerCol = block.header.firstOrNull()?.isBlank() == true
+                    val targetCol = if (hasSpeakerCol) 1 else 0
+                    val glossCol = if (hasSpeakerCol) 2 else 1
+                    block.rows.forEach { row ->
+                        val german = row.getOrNull(targetCol)?.trim().orEmpty()
+                            .replace("`", "").replace("**", "")
+                        val english = row.getOrNull(glossCol)?.trim().orEmpty()
+                            .replace("`", "").replace("**", "")
+                        if (german.isNotBlank() && english.isNotBlank()) add(german to english)
+                    }
+                }
+            }
+        }
+        val articles = setOf("der", "die", "das", "den", "dem", "des", "ein", "eine", "einen", "einem", "einer")
+        buildMap {
+            parseVocabGroups(unit.vocabulary).forEach { group ->
+                group.items.forEach { term ->
+                    val core = term.split(' ').dropWhile { it.lowercase() in articles }
+                        .joinToString(" ").ifBlank { term }
+                    val meaning = if (core.length >= 3) {
+                        pairs.firstOrNull { it.first.lowercase().contains(core.lowercase()) }?.second.orEmpty()
+                    } else {
+                        ""
+                    }
+                    put(term, meaning)
+                    put(core, meaning)
+                    core.split(' ').forEach { token ->
+                        if (token.length >= 3) put(token, meaning)
+                    }
+                }
+            }
+        }
+    }
 
     var leafIndex by rememberSaveable(unit.id) {
         mutableIntStateOf(initialLeaf.coerceIn(1, unit.leaves.size))
@@ -293,7 +337,7 @@ fun UnitScreen(
                     modifier = Modifier.padding(top = 4.dp, bottom = 14.dp),
                 )
 
-                BlockColumn(blocks = leaf.blocks, speaker = speaker, ruledAfter = leaf.label == "Write", passageTitle = leaf.title)
+                BlockColumn(blocks = leaf.blocks, speaker = speaker, ruledAfter = leaf.label == "Write", passageTitle = leaf.title, wordMeanings = wordMeanings)
 
                 if (leafIndex == unit.leaves.size) {
                     Spacer(Modifier.height(8.dp))

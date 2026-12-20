@@ -100,6 +100,10 @@ fun SettingsScreen(
     onOpenPatterns: () -> Unit = {},
     onOpenPlacement: () -> Unit = {},
     onOpenCompanion: () -> Unit = {},
+    onOpenCulture: () -> Unit = {},
+    onOpenRecaps: () -> Unit = {},
+    onOpenMissions: () -> Unit = {},
+    onOpenPassPlay: () -> Unit = {},
     onOpenWhatsNew: () -> Unit = {},
     onExportProgress: () -> Unit = {},
     textScale: Float = 1f,
@@ -223,6 +227,14 @@ fun SettingsScreen(
             GroupNavRow("Find my level", "Ten questions, a suggested starting episode", onOpenPlacement)
             Hairline(t.rule)
             GroupNavRow("Companion messages", "Every line your companion speaks, in order", onOpenCompanion)
+            Hairline(t.rule)
+            GroupNavRow("Culture cards", "Small notes tucked under each pattern", onOpenCulture)
+            Hairline(t.rule)
+            GroupNavRow("Catch-up recaps", "Refresh an episode's pattern and chunks", onOpenRecaps)
+            Hairline(t.rule)
+            GroupNavRow("Real-world missions", "Use this week's chunks out in the world", onOpenMissions)
+            Hairline(t.rule)
+            GroupNavRow("Pass and play", "Two players, one phone, one scene", onOpenPassPlay)
         }
 
         SectionHeader("APPEARANCE")

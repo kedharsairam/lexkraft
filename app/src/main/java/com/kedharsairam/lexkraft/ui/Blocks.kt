@@ -130,6 +130,7 @@ fun BlockColumn(
     modifier: Modifier = Modifier,
     ruledAfter: Boolean = false,
     passageTitle: String? = null,
+    wordMeanings: Map<String, String> = emptyMap(),
 ) {
     Column(modifier) {
         blocks.forEach { block ->
@@ -144,7 +145,7 @@ fun BlockColumn(
                         }
                     }
                 }
-                is TableBlock -> TableView(block, speaker)
+                is TableBlock -> TableView(block, speaker, wordMeanings)
                 is QuoteBlock -> QuoteView(block, speaker, passageTitle)
                 is ListBlock -> ListView(block)
             }
