@@ -21,7 +21,10 @@ a placeholder (`{city}`, `{name}`, `{companion}`). `tools/check_unit_vocab.py` f
 | CHOICE B | Gern. Der Balkon, bitte. | Gladly. The balcony first, please. |
 | Landlord / flatmate | [1] Die Küche ist neu. | The kitchen is new. |
 | Landlord / flatmate | [2] Der Balkon ist klein, aber sonnig. | The balcony is small, but sunny. |
-| You | Das passt gut. Ich melde mich morgen. | That works well. I’ll confirm tomorrow. |
+| CHOICE A | Das passt gut. Ich komme am Samstag. | That works well. I’ll come on Saturday. |
+| CHOICE B | Das passt gut. Ich komme am Montag. | That works well. I’ll come on Monday. |
+| Landlord / flatmate | [1] Gut. Samstag um zehn Uhr. | Good. Saturday at ten. |
+| Landlord / flatmate | [2] Gut. Montag um zehn Uhr. | Good. Monday at ten. |
 | Landlord / flatmate | Im Wohnzimmer steht ein Sofa und ein Tisch. | In the living room there’s a sofa and a table. |
 | You | Gut. Und die Stühle? | Good. And the chairs? |
 | Landlord / flatmate | Zwei Stühle sind auch da. | Two chairs are there too. |
@@ -126,7 +129,7 @@ Unit closes on 2 of 2. Settling In continues with the neighbours upstairs.
 wann kann ich einziehen? · ist die Küche groß? · das passt gut · ich melde mich morgen ·
 `{city}` · `{name}` · `{companion}`
 
-**Nouns**: die Wohnung, -en · die Miete, -n · die Küche, -n · der Balkon, -e · der Juni, -s ·
+**Nouns**: die Wohnung, -en · die Miete, -n · die Küche, -n · der Balkon, -e · der Juni, -s · der Samstag, -e · der Montag, -e
 das Bad, ¨-er · die Dusche, -n · die Toilette, -n · das Schlafzimmer, - · das Fenster, - ·
 das Sofa, -s · der Tisch, -e · der Stuhl, ¨-e
 
