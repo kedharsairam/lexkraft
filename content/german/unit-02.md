@@ -16,6 +16,9 @@ episode starts at the ticket counter before boarding.
 | | German | English |
 |---|---|---|
 | You | Guten Tag. Eine Fahrkarte, bitte. Nach `{city}` Mitte. | Hello. One ticket, please. To `{city}` centre. |
+| Clerk | [DE] Die Deutsche Bahn verkauft Fahrkarten. | Deutsche Bahn sells tickets (Germany). |
+| Clerk | [AT] Die ÖBB verkauft Fahrkarten. | ÖBB sells tickets (Austria). |
+| Clerk | [CH] Die SBB verkauft Fahrkarten. | SBB sells tickets (Switzerland). |
 | Clerk | Einfach oder hin und zurück? | Single or return? |
 | You | Hin und zurück, bitte. | Return, please. |
 | Clerk | Das kostet zwölf Euro fünfzig. Mit Karte? | That’s twelve fifty. By card? |
@@ -129,14 +132,17 @@ Unit closes on 2 of 2. The drills did not decide it.
 ## Vocabulary: Episode 2 words and chunks
 
 **Chunks**: gute Fahrt · eine Fahrkarte, bitte · hin und zurück · das kostet · mit Karte ·
-`{city}` · `{name}` · `{companion}` · ☎ gleich bin ich da · bis gleich
+`{city}` · `{name}` · `{companion}` · ☎ gleich bin ich da · bis gleich ·
+die Deutsche Bahn · die ÖBB · die SBB
 
 **Nouns**: die Fahrkarte, -n · der Preis, -e · die Karte, -n · das Wasser, - · der Euro, -s · die Zone, -n ·
-die Tür, -en
+die Tür, -en · die ÖBB, - · die SBB, -
 
 **Adjectives**: einfach · gültig · schön
 
 **Function words**: bar · heute · ihr · ja · nach · oder · nur · was
+
+**Verbs**: verkaufen (verkauft)
 
 **Verb**: stimmen
 

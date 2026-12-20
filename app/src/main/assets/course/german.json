@@ -414,6 +414,21 @@
         ],
         [
          "Clerk",
+         "[DE] Die Deutsche Bahn verkauft Fahrkarten.",
+         "Deutsche Bahn sells tickets (Germany)."
+        ],
+        [
+         "Clerk",
+         "[AT] Die ÖBB verkauft Fahrkarten.",
+         "ÖBB sells tickets (Austria)."
+        ],
+        [
+         "Clerk",
+         "[CH] Die SBB verkauft Fahrkarten.",
+         "SBB sells tickets (Switzerland)."
+        ],
+        [
+         "Clerk",
          "Einfach oder hin und zurück?",
          "Single or return?"
         ],
@@ -737,11 +752,11 @@
    "vocabulary": [
     {
      "type": "para",
-     "text": "**Chunks**: gute Fahrt · eine Fahrkarte, bitte · hin und zurück · das kostet · mit Karte · `{city}` · `{name}` · `{companion}` · ☎ gleich bin ich da · bis gleich"
+     "text": "**Chunks**: gute Fahrt · eine Fahrkarte, bitte · hin und zurück · das kostet · mit Karte · `{city}` · `{name}` · `{companion}` · ☎ gleich bin ich da · bis gleich · die Deutsche Bahn · die ÖBB · die SBB"
     },
     {
      "type": "para",
-     "text": "**Nouns**: die Fahrkarte, -n · der Preis, -e · die Karte, -n · das Wasser, - · der Euro, -s · die Zone, -n · die Tür, -en"
+     "text": "**Nouns**: die Fahrkarte, -n · der Preis, -e · die Karte, -n · das Wasser, - · der Euro, -s · die Zone, -n · die Tür, -en · die ÖBB, - · die SBB, -"
     },
     {
      "type": "para",
@@ -750,6 +765,10 @@
     {
      "type": "para",
      "text": "**Function words**: bar · heute · ihr · ja · nach · oder · nur · was"
+    },
+    {
+     "type": "para",
+     "text": "**Verbs**: verkaufen (verkauft)"
     },
     {
      "type": "para",
@@ -4765,6 +4784,21 @@
         ],
         [
          "Assistant",
+         "[DE] Willkommen bei der Telekom.",
+         "Welcome to Telekom (Germany)."
+        ],
+        [
+         "Assistant",
+         "[AT] Willkommen bei A1.",
+         "Welcome to A1 (Austria)."
+        ],
+        [
+         "Assistant",
+         "[CH] Willkommen bei Swisscom.",
+         "Welcome to Swisscom (Switzerland)."
+        ],
+        [
+         "Assistant",
          "Monatlich fünfzehn Euro. Sechzig Gigabyte Daten. Ohne Vertragslaufzeit.",
          "Fifteen a month. Sixty gigabytes of data. No minimum term."
         ],
@@ -5067,7 +5101,7 @@
     },
     {
      "type": "para",
-     "text": "**Nouns**: die SIM-Karte, -n · der Vertrag, ¨-e · die Nummer, -n · das Handy, -s · der Preis, -e · der Monat, -e"
+     "text": "**Nouns**: die SIM-Karte, -n · der Vertrag, ¨-e · die Nummer, -n · das Handy, -s · der Preis, -e · der Monat, -e · die Telekom, -s · die Swisscom, -"
     },
     {
      "type": "para",

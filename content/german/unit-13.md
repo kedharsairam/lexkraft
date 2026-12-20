@@ -14,6 +14,9 @@ a placeholder (`{city}`, `{name}`, `{companion}`). `tools/check_unit_vocab.py` f
 | | German | English |
 |---|---|---|
 | You | Guten Tag. Ich brauche eine SIM-Karte. Was kostet ein Vertrag im Monat? | Hello. I need a SIM card. What does a monthly plan cost? |
+| Assistant | [DE] Willkommen bei der Telekom. | Welcome to Telekom (Germany). |
+| Assistant | [AT] Willkommen bei A1. | Welcome to A1 (Austria). |
+| Assistant | [CH] Willkommen bei Swisscom. | Welcome to Swisscom (Switzerland). |
 | Assistant | Monatlich fünfzehn Euro. Sechzig Gigabyte Daten. Ohne Vertragslaufzeit. | Fifteen a month. Sixty gigabytes of data. No minimum term. |
 | You | Fünfzehn Euro monatlich? Gut. Und die Nummer? | Fifteen a month? Good. And the number? |
 | Assistant | Hier ist Ihre Nummer, gleich auf der Karte. Möchten Sie die Karte aktivieren? | Here is your number, right on the card. Would you like me to activate it? |
@@ -123,7 +126,8 @@ Unit closes on 2 of 2. Settling In ends with dinner at {companion}’s.
 fünfzehn Euro monatlich? gut. · und die Nummer? · ja, bitte aktivieren ·
 ihre Nummer ist aktiv · `{city}` · `{name}` · `{companion}`
 
-**Nouns**: die SIM-Karte, -n · der Vertrag, ¨-e · die Nummer, -n · das Handy, -s · der Preis, -e · der Monat, -e
+**Nouns**: die SIM-Karte, -n · der Vertrag, ¨-e · die Nummer, -n · das Handy, -s · der Preis, -e · der Monat, -e ·
+die Telekom, -s · die Swisscom, -
 
 **Verbs**: brauchen · kosten · aktivieren · möchten
 
