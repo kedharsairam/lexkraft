@@ -3,6 +3,7 @@ package com.kedharsairam.lexkraft.ui
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -20,6 +21,7 @@ import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -81,7 +83,20 @@ fun DictationScreen(course: CourseDoc, speaker: Speaker?, onBack: () -> Unit) {
     var checked by remember { mutableStateOf<Boolean?>(null) }
     var score by remember { mutableStateOf(0) }
     var attempts by remember { mutableStateOf(0) }
-    val current = pairs.getOrNull(index % pairs.size.coerceAtLeast(1))
+    var mode by remember { mutableStateOf(0) }
+    val filtered = remember(pairs, mode) {
+        when (mode) {
+            1 -> pairs.filter { it.first.length <= 45 }
+            2 -> pairs.filter { it.first.length > 45 }
+            else -> pairs
+        }
+    }
+    LaunchedEffect(mode) {
+        index = 0
+        typed = ""
+        checked = null
+    }
+    val current = filtered.getOrNull(if (filtered.isEmpty()) 0 else index % filtered.size)
 
     Column(
         modifier = Modifier
@@ -127,6 +142,25 @@ fun DictationScreen(course: CourseDoc, speaker: Speaker?, onBack: () -> Unit) {
             modifier = Modifier.padding(top = 6.dp),
         )
         Spacer(Modifier.height(16.dp))
+        Row(modifier = Modifier.horizontalScroll(rememberScrollState())) {
+            listOf(0 to "All lines", 1 to "Short lines", 2 to "Long lines").forEach { (value, label) ->
+                val selected = mode == value
+                Text(
+                    text = label,
+                    color = if (selected) t.paper else t.inkMuted,
+                    fontSize = 13.sp,
+                    fontWeight = FontWeight.Bold,
+                    modifier = Modifier
+                        .padding(end = 8.dp)
+                        .clip(RoundedCornerShape(999.dp))
+                        .background(if (selected) t.accent1 else t.card)
+                        .border(1.dp, if (selected) t.accent1 else t.rule, RoundedCornerShape(999.dp))
+                        .clickable { mode = value }
+                        .padding(horizontal = 14.dp, vertical = 8.dp),
+                )
+            }
+        }
+        Spacer(Modifier.height(14.dp))
         if (current == null) {
             Text("No lines to dictate yet.", color = t.inkMuted, fontSize = 14.sp)
         } else {
