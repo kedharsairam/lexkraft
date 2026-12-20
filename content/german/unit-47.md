@@ -109,7 +109,9 @@ The wish form is heard whole today. Its system grows in review, not tonight.
 
 {companion} raises a glass. Answer as the guest of honour, briefly.
 
-> Prost! → **Prost! Vielen Dank für alles.**
+> [1] Prost! → **Prost! Vielen Dank für alles.**
+
+> [2] Prost! → **Prost! Jetzt tanzen wir.**
 
 1. Wem dankst du? → **`{companion}`.**
 2. Worauf freust du dich? → **Auf alles, was kommt.**

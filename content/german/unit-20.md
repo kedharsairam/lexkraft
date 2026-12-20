@@ -108,7 +108,9 @@ a placeholder (`{city}`, `{name}`, `{companion}`). `tools/check_unit_vocab.py` f
 
 Late but moving. One line home.
 
-> Alles gut? → **Ja, alles gut. Ich bin unterwegs.**
+> [1] Alles gut? → **Ja, alles gut. Ich bin unterwegs.**
+
+> [2] Alles gut? → **Nein, ich bin spät. Unterwegs.**
 
 1. Fällt der Zug heute aus? → **Ja.**
 2. In welchem Gleis steigst du um? → **In Gleis sieben.**

@@ -115,7 +115,9 @@ The reporter does not claim the fact. Distance is the whole lesson.
 
 {companion} turns the radio off. Give your three-line bulletin.
 
-> Und dein Bericht? → **Es heißt, morgen streikt der Zug. Anna ist krank. Tom hat Tickets.**
+> [1] Und dein Bericht? → **Es heißt, morgen streikt der Zug. Anna ist krank. Tom hat Tickets.**
+
+> [2] Und dein Bericht? → **Es heißt, morgen regnet es. Anna ist krank. Tom hat Tickets.**
 
 1. Was sagt Anna? → **Sie sei heute krank.**
 2. Was hat Tom? → **Er habe schon Tickets.**

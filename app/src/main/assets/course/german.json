@@ -7802,7 +7802,12 @@
       },
       {
        "type": "quote",
-       "text": "Alles gut? → **Ja, alles gut. Ich bin unterwegs.**",
+       "text": "[1] Alles gut? → **Ja, alles gut. Ich bin unterwegs.**",
+       "reveal": true
+      },
+      {
+       "type": "quote",
+       "text": "[2] Alles gut? → **Nein, ich bin spät. Unterwegs.**",
        "reveal": true
       },
       {
@@ -17129,7 +17134,12 @@
       },
       {
        "type": "quote",
-       "text": "Und dein Bericht? → **Es heißt, morgen streikt der Zug. Anna ist krank. Tom hat Tickets.**",
+       "text": "[1] Und dein Bericht? → **Es heißt, morgen streikt der Zug. Anna ist krank. Tom hat Tickets.**",
+       "reveal": true
+      },
+      {
+       "type": "quote",
+       "text": "[2] Und dein Bericht? → **Es heißt, morgen regnet es. Anna ist krank. Tom hat Tickets.**",
        "reveal": true
       },
       {
@@ -18299,7 +18309,12 @@
       },
       {
        "type": "quote",
-       "text": "Prost! → **Prost! Vielen Dank für alles.**",
+       "text": "[1] Prost! → **Prost! Vielen Dank für alles.**",
+       "reveal": true
+      },
+      {
+       "type": "quote",
+       "text": "[2] Prost! → **Prost! Jetzt tanzen wir.**",
        "reveal": true
       },
       {
