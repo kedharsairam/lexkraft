@@ -15,6 +15,9 @@ a placeholder (`{city}`, `{name}`, `{companion}`). `tools/check_unit_vocab.py` f
 |---|---|---|
 | You | Guten Tag. Ist die Wohnung noch frei? | Hello. Is the flat still available? |
 | Landlord / flatmate | Ja. Sie ist ab Mai frei. Die Miete ist achthundert Euro, warm. | Yes. It’s free from May. The rent is eight hundred euros, utilities included. |
+| Landlord / flatmate | [DE] Die Kaution ist drei Monatsmieten, warm. | The deposit is three monthly rents, utilities included (Germany). |
+| Landlord / flatmate | [AT] Die Kaution ist drei Monatsmieten. | The deposit is three monthly rents (Austria). |
+| Landlord / flatmate | [CH] Die Kaution ist drei Monatszinsen. | The deposit is three monthly rents (Switzerland). |
 | You | Warm oder kalt? Und wann kann ich einziehen? | Included or not? And when can I move in? |
 | Landlord / flatmate | Warm. Am ersten Juni. Möchten Sie sie sehen? | Included. On the first of June. Would you like to see it? |
 | CHOICE A | Gern. Die Küche, bitte. | Gladly. The kitchen first, please. |
@@ -129,7 +132,7 @@ Unit closes on 2 of 2. Settling In continues with the neighbours upstairs.
 wann kann ich einziehen? · ist die Küche groß? · das passt gut · ich melde mich morgen ·
 `{city}` · `{name}` · `{companion}`
 
-**Nouns**: die Wohnung, -en · die Miete, -n · die Küche, -n · der Balkon, -e · der Juni, -s · der Samstag, -e · der Montag, -e
+**Nouns**: die Wohnung, -en · die Miete, -n · die Küche, -n · der Balkon, -e · der Juni, -s · der Samstag, -e · der Montag, -e · die Kaution, -en · die Monatsmiete, -n · der Monatszins, -en
 das Bad, ¨-er · die Dusche, -n · die Toilette, -n · das Schlafzimmer, - · das Fenster, - ·
 das Sofa, -s · der Tisch, -e · der Stuhl, ¨-e
 
