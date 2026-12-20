@@ -19,8 +19,10 @@ episode starts at the ticket counter before boarding.
 | Clerk | Einfach oder hin und zurück? | Single or return? |
 | You | Hin und zurück, bitte. | Return, please. |
 | Clerk | Das kostet zwölf Euro fünfzig. Mit Karte? | That’s twelve fifty. By card? |
-| You | Ja, mit Karte. Zwölf Euro fünfzig, stimmt. | Yes, by card. Twelve fifty, correct. |
-| Clerk | Bitte schön. Gute Fahrt! | Here you are. Safe journey! |
+| CHOICE A | Ja, mit Karte. Zwölf Euro fünfzig, stimmt. | Yes, by card. Twelve fifty, correct. |
+| CHOICE B | Nein, bar bitte. Zwölf Euro fünfzig, stimmt. | No, cash please. Twelve fifty, correct. |
+| Clerk | [1] Bitte schön. Gute Fahrt! | Here you are. Safe journey! |
+| Clerk | [2] Bitte schön. Gute Fahrt! | Here you are. Safe journey! |
 | `{companion}` (message) | Ich warte an der Tür. Bis gleich! | I’ll wait at the door. See you soon! |
 | You | Gleich bin ich da! | I’ll be there soon! |
 | Clerk | Zone eins oder Zone zwei? | Zone one or zone two? |

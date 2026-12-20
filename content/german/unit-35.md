@@ -22,8 +22,10 @@ a placeholder (`{city}`, `{name}`, `{companion}`). `tools/check_unit_vocab.py` f
 | `{companion}` | Und das Wetter? Am Samstag wird es schön. | And the weather? On Saturday it will be fine. |
 | You | Perfekt. Abfahrt um neun Uhr, oder? | Perfect. Departure at nine, right? |
 | `{companion}` | Das Schloss ist am Berg. | The castle is on the mountain. |
-| You | Und der Turm ist hoch. | And the tower is tall. |
-| `{companion}` | Am See gibt es Boote und einen Spielplatz. | At the lake there are boats and a playground. |
+| CHOICE A | Und der Turm? | And the tower? |
+| CHOICE B | Und der See? | And the lake? |
+| `{companion}` | [1] Der Turm ist hoch. | The tower is tall. |
+| `{companion}` | [2] Am See gibt es Boote und einen Spielplatz. | At the lake there are boats and a playground. |
 | You | Gut für Kinder. Und ein Café am Wasser? | Good for children. And a café by the water? |
 
 ---

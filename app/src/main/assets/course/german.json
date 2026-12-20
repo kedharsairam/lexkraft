@@ -428,13 +428,23 @@
          "That’s twelve fifty. By card?"
         ],
         [
-         "You",
+         "CHOICE A",
          "Ja, mit Karte. Zwölf Euro fünfzig, stimmt.",
          "Yes, by card. Twelve fifty, correct."
         ],
         [
+         "CHOICE B",
+         "Nein, bar bitte. Zwölf Euro fünfzig, stimmt.",
+         "No, cash please. Twelve fifty, correct."
+        ],
+        [
          "Clerk",
-         "Bitte schön. Gute Fahrt!",
+         "[1] Bitte schön. Gute Fahrt!",
+         "Here you are. Safe journey!"
+        ],
+        [
+         "Clerk",
+         "[2] Bitte schön. Gute Fahrt!",
          "Here you are. Safe journey!"
         ],
         [
@@ -13184,13 +13194,23 @@
          "The castle is on the mountain."
         ],
         [
-         "You",
-         "Und der Turm ist hoch.",
-         "And the tower is tall."
+         "CHOICE A",
+         "Und der Turm?",
+         "And the tower?"
+        ],
+        [
+         "CHOICE B",
+         "Und der See?",
+         "And the lake?"
         ],
         [
          "`{companion}`",
-         "Am See gibt es Boote und einen Spielplatz.",
+         "[1] Der Turm ist hoch.",
+         "The tower is tall."
+        ],
+        [
+         "`{companion}`",
+         "[2] Am See gibt es Boote und einen Spielplatz.",
          "At the lake there are boats and a playground."
         ],
         [

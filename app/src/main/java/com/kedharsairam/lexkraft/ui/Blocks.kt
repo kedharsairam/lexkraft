@@ -156,7 +156,11 @@ fun BlockColumn(
                     // Cross-leaf memory: a [1]/[2] quote belongs to the
                     // choice made in this unit's Scene leaf (leaf 1).
                     val quoteBranch = numericBranch(block.text)
-                    val sceneChoice = if (unitId.isNotBlank()) choices["$unitId-leaf1"] else null
+                    val sceneChoice = if (unitId.isNotBlank()) {
+                        choices["$unitId-leaf1#0"] ?: choices["$unitId-leaf1"]
+                    } else {
+                        null
+                    }
                     if (quoteBranch == null || unitId.isBlank() || sceneChoice == quoteBranch) {
                         val stripped = block.copy(
                             text = block.text.replace(Regex("^\\[\\d+\\]\\s*"), ""),

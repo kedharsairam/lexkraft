@@ -117,7 +117,22 @@ internal fun DialogTable(
     fun stripBranch(text: String): String =
         text.replace(Regex("^\\[(?:\\d+|DE|AT|CH|JOB|STUDY)\\]\\s*"), "")
 
-    val chosenChoice: Int? = choiceScope.takeIf { it.isNotBlank() }?.let { choices[it] }
+    // Each CHOICE A row starts a new group; following rows belong
+    // to it until the next group. Keys are "$choiceScope#$group";
+    // the pre-group plain scope key still reads as group 0's fallback.
+    val rowGroups: List<Int> = buildList {
+        var group = -1
+        block.rows.forEach { row ->
+            val label = if (hasSpeakerCol) row.getOrNull(0) ?: "" else ""
+            if (choiceOptionIndex(label) == 0) group += 1
+            add(group)
+        }
+    }
+
+    fun chosenFor(group: Int): Int? {
+        if (group < 0 || choiceScope.isBlank()) return null
+        return choices["$choiceScope#$group"] ?: choices[choiceScope]
+    }
     val playbackIndices: List<Int> = block.rows.indices.filter { idx ->
         val row = block.rows[idx]
         val label = if (hasSpeakerCol) row.getOrNull(0) ?: "" else ""
@@ -126,8 +141,8 @@ internal fun DialogTable(
         val country = countryBranch(row.getOrNull(targetCol) ?: "")
         val reason = reasonBranch(row.getOrNull(targetCol) ?: "")
         when {
-            option != null -> chosenChoice == option
-            branch != null -> chosenChoice == branch
+            option != null -> chosenFor(rowGroups[idx]) == option
+            branch != null -> chosenFor(rowGroups[idx]) == branch
             country != null -> country == countryCode
             reason != null -> reason == reasonCode
             else -> true
@@ -351,6 +366,7 @@ internal fun DialogTable(
             val avatarColor = avatarColors[(speakerLabel.hashCode().mod(avatarColors.size) + avatarColors.size) % avatarColors.size]
             val choiceOption = choiceOptionIndex(speakerLabel)
             val branch = branchIndex(row.getOrNull(targetCol) ?: "")
+            val chosenChoice = chosenFor(rowGroups[r])
             if (choiceOption != null) {
                 val isChosen = chosenChoice == choiceOption
                 Column(
@@ -362,7 +378,7 @@ internal fun DialogTable(
                         .border(1.dp, if (isChosen) t.accent1 else t.rule, RoundedCornerShape(18.dp))
                         .clickable {
                             if (choiceScope.isNotBlank()) {
-                                onChoiceMade(choiceScope, choiceOption)
+                                onChoiceMade("$choiceScope#${rowGroups[r]}", choiceOption)
                             }
                             speaker?.speakAs("You", stripBranch(row.getOrNull(targetCol) ?: ""))
                         }
