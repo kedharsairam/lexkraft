@@ -52,7 +52,12 @@ private data class DictEntry(
  * tap a term to hear it.
  */
 @Composable
-fun DictionaryScreen(course: CourseDoc, speaker: Speaker?, onBack: () -> Unit) {
+fun DictionaryScreen(
+    course: CourseDoc,
+    speaker: Speaker?,
+    onBack: () -> Unit,
+    schedule: Map<String, com.kedharsairam.lexkraft.core.progress.ReviewState> = emptyMap(),
+) {
     val t = LocalInstrument.current
     val entries = remember(course) {
         val pairs = buildList {
@@ -212,6 +217,23 @@ fun DictionaryScreen(course: CourseDoc, speaker: Speaker?, onBack: () -> Unit) {
                             listOf(entry.episode, entry.heading).filter { it.isNotBlank() }.joinToString(" · "),
                             color = t.accent1,
                             fontSize = 12.sp,
+                            fontWeight = FontWeight.Bold,
+                            modifier = Modifier.padding(top = 3.dp),
+                        )
+                        val reviewState = schedule[entry.term]
+                        val dueLabel = when {
+                            reviewState == null -> "New"
+                            reviewState.dueMs <= System.currentTimeMillis() -> "Due today"
+                            reviewState.dueMs - System.currentTimeMillis() < 24L * 60 * 60 * 1000L -> "Later today"
+                            else -> {
+                                val days = (reviewState.dueMs - System.currentTimeMillis()) / (24L * 60 * 60 * 1000L)
+                                if (days == 1L) "In 1 day" else "In $days days"
+                            }
+                        }
+                        Text(
+                            text = dueLabel,
+                            color = if (reviewState == null) t.inkMuted else t.accent1,
+                            fontSize = 11.sp,
                             fontWeight = FontWeight.Bold,
                             modifier = Modifier.padding(top = 3.dp),
                         )

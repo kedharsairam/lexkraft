@@ -223,7 +223,7 @@ class MainActivity : ComponentActivity() {
                                 "heritage" -> HeritageScreen(speaker = speaker, onBack = { nav = nav.openSettings("root") })
                                 "travel" -> TravelScreen(speaker = speaker, onBack = { nav = nav.openSettings("root") })
                                 "dictation" -> DictationScreen(course = course, speaker = speaker, onBack = { nav = nav.openSettings("root") })
-                                "dictionary" -> DictionaryScreen(course = course, speaker = speaker, onBack = { nav = nav.openSettings("root") })
+                                "dictionary" -> DictionaryScreen(course = course, speaker = speaker, onBack = { nav = nav.openSettings("root") }, schedule = vm.reviewSchedule)
                                 "numbers" -> NumberDrillsScreen(speaker = speaker, onBack = { nav = nav.openSettings("root") })
                                 "letters" -> LettersScreen(speaker = speaker, onBack = { nav = nav.openSettings("root") })
                                 "patterns" -> PatternShelfScreen(course = course, speaker = speaker, onBack = { nav = nav.openSettings("root") })
