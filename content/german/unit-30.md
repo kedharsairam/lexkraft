@@ -108,7 +108,9 @@ a placeholder (`{city}`, `{name}`, `{companion}`). `tools/check_unit_vocab.py` f
 
 Submission sent before noon. Tell {companion} the good news.
 
-> Geschafft? → **Ja! Jetzt habe ich frei.**
+> [1] Geschafft? → **Ja! Jetzt ein Buch.**
+
+> [2] Geschafft? → **Ja! Jetzt ein Film.**
 
 1. Wie war dein Tag? → **Gut, mit Besprechung am Vormittag.**
 2. Was machst du morgen? → **Die Aufgabe abschicken.**

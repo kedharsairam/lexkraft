@@ -110,7 +110,9 @@ Study twin: <code>bis zur Abgabe</code> (by the submission deadline) replaces <c
 
 Colleague asks how it’s going. Answer with the deadline frame.
 
-> Läuft alles? → **Ja. Bis Freitag, versprochen.**
+> [1] Läuft alles? → **Ja. Mit Hilfe bis Freitag, versprochen.**
+
+> [2] Läuft alles? → **Ja. Bis Freitag, versprochen.**
 
 1. Wann ist die Aufgabe fertig? → **Bis Freitag.**
 2. Was brauchst du noch? → **Die Unterlagen.**

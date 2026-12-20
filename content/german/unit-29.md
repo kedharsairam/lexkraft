@@ -106,7 +106,9 @@ a placeholder (`{city}`, `{name}`, `{companion}`). `tools/check_unit_vocab.py` f
 
 Friday submission sent. Tell {companion} in one line.
 
-> Geschafft? → **Ja, geschafft! Bis Freitag war es fertig.**
+> [1] Geschafft? → **Ja, geschafft! Bis Freitag war es fertig.**
+
+> [2] Geschafft? → **Ja, geschafft! Der Anfang ist gut so.**
 
 1. Wie ist die Arbeit? → **Gut. Der Anfang war kurz.**
 2. Was verlängerst du? → **Den Anfang.**

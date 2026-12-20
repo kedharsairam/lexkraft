@@ -10110,7 +10110,12 @@
       },
       {
        "type": "quote",
-       "text": "Läuft alles? → **Ja. Bis Freitag, versprochen.**",
+       "text": "[1] Läuft alles? → **Ja. Mit Hilfe bis Freitag, versprochen.**",
+       "reveal": true
+      },
+      {
+       "type": "quote",
+       "text": "[2] Läuft alles? → **Ja. Bis Freitag, versprochen.**",
        "reveal": true
       },
       {
@@ -10861,7 +10866,12 @@
       },
       {
        "type": "quote",
-       "text": "Hier ist die alte Version. → **Vielen Dank! Alles gut.**",
+       "text": "[1] Hier ist die alte Version. → **Vielen Dank! Alles gut.**",
+       "reveal": true
+      },
+      {
+       "type": "quote",
+       "text": "[2] Hier ist die alte Version. → **Vielen Dank! Die Datei ist da.**",
        "reveal": true
       },
       {
@@ -11246,7 +11256,12 @@
       },
       {
        "type": "quote",
-       "text": "Geschafft? → **Ja, geschafft! Bis Freitag war es fertig.**",
+       "text": "[1] Geschafft? → **Ja, geschafft! Bis Freitag war es fertig.**",
+       "reveal": true
+      },
+      {
+       "type": "quote",
+       "text": "[2] Geschafft? → **Ja, geschafft! Der Anfang ist gut so.**",
        "reveal": true
       },
       {
@@ -11637,7 +11652,12 @@
       },
       {
        "type": "quote",
-       "text": "Geschafft? → **Ja! Jetzt habe ich frei.**",
+       "text": "[1] Geschafft? → **Ja! Jetzt ein Buch.**",
+       "reveal": true
+      },
+      {
+       "type": "quote",
+       "text": "[2] Geschafft? → **Ja! Jetzt ein Film.**",
        "reveal": true
       },
       {

@@ -105,7 +105,9 @@ a placeholder (`{city}`, `{name}`, `{companion}`). `tools/check_unit_vocab.py` f
 
 Old version received. Close the loop in two lines.
 
-> Hier ist die alte Version. → **Vielen Dank! Alles gut.**
+> [1] Hier ist die alte Version. → **Vielen Dank! Alles gut.**
+
+> [2] Hier ist die alte Version. → **Vielen Dank! Die Datei ist da.**
 
 1. Gibt es ein Problem? → **Ja, die Datei ist weg.**
 2. Was schickst du heute Abend? → **Die alte Version.**
