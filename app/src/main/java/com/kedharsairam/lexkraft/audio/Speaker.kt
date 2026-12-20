@@ -331,21 +331,19 @@ class Speaker(
             .setBufferSizeInBytes(maxOf(pcm.size, AudioTrack.getMinBufferSize(
                 voicePack.sampleRate(), AudioFormat.CHANNEL_OUT_MONO, AudioFormat.ENCODING_PCM_16BIT
             )))
-            .setTransferMode(AudioTrack.MODE_STREAM)
+            .setTransferMode(AudioTrack.MODE_STATIC)
             .build()
         synchronized(packLock) { packTrack = track }
         try {
+            // MODE_STATIC holds the whole utterance; write first,
+            // then play and wait for the head to drain. (Streaming
+            // into an oversized buffer and releasing at once would
+            // discard the buffered audio before it sounds.)
+            track.write(pcm, 0, pcm.size)
             track.play()
-            var offset = 0
-            while (offset < pcm.size && !cancelled()) {
-                val chunk = minOf(8192, pcm.size - offset)
-                val written = track.write(pcm, offset, chunk)
-                if (written < 0) break
-                if (written == 0) {
-                    Thread.sleep(10)
-                    continue
-                }
-                offset += written
+            val totalFrames = pcm.size / 2
+            while (!cancelled() && track.playbackHeadPosition < totalFrames) {
+                Thread.sleep(50)
             }
         } catch (e: Exception) {
             // Playback interruption is a normal stop/flush path.

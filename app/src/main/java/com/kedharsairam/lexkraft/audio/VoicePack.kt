@@ -92,6 +92,8 @@ class VoicePack(context: Context) {
         return runCatching {
             val audio = engine.generate(text, 0, speed)
             val samples = audio.samples
+            val maxAbs = samples.maxOfOrNull { kotlin.math.abs(it) } ?: 0f
+            Log.d("LexVoicePack", "samples=${samples.size} maxAbs=$maxAbs rate=${audio.sampleRate}")
             val out = ByteArray(samples.size * 2)
             for (i in samples.indices) {
                 val v = (samples[i].coerceIn(-1f, 1f) * Short.MAX_VALUE).toInt()
