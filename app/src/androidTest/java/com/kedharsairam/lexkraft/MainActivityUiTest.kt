@@ -1,6 +1,7 @@
 package com.kedharsairam.lexkraft
 
 import android.content.pm.ActivityInfo
+import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsNotSelected
 import androidx.compose.ui.test.assertIsSelected
@@ -102,6 +103,7 @@ class MainActivityUiTest {
     @Test
     fun a02_markingLeafDone_showsOnUnits() {
         goHome()
+        composeRule.waitUntil(timeoutMillis = 15_000) { textExists("Ankunft") }
         composeRule.onNodeWithText("Ankunft").performScrollTo().performClick()
         // Fresh runs show "Done · next leaf"; re-runs (already done) "Next leaf".
         composeRule.waitUntil(timeoutMillis = 15_000) {
@@ -203,8 +205,9 @@ class MainActivityUiTest {
         waitForText("Voice & sound")
         composeRule.onNodeWithText("Language").performClick()
         waitForText("Current")
-        // a06 reset progress, so the active language reads Not started.
-        composeRule.onNodeWithText("Not started", substring = true).assertExists()
+        // a06 reset German progress; Spanish is also shipped and untouched,
+        // so both available entries read Not started.
+        composeRule.onAllNodesWithText("Not started", substring = true).assertCountEquals(2)
         // Only shipped courses are tappable: Français has no course yet,
         // so tapping it changes nothing (still on the picker, German current).
         composeRule.onNodeWithText("Français").performClick()

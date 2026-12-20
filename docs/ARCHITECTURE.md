@@ -3,69 +3,101 @@
 Single-activity Jetpack Compose app. No backend and no DI framework:
 the layering is package-level and enforced by dependency direction
 (UI to core/audio, never the reverse). The only network use in the app
-is the user-triggered update check (`core/update`).
+is the user-triggered update check (`core/update`); sharing happens
+only through the system share sheet or a mailto intent the learner taps.
 
 ## Layers
 
 | Package | Owns | Rules |
 |---|---|---|
-| `ui/` | Screens, shared components (Blocks, Tables, DialogTable, Icons), theme (`Instrument`, `Palettes`) | Talks to `LexViewModel` state and callbacks; never touches SharedPreferences or assets directly |
-| `core/content/` | `CourseModel` (the unit/leaf/block schema), `CourseRepository` (asset decode), `VocabParsing` (vocabulary groups + finished-units form counting) | Pure Kotlin except the repository's AssetManager read |
+| `ui/` | Screens, shared components (Blocks, Tables, DialogTable, Icons), theme (`Instrument`, palettes) | Talks to `LexViewModel` state and callbacks; screens may open intents and read bundled assets, but never write stores directly |
+| `core/content/` | `CourseModel` (the unit/leaf/block schema), `CourseRepository` (asset decode + creator templating), `VocabParsing` (vocabulary groups + finished-units form counting) | Pure Kotlin except the repository's AssetManager read |
 | `core/coverage/` | `CoverageCurve`, `Meter`, `CefrBand`, `CoverageRepository` | Pure Kotlin, no Android imports, the unit-tested evidence engine |
-| `core/progress/` | Four stores over SharedPreferences: progress, language, palette, voice | Every write is a synchronous `commit()`, a leaf mark must survive an immediate process kill |
-| `audio/` | `Speaker` (on-device TextToSpeech, per-locale voice filtering with fallback) | No microphone, no permissions; TTS state is Compose snapshot state |
+| `core/progress/` | Stores over SharedPreferences: per-language progress, language, palette (+ text scale), voice (+ per-character cast), creator profile, review schedule, story choices, mission checkmarks | Every write is a synchronous `commit()`: a leaf mark, grade, choice or checkmark must survive an immediate process kill |
+| `audio/` | `Speaker` (on-device TextToSpeech, per-locale voice filtering with fallback, per-character casting with pitch fallbacks) | No microphone, no permissions; TTS state is Compose snapshot state |
 
 ## State
 
-`LexViewModel` (AndroidViewModel) holds app state: selected palette and
-language, the loaded course (`Result<CourseDoc>?`, null = loading), leaf
-`done` set, the reading-meter report, and the `Speaker` (created per
-locale, shut down in `onCleared`). Course parsing runs on
-`Dispatchers.IO` behind a defined loading surface; failures land on a
-distinct load-failure screen with retry.
+`LexViewModel` (AndroidViewModel) holds app state: selected palette,
+text scale, language, creator profile, loaded course
+(`Result<CourseDoc>?`, null = loading), leaf `done` set, review
+schedule, story choices, cast assignments, the reading-meter report,
+and the `Speaker` (created per locale, shut down in `onCleared`).
+Course parsing runs on `Dispatchers.IO` behind a defined loading
+surface; failures land on a distinct load-failure screen with retry.
+Derived facts (country from creator city, job/study from creator
+reason) are computed properties of the profile, never stored twice.
 
-Navigation and scroll state stay in the composition
-(`rememberSaveable`): a sealed `Dest` (Home / Unit / Meter / Settings
-section), `BackHandler` mapping system back onto the in-app stack, and
-per-leaf scroll states. Process death therefore restores where the
-learner was, while the ViewModel restores what they had done.
+Navigation lives in `NavState` (saveable): Home, Unit leaf, Meter,
+Settings root plus sections, Creator, Review, Phrases, Session.
+`openUnitAt` deliberately clears settings and tab destinations,
+because Settings outrank units in destination priority and opening
+an episode from a settings sub-page (story map, level check) must
+actually navigate. System back maps onto the same stack.
+
+## Story branching conventions
+
+Authored markdown encodes conditional lines that the player filters
+in display and in playback (including Shadow):
+
+- `CHOICE A` / `CHOICE B` dialog rows are tappable options. Each
+  `CHOICE A` starts a new group; stored keys are `scope#group`
+  (legacy plain-scope keys still read as group 0).
+- Lines prefixed `[1]` / `[2]` belong to that option of the current
+  group and appear only once it is chosen. `[DE]` / `[AT]` / `[CH]`
+  lines follow the creator-city country; `[JOB]` / `[STUDY]` lines
+  follow the creator reason.
+- A `[1]` / `[2]` quote in a Live leaf follows the choice stored
+  for the unit's Scene leaf (group 0). With no stored choice, both
+  variants show.
+
+Pure helpers for tag parsing and visibility live next to
+`DialogTable` and are pinned by `BranchLogicTest`.
 
 ## Content pipeline
 
 ```
-content/german/unit-NN.md   (authored source of truth)
-  -> tools/build_units.py   (markdown -> asset)
-  -> assets/course/german.json
+content/german/unit-NN.md   (authored source of truth, 49 units)
+content/spanish/unit-NN.md  (pilot, 1 unit)
+  -> tools/build_units.py   (markdown -> per-language asset)
+  -> assets/course/<language>.json
   -> CourseRepository       (strict decode; failure is a defined state)
 ```
 
-`tools/check_unit_vocab.py` is the content gate: a unit may use only
-German it taught. It runs in CI and as the Gradle `checkGermanContent`
-task, wired into `preBuild` and the unit-test tasks, a green build
-means the content gate passed. Coverage curves regenerate via
+`tools/check_unit_vocab.py` is the German content gate: a unit may
+use only German it taught (earlier units plus its own vocabulary
+section; branch tags are stripped before tokenising). It runs in CI
+and as the Gradle `checkGermanContent` task, wired into `preBuild`,
+so a green build means the content gate passed. `tools/build_unesco.py`
+regenerates the bundled heritage dataset from the official UNESCO
+XML (`assets/data/unesco.json`); coverage curves regenerate via
 `tools/build_coverage_curves.py`, which independently re-derives the
 audited 85%/90% gates and fails on disagreement.
 
 ## Testing
 
-- **JVM unit tests** (32): coverage engine against audited corpus
-  figures, CEFR band boundaries, the bundled course asset's shape,
-  vocab parsing/counting, store persistence semantics (fake
-  SharedPreferences, including a commit-vs-apply regression guard),
-  palette contrast recomputation, inline-markdown parsing.
-- **Instrumented tests** (6, on device): course asset loads through the
-  real repository; a five-step UI journey through the real activity
-  (gate → Units → leaf done → Settings/palette → Voice → Meter).
+- **JVM unit tests** (67): coverage engine against audited corpus
+  figures, CEFR band boundaries, bundled course asset shapes
+  (German and Spanish pilot), vocab parsing/counting, store
+  persistence semantics (fake SharedPreferences, including a
+  commit-vs-apply regression guard), review ladder, branch-tag
+  logic, German number words, palette contrast recomputation,
+  inline-markdown parsing, NavState contract.
+- **Instrumented tests** (13, on device): course assets load through
+  the real repository; an ordered UI journey through the real
+  activity (first-run gate, creator, trail, leaf done, settings,
+  voice, meter, language picker, update check, rotation, recreate
+  restore).
 - **Lint**: 0 errors required (`lintDebug` in CI and locally).
 
 ## Build gates (local = CI)
 
 ```
-python3 tools/check_unit_vocab.py content/german
+python3 tools/check_unit_vocab.py
 ./gradlew :app:testDebugUnitTest :app:lintDebug :app:assembleDebug :app:assembleRelease
 ./gradlew :app:connectedDebugAndroidTest   # needs a device/emulator
 ```
 
 Toolchain is version-catalog pinned: AGP 8.9.1, Kotlin 2.1.10,
-Compose BOM 2025.02.00, compileSdk/targetSdk 36, JDK 21 locally.
+Compose BOM from the catalog, compileSdk/targetSdk 36, JDK 21 locally.
 See `RELEASING.md` for the (owner-gated) signing/publishing steps.
