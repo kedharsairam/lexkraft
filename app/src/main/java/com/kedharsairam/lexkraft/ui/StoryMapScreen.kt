@@ -100,6 +100,16 @@ fun StoryMapScreen(
                 fontWeight = FontWeight.Bold,
                 letterSpacing = 1.2.sp,
             )
+            val finishedCount = units.count { unit ->
+                (1..unit.leaves.size).all { done.contains("${unit.id}:$it") }
+            }
+            val percent = if (units.isEmpty()) 0 else finishedCount * 100 / units.size
+            Text(
+                text = "$finishedCount of ${units.size} finished · $percent%",
+                color = t.inkMuted,
+                fontSize = 12.sp,
+                fontWeight = FontWeight.SemiBold,
+            )
             Spacer(Modifier.height(10.dp))
             units.chunked(2).forEach { pair ->
                 Row(modifier = Modifier.fillMaxWidth().padding(bottom = 10.dp)) {
