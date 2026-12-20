@@ -97,6 +97,12 @@ fun SettingsScreen(
     onOpenDictionary: () -> Unit = {},
     onOpenNumbers: () -> Unit = {},
     onOpenLetters: () -> Unit = {},
+    onOpenPatterns: () -> Unit = {},
+    onOpenPlacement: () -> Unit = {},
+    onOpenWhatsNew: () -> Unit = {},
+    onExportProgress: () -> Unit = {},
+    textScale: Float = 1f,
+    onSelectTextScale: (Float) -> Unit = {},
 ) {
     val t = LocalInstrument.current
     val context = LocalContext.current
@@ -210,6 +216,10 @@ fun SettingsScreen(
             GroupNavRow("Number drills", "Hear German numbers, tap the digits", onOpenNumbers)
             Hairline(t.rule)
             GroupNavRow("Letters", "Trace a to z, ä ö ü ß and digraphs", onOpenLetters)
+            Hairline(t.rule)
+            GroupNavRow("Pattern shelf", "The one pattern from each episode", onOpenPatterns)
+            Hairline(t.rule)
+            GroupNavRow("Find my level", "Ten questions, a suggested starting episode", onOpenPlacement)
         }
 
         SectionHeader("APPEARANCE")
@@ -273,6 +283,42 @@ fun SettingsScreen(
             }
             if (rowIndex < LexPalettes.all.chunked(2).lastIndex) Spacer(Modifier.height(12.dp))
         }
+        Spacer(Modifier.height(18.dp))
+        Text(
+            text = "TEXT SIZE",
+            color = t.inkMuted,
+            fontSize = 12.sp,
+            fontWeight = FontWeight.Bold,
+            letterSpacing = 1.2.sp,
+        )
+        Spacer(Modifier.height(10.dp))
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.spacedBy(10.dp),
+        ) {
+            listOf(1f to "Standard", 1.15f to "Large", 1.3f to "Extra large").forEach { (scale, label) ->
+                val selected = textScale == scale
+                Box(
+                    modifier = Modifier
+                        .weight(1f)
+                        .heightIn(min = 48.dp)
+                        .semantics { contentDescription = label }
+                        .clip(RoundedCornerShape(999.dp))
+                        .background(if (selected) t.accent1 else t.card)
+                        .border(1.dp, if (selected) t.accent1 else t.rule, RoundedCornerShape(999.dp))
+                        .clickable { onSelectTextScale(scale) },
+                    contentAlignment = Alignment.Center,
+                ) {
+                    Text(
+                        text = label,
+                        color = if (selected) t.paper else t.inkMuted,
+                        fontSize = 13.sp,
+                        fontWeight = FontWeight.Bold,
+                        modifier = Modifier.padding(horizontal = 8.dp, vertical = 12.dp),
+                    )
+                }
+            }
+        }
 
         SectionHeader("SUPPORT")
         SettingsGroupCard {
@@ -324,6 +370,10 @@ fun SettingsScreen(
                 fontWeight = FontWeight.SemiBold,
                 modifier = Modifier.padding(vertical = 14.dp),
             )
+            Hairline(t.rule)
+            AboutLinkRow("What's new", onOpenWhatsNew)
+            Hairline(t.rule)
+            AboutLinkRow("Export progress", onExportProgress)
             Hairline(t.rule)
             AboutLinkRow("Check for updates") {
                 startUpdateCheck()

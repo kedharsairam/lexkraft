@@ -34,6 +34,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.Modifier
 import androidx.lifecycle.ViewModelProvider
 import androidx.compose.foundation.clickable
@@ -77,6 +78,9 @@ import com.kedharsairam.lexkraft.ui.DictationScreen
 import com.kedharsairam.lexkraft.ui.DictionaryScreen
 import com.kedharsairam.lexkraft.ui.LettersScreen
 import com.kedharsairam.lexkraft.ui.NumberDrillsScreen
+import com.kedharsairam.lexkraft.ui.PatternShelfScreen
+import com.kedharsairam.lexkraft.ui.PlacementScreen
+import com.kedharsairam.lexkraft.ui.WhatsNewScreen
 import com.kedharsairam.lexkraft.ui.TranslatorScreen
 import com.kedharsairam.lexkraft.ui.TravelScreen
 import com.kedharsairam.lexkraft.ui.CreatorScreen
@@ -101,7 +105,7 @@ class MainActivity : ComponentActivity() {
                 controller.isAppearanceLightNavigationBars = false
             }
 
-            LexKraftTheme(palette) {
+            LexKraftTheme(palette = palette, textScale = vm.textScale) {
 
                 var nav by rememberSaveable(saver = NavStateSaver) { mutableStateOf(NavState()) }
                 if (vm.languageId == null && nav.settingsSection == null) {
@@ -210,6 +214,9 @@ class MainActivity : ComponentActivity() {
                                 "dictionary" -> DictionaryScreen(course = course, speaker = speaker, onBack = { nav = nav.openSettings("root") })
                                 "numbers" -> NumberDrillsScreen(speaker = speaker, onBack = { nav = nav.openSettings("root") })
                                 "letters" -> LettersScreen(speaker = speaker, onBack = { nav = nav.openSettings("root") })
+                                "patterns" -> PatternShelfScreen(course = course, speaker = speaker, onBack = { nav = nav.openSettings("root") })
+                                "placement" -> PlacementScreen(course = course, speaker = speaker, onBack = { nav = nav.openSettings("root") }, onOpenUnit = { nav = nav.openUnitAt(it) })
+                                "whatsnew" -> WhatsNewScreen(onBack = { nav = nav.openSettings("root") })
                                 "voice" -> VoiceScreen(
                                     speaker = speaker,
                                     locale = course.locale,
@@ -218,7 +225,9 @@ class MainActivity : ComponentActivity() {
                                     onRateChange = { vm.saveRate(it) },
                                     onVoiceChange = { vm.saveVoiceName(it) },
                                 )
-                                else -> SettingsScreen(
+                                else -> {
+                                    val exportContext = LocalContext.current
+                                    SettingsScreen(
                                     languageMeta = "${nativeLanguageName(course.language, course.locale)} \u00b7 ${course.units.size} of ${course.units.firstOrNull()?.totalUnits ?: 60} units",
                                     selectedPalette = palette,
                                     onSelectPalette = { chosen ->
@@ -236,7 +245,34 @@ class MainActivity : ComponentActivity() {
                                     onOpenDictionary = { nav = nav.openSettings("dictionary") },
                                     onOpenNumbers = { nav = nav.openSettings("numbers") },
                                     onOpenLetters = { nav = nav.openSettings("letters") },
+                                    onOpenPatterns = { nav = nav.openSettings("patterns") },
+                                    onOpenPlacement = { nav = nav.openSettings("placement") },
+                                    onOpenWhatsNew = { nav = nav.openSettings("whatsnew") },
+                                    textScale = vm.textScale,
+                                    onSelectTextScale = { vm.selectTextScale(it) },
+                                    onExportProgress = {
+                                        val totalLeaves = course.units.sumOf { it.leaves.size }
+                                        val doneEpisodes = course.units.count { unit ->
+                                            (1..unit.leaves.size).all { leaf -> done.contains("${unit.id}:$leaf") }
+                                        }
+                                        val text = "LexKraft progress\n" +
+                                            "Language: ${course.language}\n" +
+                                            "Leaves done: ${done.size} of $totalLeaves\n" +
+                                            "Episodes finished: $doneEpisodes of ${course.units.size}\n" +
+                                            "Made on your device. Nothing was sent anywhere by LexKraft."
+                                        val intent = android.content.Intent(android.content.Intent.ACTION_SEND).apply {
+                                            type = "text/plain"
+                                            putExtra(android.content.Intent.EXTRA_SUBJECT, "LexKraft progress")
+                                            putExtra(android.content.Intent.EXTRA_TEXT, text)
+                                        }
+                                        runCatching {
+                                            exportContext.startActivity(
+                                                android.content.Intent.createChooser(intent, "Export progress")
+                                            )
+                                        }
+                                    },
                                 )
+                                }
                             }
                             Dest.Meter -> report?.let { MeterScreen(report = it, onBack = { nav = nav.closeMeter() }, onGear = { nav = nav.openSettings("root") }) }
                             Dest.Home -> HomeScreen(

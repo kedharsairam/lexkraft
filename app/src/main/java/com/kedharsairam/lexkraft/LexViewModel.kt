@@ -51,6 +51,9 @@ class LexViewModel(application: Application) : AndroidViewModel(application) {
     var paletteId by mutableStateOf(paletteStore.load())
         private set
 
+    var textScale by mutableStateOf(paletteStore.loadTextScale())
+        private set
+
     var languageId by mutableStateOf(languageStore.load())
         private set
 
@@ -96,6 +99,11 @@ class LexViewModel(application: Application) : AndroidViewModel(application) {
     fun selectPalette(palette: LexPalette) {
         paletteId = palette.id
         paletteStore.save(palette.id)
+    }
+
+    fun selectTextScale(scale: Float) {
+        textScale = scale
+        paletteStore.saveTextScale(scale)
     }
 
     fun saveRate(rate: Float) = voiceStore.saveRate(rate)

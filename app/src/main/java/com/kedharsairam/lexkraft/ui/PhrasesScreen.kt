@@ -1,5 +1,6 @@
 package com.kedharsairam.lexkraft.ui
 
+import android.content.Intent
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -14,10 +15,12 @@ import androidx.compose.foundation.layout.systemBarsPadding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -40,6 +43,7 @@ fun PhrasesScreen(
     speaker: Speaker?,
 ) {
     val t = LocalInstrument.current
+    val shareContext = LocalContext.current
     val currentUnit = remember(course, done) {
         course.units.firstOrNull { unit ->
             (1..unit.leaves.size).any { !done.contains("${unit.id}:$it") }
@@ -78,7 +82,32 @@ fun PhrasesScreen(
                 lineHeight = 20.sp,
                 modifier = Modifier.padding(top = 6.dp),
             )
-            Spacer(Modifier.height(16.dp))
+            Spacer(Modifier.height(14.dp))
+            OutlinedButton(
+                onClick = {
+                    val text = buildString {
+                        append("LexKraft phrases for Episode ${currentUnit.number}: ${currentUnit.title}\n")
+                        parseVocabGroups(currentUnit.vocabulary).forEach { group ->
+                            append("\n${group.heading}\n")
+                            group.items.forEach { append("- $it\n") }
+                        }
+                    }
+                    val intent = Intent(Intent.ACTION_SEND).apply {
+                        type = "text/plain"
+                        putExtra(Intent.EXTRA_SUBJECT, "LexKraft Episode ${currentUnit.number} phrases")
+                        putExtra(Intent.EXTRA_TEXT, text)
+                    }
+                    runCatching {
+                        shareContext.startActivity(
+                            Intent.createChooser(intent, "Share transcript")
+                        )
+                    }
+                },
+                shape = RoundedCornerShape(999.dp),
+            ) {
+                Text("Share transcript")
+            }
+            Spacer(Modifier.height(4.dp))
             parseVocabGroups(currentUnit.vocabulary).forEach { group ->
                 Text(
                     text = group.heading.uppercase(),

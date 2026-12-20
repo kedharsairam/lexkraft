@@ -1,5 +1,7 @@
 package com.kedharsairam.lexkraft.ui
 
+import android.content.Intent
+import android.net.Uri
 import android.os.Handler
 import android.os.Looper
 import androidx.compose.runtime.DisposableEffect
@@ -34,6 +36,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.graphicsLayer
@@ -47,7 +50,8 @@ import com.kedharsairam.lexkraft.ui.theme.LocalInstrument
 
 /**
  * A dialog: speaker letter in the margin, the target line in serif, the
- * translation beneath in muted sans. Tapping a target line speaks it.
+ * translation beneath in muted sans. Tapping a target line speaks it
+ * (three times when Repeat x3 is on).
  */
 @Composable
 internal fun DialogTable(block: TableBlock, speaker: Speaker?) {
@@ -67,6 +71,8 @@ internal fun DialogTable(block: TableBlock, speaker: Speaker?) {
     // Karaoke state: which row is sounding now, and shadow-pause playback.
     var currentIndex by remember(block) { mutableIntStateOf(-1) }
     var shadowMode by remember(block) { mutableStateOf(false) }
+    var repeatThree by remember(block) { mutableStateOf(false) }
+    val reportContext = LocalContext.current
     val utteranceIds = remember(block) { mutableMapOf<String, Int>() }
     var utteranceCounter by remember(block) { mutableIntStateOf(0) }
     val uiHandler = remember { Handler(Looper.getMainLooper()) }
@@ -77,6 +83,14 @@ internal fun DialogTable(block: TableBlock, speaker: Speaker?) {
         val id = "dlg-$index-${utteranceCounter++}"
         utteranceIds[id] = index
         spk.speak(row.getOrNull(targetCol) ?: "", queue = queue, utteranceId = id)
+    }
+
+    fun speakRowRepeated(index: Int) {
+        speakRow(index, queue = false)
+        if (repeatThree) {
+            speakRow(index, queue = true)
+            speakRow(index, queue = true)
+        }
     }
 
     DisposableEffect(speaker, block) {
@@ -174,6 +188,22 @@ internal fun DialogTable(block: TableBlock, speaker: Speaker?) {
                     fontWeight = FontWeight.Bold,
                 )
             }
+            Box(
+                modifier = Modifier
+                    .heightIn(min = 44.dp)
+                    .clip(RoundedCornerShape(999.dp))
+                    .background(if (repeatThree) t.accent1 else t.card)
+                    .border(1.dp, if (repeatThree) t.accent1 else t.rule, RoundedCornerShape(999.dp))
+                    .clickable { repeatThree = !repeatThree }
+                    .padding(horizontal = 16.dp, vertical = 10.dp),
+            ) {
+                Text(
+                    text = "Repeat x3",
+                    color = if (repeatThree) t.paper else t.ink,
+                    fontSize = 13.sp,
+                    fontWeight = FontWeight.Bold,
+                )
+            }
             Text(
                 "tap a line to hear it",
                 color = t.inkMuted,
@@ -195,7 +225,7 @@ internal fun DialogTable(block: TableBlock, speaker: Speaker?) {
                     .then(
                         if (speaker != null) Modifier.clickable {
                             shadowMode = false
-                            speakRow(r, queue = false)
+                            speakRowRepeated(r)
                         } else Modifier
                     ),
                 verticalAlignment = Alignment.Top,
@@ -247,6 +277,28 @@ internal fun DialogTable(block: TableBlock, speaker: Speaker?) {
                             fontSize = 12.5.sp,
                             lineHeight = 17.sp,
                             modifier = Modifier.padding(top = 4.dp),
+                        )
+                    }
+                    val lineText = row.getOrNull(targetCol) ?: ""
+                    if (lineText.isNotBlank()) {
+                        Text(
+                            text = "Report this line",
+                            color = t.inkMuted,
+                            fontSize = 11.sp,
+                            modifier = Modifier
+                                .padding(top = 6.dp)
+                                .clickable {
+                                    val subject = Uri.encode("LexKraft line report")
+                                    val body = Uri.encode(
+                                        "Episode line that looks wrong:\n\n$lineText\n\n" +
+                                            "What is wrong:\n"
+                                    )
+                                    val intent = Intent(
+                                        Intent.ACTION_SENDTO,
+                                        Uri.parse("mailto:kedhar.tech@proton.me?subject=$subject&body=$body"),
+                                    )
+                                    runCatching { reportContext.startActivity(intent) }
+                                },
                         )
                     }
                 }

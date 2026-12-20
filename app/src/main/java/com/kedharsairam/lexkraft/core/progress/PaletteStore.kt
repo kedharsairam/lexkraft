@@ -21,9 +21,17 @@ class PaletteStore internal constructor(private val prefs: SharedPreferences) {
         prefs.edit().putString(KEY_PALETTE, paletteId).commit()
     }
 
+    fun loadTextScale(): Float = prefs.getFloat(KEY_TEXT_SCALE, 1f)
+
+    @SuppressLint("ApplySharedPref")
+    fun saveTextScale(scale: Float) {
+        prefs.edit().putFloat(KEY_TEXT_SCALE, scale).commit()
+    }
+
     private companion object {
         const val PREFS_NAME = "lexkraft_appearance"
         const val KEY_PALETTE = "palette_id"
+        const val KEY_TEXT_SCALE = "text_scale"
         const val LexPalettesDefault = "mesh"
     }
 }

@@ -11,6 +11,8 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.unit.Density
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.staticCompositionLocalOf
@@ -101,9 +103,11 @@ object Shape {
 @Composable
 fun LexKraftTheme(
     palette: LexPalette = LexPalettes.default,
+    textScale: Float = 1f,
     content: @Composable () -> Unit,
 ) {
     val context = LocalContext.current
+    val density = LocalDensity.current
     fun readReducedMotion(): Boolean = Settings.Global.getFloat(
         context.contentResolver,
         Settings.Global.ANIMATOR_DURATION_SCALE,
@@ -125,6 +129,7 @@ fun LexKraftTheme(
     CompositionLocalProvider(
         LocalInstrument provides palette.toInstrument(),
         LocalReducedMotion provides reducedMotion,
+        LocalDensity provides Density(density.density, density.fontScale * textScale),
         // UI chrome is English text: keep paragraph direction LTR even
         // when the system layout is RTL (numbers and punctuation in
         // strings like "40-45 min · 2/8" otherwise reorder). Course
