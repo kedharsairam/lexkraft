@@ -7004,7 +7004,12 @@
       },
       {
        "type": "quote",
-       "text": "Alles gestimmt? → **Ja, Adresse und Name stimmen.**",
+       "text": "[1] Alles gestimmt? → **Ja, Adresse und Name stimmen.**",
+       "reveal": true
+      },
+      {
+       "type": "quote",
+       "text": "[2] Alles gestimmt? → **Ja. Die Schuhe sind klein.**",
        "reveal": true
       },
       {
@@ -13636,7 +13641,12 @@
       },
       {
        "type": "quote",
-       "text": "Tickets sind gekauft! → **Perfekt. Abfahrt um neun Uhr.**",
+       "text": "[1] Tickets sind gekauft! → **Perfekt. Abfahrt um neun Uhr. Mit dem Zug.**",
+       "reveal": true
+      },
+      {
+       "type": "quote",
+       "text": "[2] Tickets sind gekauft! → **Perfekt. Abfahrt um neun Uhr. Mit dem Bus.**",
        "reveal": true
       },
       {

@@ -107,7 +107,9 @@ a placeholder (`{city}`, `{name}`, `{companion}`). `tools/check_unit_vocab.py` f
 
 Home again, parcel in hand. Tell {companion} what you spelled correctly.
 
-> Alles gestimmt? → **Ja, Adresse und Name stimmen.**
+> [1] Alles gestimmt? → **Ja, Adresse und Name stimmen.**
+
+> [2] Alles gestimmt? → **Ja. Die Schuhe sind klein.**
 
 1. Für wen ist das Paket? → **Für `{name}`.**
 2. Was gibst du zurück? → **Die Schuhe.**

@@ -110,7 +110,9 @@ Rail brands swap by country pack (DB, ÖBB, SBB). Your sentences stay.
 
 {companion} holds two tickets. Confirm the plan in two lines.
 
-> Tickets sind gekauft! → **Perfekt. Abfahrt um neun Uhr.**
+> [1] Tickets sind gekauft! → **Perfekt. Abfahrt um neun Uhr. Mit dem Zug.**
+
+> [2] Tickets sind gekauft! → **Perfekt. Abfahrt um neun Uhr. Mit dem Bus.**
 
 1. Wohin macht ihr einen Ausflug? → **An den See.**
 2. Wie fahrt ihr? → **Mit dem Zug hin und zurück.**
