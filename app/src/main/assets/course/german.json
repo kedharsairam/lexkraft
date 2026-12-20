@@ -19931,6 +19931,714 @@
      ]
     }
    ]
+  },
+  {
+   "id": "unit-52",
+   "number": 52,
+   "language": "German",
+   "title": "Die Reise zu Freunden",
+   "station": "B2",
+   "totalUnits": 60,
+   "targetMinutes": "25-30",
+   "entries": "Formal & Future, Episode 52 (after the journey)",
+   "meta": "Station B2 · Unit 52 of 60 (+ German plates) · target time 25-30 minutes · Formal & Future, Episode 52 (after the journey)",
+   "provenance": [
+    "Provenance: original story episode. Every German word below is in Units 1-52, is a person's name, or is a placeholder (`{city}`, `{name}`, `{companion}`). `tools/check_unit_vocab.py` fails the build otherwise.",
+    "**Authoring rule:** weekend travel to friends, with the train-or-bus choice from Episode 35 grown up."
+   ],
+   "leaves": [
+    {
+     "index": 1,
+     "label": "Scene",
+     "title": "calling ahead",
+     "blocks": [
+      {
+       "type": "table",
+       "header": [
+        "",
+        "German",
+        "English"
+       ],
+       "rows": [
+        [
+         "Friend",
+         "Hallo! Schön, dass du kommst.",
+         "Hello! Lovely that you’re coming."
+        ],
+        [
+         "You",
+         "Hallo! Ich komme am Samstag zu dir.",
+         "Hello! I’ll come to you on Saturday."
+        ],
+        [
+         "Friend",
+         "Gut. Fährst du mit dem Zug oder mit dem Bus?",
+         "Good. Are you travelling by train or by bus?"
+        ],
+        [
+         "CHOICE A",
+         "Mit dem Zug, am Samstag um neun Uhr.",
+         "By train, on Saturday at nine."
+        ],
+        [
+         "CHOICE B",
+         "Mit dem Bus, am Samstag um neun Uhr.",
+         "By bus, on Saturday at nine."
+        ],
+        [
+         "Friend",
+         "[1] Gut. Der Zug ist schnell. Bis Samstag!",
+         "Good. The train is fast. See you Saturday!"
+        ],
+        [
+         "Friend",
+         "[2] Gut. Der Bus ist ruhig. Bis Samstag!",
+         "Good. The bus is calm. See you Saturday!"
+        ],
+        [
+         "You",
+         "Danke! Ich freue mich schon.",
+         "Thanks! I’m already looking forward to it."
+        ]
+       ],
+       "dialog": true
+      }
+     ]
+    },
+    {
+     "index": 2,
+     "label": "Shadow",
+     "title": "visit lines",
+     "blocks": [
+      {
+       "type": "table",
+       "header": [
+        "Line",
+        "English"
+       ],
+       "rows": [
+        [
+         "Ich komme am Samstag zu dir.",
+         "I’ll come to you on Saturday."
+        ],
+        [
+         "Mit dem Zug oder mit dem Bus?",
+         "By train or by bus?"
+        ],
+        [
+         "Am Samstag um neun Uhr.",
+         "On Saturday at nine."
+        ],
+        [
+         "Bis Samstag!",
+         "See you Saturday!"
+        ],
+        [
+         "Ich freue mich schon.",
+         "I’m already looking forward to it."
+        ],
+        [
+         "Schön, dass du kommst.",
+         "Lovely that you’re coming."
+        ]
+       ],
+       "speakFirst": true
+      }
+     ]
+    },
+    {
+     "index": 3,
+     "label": "Respond",
+     "title": "on the phone",
+     "blocks": [
+      {
+       "type": "table",
+       "header": [
+        "Heard",
+        "Model answer"
+       ],
+       "rows": [
+        [
+         "Fährst du mit dem Zug?",
+         "Ja, mit dem Zug am Samstag."
+        ],
+        [
+         "Wann kommst du?",
+         "Am Samstag um neun Uhr."
+        ],
+        [
+         "Bis Samstag!",
+         "Bis Samstag! Ich freue mich."
+        ],
+        [
+         "Schön, dass du kommst.",
+         "Danke! Ich auch."
+        ]
+       ],
+       "maskLast": true
+      }
+     ]
+    },
+    {
+     "index": 4,
+     "label": "Notice",
+     "title": "one pattern only",
+     "blocks": [
+      {
+       "type": "para",
+       "text": "**Visiting:** `Ich komme zu dir.`"
+      },
+      {
+       "type": "table",
+       "header": [
+        "German",
+        "English"
+       ],
+       "rows": [
+        [
+         "Ich komme am Samstag zu dir.",
+         "I’ll come to you on Saturday."
+        ],
+        [
+         "Mit dem Zug oder mit dem Bus?",
+         "By train or by bus?"
+        ],
+        [
+         "Bis Samstag!",
+         "See you Saturday!"
+        ]
+       ]
+      },
+      {
+       "type": "para",
+       "text": "One pattern only. Direction chunks stay whole; their grammar was named earlier in the course."
+      }
+     ]
+    },
+    {
+     "index": 5,
+     "label": "Drill",
+     "title": "travel words in order",
+     "blocks": [
+      {
+       "type": "para",
+       "text": "**5.1** Say the visit lines in scene order, then alone: call → train or bus → Saturday → looking forward."
+      },
+      {
+       "type": "para",
+       "text": "**5.2** Circle pairs:"
+      },
+      {
+       "type": "table",
+       "header": [
+        "Given",
+        "Answer"
+       ],
+       "rows": [
+        [
+         "der Zug",
+         "Zug"
+        ],
+        [
+         "der Bus",
+         "Bus"
+        ],
+        [
+         "der Bahnhof",
+         "Bahnhof"
+        ]
+       ],
+       "maskLast": true
+      }
+     ]
+    },
+    {
+     "index": 6,
+     "label": "Read",
+     "title": "the visit plan",
+     "blocks": [
+      {
+       "type": "table",
+       "header": [
+        "",
+        "German",
+        "English"
+       ],
+       "rows": [
+        [
+         "Friend",
+         "Schön, dass du kommst.",
+         "Lovely that you’re coming."
+        ],
+        [
+         "You",
+         "Ich komme am Samstag zu dir.",
+         "I’ll come to you on Saturday."
+        ],
+        [
+         "Friend",
+         "Bis Samstag!",
+         "See you Saturday!"
+        ],
+        [
+         "You",
+         "Danke! Ich freue mich schon.",
+         "Thanks! I’m already looking forward to it."
+        ]
+       ],
+       "dialog": true
+      },
+      {
+       "type": "quote",
+       "text": "{city}: Freunde besucht heute. Samstag um neun Uhr da."
+      }
+     ]
+    },
+    {
+     "index": 7,
+     "label": "Write",
+     "title": "the arrival line",
+     "blocks": [
+      {
+       "type": "para",
+       "text": "**Copy:** `Ich komme am Samstag zu dir.` · `Ich freue mich schon.`"
+      },
+      {
+       "type": "para",
+       "text": "**From memory:** write your arrival line without looking, then check."
+      },
+      {
+       "type": "quote",
+       "text": "Ich komme am Samstag zu dir.",
+       "reveal": true
+      }
+     ]
+    },
+    {
+     "index": 8,
+     "label": "Live",
+     "title": "arrival call",
+     "blocks": [
+      {
+       "type": "para",
+       "text": "Your friend meets the train. Confirm in one line."
+      },
+      {
+       "type": "quote",
+       "text": "[1] Ankunft? → **Mit dem Zug. Um neun Uhr bin ich da.**",
+       "reveal": true
+      },
+      {
+       "type": "quote",
+       "text": "[2] Ankunft? → **Mit dem Bus. Um neun Uhr bin ich da.**",
+       "reveal": true
+      },
+      {
+       "type": "list",
+       "ordered": true,
+       "items": [
+        "Wann kommst du? → **Am Samstag.**",
+        "Wo wartest du? → **Am Bahnhof.**"
+       ]
+      },
+      {
+       "type": "para",
+       "text": "Unit closes on 2 of 2. The journey continues with the street festival."
+      }
+     ]
+    }
+   ],
+   "vocabulary": [
+    {
+     "type": "para",
+     "text": "**Chunks**: ich komme am samstag zu dir · mit dem zug oder mit dem bus? · am samstag um neun uhr · bis samstag! · ich freue mich schon · schön, dass du kommst · `{city}` · `{name}` · `{companion}`"
+    },
+    {
+     "type": "para",
+     "text": "**Nouns**: der Zug, -e · der Bus, -e · der Bahnhof, -e · der Freund, -e"
+    },
+    {
+     "type": "para",
+     "text": "**Verbs**: kommen · fahren · freuen · warten · besuchen"
+    },
+    {
+     "type": "para",
+     "text": "**Function words**: schon · bald · dort"
+    },
+    {
+     "type": "para",
+     "text": "**Reused from Episodes 1-51**: train-or-bus choice (Ep 35) · weekend plans (Ep 22) · station lines (Ep 1)"
+    },
+    {
+     "type": "para",
+     "text": "**Proper names:** placeholders resolve from your character creator choices."
+    }
+   ],
+   "limits": [
+    {
+     "type": "list",
+     "ordered": false,
+     "items": [
+      "**No new grammar.** Recombination only, by design.",
+      "**No certificate claim.** Coverage and can-dos are estimates; exams are external.",
+      "**No spoken exam.** Speaking here remains rehearsed aloud, unrecorded, unscored."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "unit-53",
+   "number": 53,
+   "language": "German",
+   "title": "Das Nachbarschaftsfest",
+   "station": "B2",
+   "totalUnits": 60,
+   "targetMinutes": "25-30",
+   "entries": "Formal & Future, Episode 53 (after the journey)",
+   "meta": "Station B2 · Unit 53 of 60 (+ German plates) · target time 25-30 minutes · Formal & Future, Episode 53 (after the journey)",
+   "provenance": [
+    "Provenance: original story episode, a summer street festival. Every German word below is in Units 1-53, is a person's name, or is a placeholder (`{city}`, `{name}`, `{companion}`). `tools/check_unit_vocab.py` fails the build otherwise.",
+    "**Authoring rule:** a seasonal episode that is really about helping, in summer clothes."
+   ],
+   "leaves": [
+    {
+     "index": 1,
+     "label": "Scene",
+     "title": "the street festival",
+     "blocks": [
+      {
+       "type": "table",
+       "header": [
+        "",
+        "German",
+        "English"
+       ],
+       "rows": [
+        [
+         "Neighbour",
+         "Heute ist das Fest in der Straße. Kommen Sie?",
+         "Today is the festival in the street. Are you coming?"
+        ],
+        [
+         "You",
+         "Gern! Was gibt es heute?",
+         "Gladly! What is there today?"
+        ],
+        [
+         "Neighbour",
+         "Kuchen, Saft und Musik im Hof.",
+         "Cake, juice and music in the yard."
+        ],
+        [
+         "CHOICE A",
+         "Ich helfe beim Aufbau.",
+         "I’ll help with the setup."
+        ],
+        [
+         "CHOICE B",
+         "Ich komme nur zum Essen.",
+         "I’ll just come to eat."
+        ],
+        [
+         "Neighbour",
+         "[1] Gut. Die Tische stehen im Hof.",
+         "Good. The tables stand in the yard."
+        ],
+        [
+         "Neighbour",
+         "[2] Gut. Das Essen ist auf dem Tisch.",
+         "Good. The food is on the table."
+        ],
+        [
+         "You",
+         "Schöner Sommerabend!",
+         "Lovely summer evening!"
+        ]
+       ],
+       "dialog": true
+      }
+     ]
+    },
+    {
+     "index": 2,
+     "label": "Shadow",
+     "title": "festival lines",
+     "blocks": [
+      {
+       "type": "table",
+       "header": [
+        "Line",
+        "English"
+       ],
+       "rows": [
+        [
+         "Heute ist das Fest in der Straße.",
+         "Today is the festival in the street."
+        ],
+        [
+         "Was gibt es heute?",
+         "What is there today?"
+        ],
+        [
+         "Kuchen, Saft und Musik im Hof.",
+         "Cake, juice and music in the yard."
+        ],
+        [
+         "Ich helfe beim Aufbau.",
+         "I’ll help with the setup."
+        ],
+        [
+         "Die Tische stehen im Hof.",
+         "The tables stand in the yard."
+        ],
+        [
+         "Schöner Sommerabend!",
+         "Lovely summer evening!"
+        ]
+       ],
+       "speakFirst": true
+      }
+     ]
+    },
+    {
+     "index": 3,
+     "label": "Respond",
+     "title": "at the fest",
+     "blocks": [
+      {
+       "type": "table",
+       "header": [
+        "Heard",
+        "Model answer"
+       ],
+       "rows": [
+        [
+         "Kommen Sie zum Fest?",
+         "Gern! Ich komme."
+        ],
+        [
+         "Was gibt es heute?",
+         "Kuchen, Saft und Musik."
+        ],
+        [
+         "Hilfst du beim Aufbau?",
+         "Ja, ich helfe gern."
+        ],
+        [
+         "Schöner Abend, oder?",
+         "Ja, ein schöner Sommerabend!"
+        ]
+       ],
+       "maskLast": true
+      }
+     ]
+    },
+    {
+     "index": 4,
+     "label": "Notice",
+     "title": "one pattern only",
+     "blocks": [
+      {
+       "type": "para",
+       "text": "**Helping at a fest:** `Ich helfe beim Aufbau.`"
+      },
+      {
+       "type": "table",
+       "header": [
+        "German",
+        "English"
+       ],
+       "rows": [
+        [
+         "Ich helfe beim Aufbau.",
+         "I’ll help with the setup."
+        ],
+        [
+         "Die Tische stehen im Hof.",
+         "The tables stand in the yard."
+        ],
+        [
+         "Das Essen ist auf dem Tisch.",
+         "The food is on the table."
+        ]
+       ]
+      },
+      {
+       "type": "para",
+       "text": "One pattern only. The beim chunk stays whole this early in the evening; its grammar belongs to earlier episodes."
+      }
+     ]
+    },
+    {
+     "index": 5,
+     "label": "Drill",
+     "title": "fest words in order",
+     "blocks": [
+      {
+       "type": "para",
+       "text": "**5.1** Say the fest lines in scene order, then alone: festival → cake → setup → food → evening."
+      },
+      {
+       "type": "para",
+       "text": "**5.2** Circle pairs:"
+      },
+      {
+       "type": "table",
+       "header": [
+        "Given",
+        "Answer"
+       ],
+       "rows": [
+        [
+         "der Kuchen",
+         "Kuchen"
+        ],
+        [
+         "der Saft",
+         "Saft"
+        ],
+        [
+         "der Sommerabend",
+         "Sommerabend"
+        ]
+       ],
+       "maskLast": true
+      }
+     ]
+    },
+    {
+     "index": 6,
+     "label": "Read",
+     "title": "the fest in four lines",
+     "blocks": [
+      {
+       "type": "table",
+       "header": [
+        "",
+        "German",
+        "English"
+       ],
+       "rows": [
+        [
+         "Neighbour",
+         "Heute ist das Fest in der Straße.",
+         "Today is the festival in the street."
+        ],
+        [
+         "You",
+         "Ich helfe beim Aufbau.",
+         "I’ll help with the setup."
+        ],
+        [
+         "Neighbour",
+         "Die Tische stehen im Hof.",
+         "The tables stand in the yard."
+        ],
+        [
+         "You",
+         "Schöner Sommerabend!",
+         "Lovely summer evening!"
+        ]
+       ],
+       "dialog": true
+      },
+      {
+       "type": "quote",
+       "text": "{city}: Fest heute. Kuchen und Musik. Sommerabend gefunden."
+      }
+     ]
+    },
+    {
+     "index": 7,
+     "label": "Write",
+     "title": "the help line",
+     "blocks": [
+      {
+       "type": "para",
+       "text": "**Copy:** `Ich helfe beim Aufbau.` · `Schöner Sommerabend!`"
+      },
+      {
+       "type": "para",
+       "text": "**From memory:** write your help line without looking, then check."
+      },
+      {
+       "type": "quote",
+       "text": "Ich helfe beim Aufbau.",
+       "reveal": true
+      }
+     ]
+    },
+    {
+     "index": 8,
+     "label": "Live",
+     "title": "the last cake",
+     "blocks": [
+      {
+       "type": "para",
+       "text": "The music ends. Tell {companion} your evening in one line."
+      },
+      {
+       "type": "quote",
+       "text": "[1] Und jetzt? → **Jetzt helfe ich beim Aufbau.**",
+       "reveal": true
+      },
+      {
+       "type": "quote",
+       "text": "[2] Und jetzt? → **Jetzt esse ich Kuchen.**",
+       "reveal": true
+      },
+      {
+       "type": "list",
+       "ordered": true,
+       "items": [
+        "Was gibt es? → **Kuchen und Saft.**",
+        "Wo ist das Fest? → **In der Straße.**"
+       ]
+      },
+      {
+       "type": "para",
+       "text": "Unit closes on 2 of 2. The journey continues with the team at work."
+      }
+     ]
+    }
+   ],
+   "vocabulary": [
+    {
+     "type": "para",
+     "text": "**Chunks**: heute ist das fest in der straße · was gibt es heute? · kuchen, saft und musik im hof · ich helfe beim aufbau · die tische stehen im hof · schöner sommerabend! · `{city}` · `{name}` · `{companion}`"
+    },
+    {
+     "type": "para",
+     "text": "**Nouns**: das Fest, -e · der Kuchen, - · der Saft, -e · der Aufbau, - · der Sommerabend, -e"
+    },
+    {
+     "type": "para",
+     "text": "**Verbs**: helfen (hilfst) · kommen · essen · stehen"
+    },
+    {
+     "type": "para",
+     "text": "**Function words**: heute · nur · beim"
+    },
+    {
+     "type": "para",
+     "text": "**Reused from Episodes 1-52**: neighbour words (Ep 9) · helping lines (Ep 49) · summer words (Ep 21)"
+    },
+    {
+     "type": "para",
+     "text": "**Proper names:** placeholders resolve from your character creator choices."
+    }
+   ],
+   "limits": [
+    {
+     "type": "list",
+     "ordered": false,
+     "items": [
+      "**No new grammar.** Recombination only, by design.",
+      "**No certificate claim.** Coverage and can-dos are estimates; exams are external.",
+      "**No spoken exam.** Speaking here remains rehearsed aloud, unrecorded, unscored."
+     ]
+    }
+   ]
   }
  ]
 }
