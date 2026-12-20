@@ -118,10 +118,25 @@ class LexViewModel(application: Application) : AndroidViewModel(application) {
         done = progressStore.loadDone()
     }
 
+    /** Pitch profile from a creator gender: female protagonist
+     * higher with a lower companion, male the reverse, anything
+     * else the neutral pair. */
+    private fun pitchProfileFor(gender: String?): Pair<Float, Float> {
+        val g = gender?.lowercase().orEmpty()
+        return when {
+            g.contains("fem") -> 1.12f to 0.88f
+            g.contains("male") -> 0.88f to 1.12f
+            else -> 1.0f to 1.05f
+        }
+    }
+
     fun saveCreator(profile: CreatorProfile) {
         creatorStore.save(profile)
         creatorProfile = profile
         speakerInstance?.setCompanionName(profile.companionName)
+        pitchProfileFor(profile.gender).let { (you, companion) ->
+            speakerInstance?.loadPitchProfile(you, companion)
+        }
         val fileName = loadedFile ?: loadingFor ?: return
         loadedFile = null
         loadCourse(fileName)
@@ -196,6 +211,9 @@ class LexViewModel(application: Application) : AndroidViewModel(application) {
             initialVoiceName = voiceStore.loadVoiceName(),
         ).also {
             it.loadCast(castAssignments)
+            pitchProfileFor(creatorProfile?.gender).let { (you, companion) ->
+                it.loadPitchProfile(you, companion)
+            }
             it.setCompanionName((creatorProfile ?: com.kedharsairam.lexkraft.core.creator.CreatorProfile()).companionName)
             speakerInstance = it
             speakerLocale = course.locale

@@ -74,6 +74,19 @@ class Speaker(
         castAssignments = assignments
     }
 
+    /** Pitch profile from the creator: protagonist pitch by chosen
+     * gender, companion the opposite direction. Set by the owner. */
+    var protagonistPitch: Float = 1.0f
+        private set
+
+    var companionPitch: Float = 1.1f
+        private set
+
+    fun loadPitchProfile(protagonist: Float, companion: Float) {
+        protagonistPitch = protagonist
+        companionPitch = companion
+    }
+
     /** The companion's story name, set by the owner from the creator profile. */
     var companionName: String? = null
         private set
@@ -202,8 +215,18 @@ class Speaker(
             engine.voice = assigned
             engine.setPitch(1.0f)
         } else {
-            voices.firstOrNull { it.name == selectedVoiceName }?.let { engine.voice = it }
-            engine.setPitch(pitchForKey(key))
+            // No explicit cast: walk the on-device voices in order so
+            // main roles sound distinct where the device allows it,
+            // then shape age/gender character with pitch.
+            val onDevice = voices.filter { !it.isNetworkConnectionRequired }.ifEmpty { voices }
+            val roleIndex = MAIN_CAST.indexOfFirst { it.key == key }
+            val autoVoice = if (roleIndex >= 0 && onDevice.isNotEmpty()) {
+                onDevice[roleIndex % onDevice.size]
+            } else {
+                onDevice.firstOrNull { it.name == selectedVoiceName }
+            }
+            autoVoice?.let { engine.voice = it }
+            engine.setPitch(pitchForKey(key, protagonistPitch, companionPitch))
         }
     }
 
@@ -273,13 +296,25 @@ class Speaker(
             }
         }
 
-        /** Gentle per-role pitch used when no voice is cast. */
-        fun pitchForKey(key: String): Float = when (key) {
-            "You" -> 1.0f
-            "Companion" -> 1.1f
+        /**
+         * Per-role pitch used when no voice is cast. Protagonist and
+         * companion follow the creator pitch profile (gender);
+         * announcement, neighbour and newcomer carry age character;
+         * other adults sit in a gentle hashed band.
+         */
+        fun pitchForKey(
+            key: String,
+            protagonistPitch: Float = 1.0f,
+            companionPitch: Float = 1.1f,
+        ): Float = when (key) {
+            "You" -> protagonistPitch
+            "Companion" -> companionPitch
             "Announcement" -> 0.9f
-            else -> listOf(0.9f, 0.95f, 1.0f, 1.05f, 1.1f)[
-                (key.hashCode().mod(5) + 5) % 5
+            "Neighbour" -> 0.85f
+            "Newcomer" -> 1.15f
+            "Friend" -> 1.1f
+            else -> listOf(0.95f, 1.0f, 1.05f)[
+                (key.hashCode().mod(3) + 3) % 3
             ]
         }
 
