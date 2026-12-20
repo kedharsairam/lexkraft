@@ -18854,6 +18854,365 @@
      ]
     }
    ]
+  },
+  {
+   "id": "unit-49",
+   "number": 49,
+   "language": "German",
+   "title": "Der Umzug",
+   "station": "B2",
+   "totalUnits": 60,
+   "targetMinutes": "25-30",
+   "entries": "Formal & Future, Episode 49 (after the journey)",
+   "meta": "Station B2 · Unit 49 of 60 (+ German plates) · target time 25-30 minutes · Formal & Future, Episode 49 (after the journey)",
+   "provenance": [
+    "Provenance: original story episode. Frau Berger from Episode 9 moves house; the helping lines of Episode 23 return with a new owner. Every German word below is in Units 1-49, is a person's name, or is a placeholder (`{city}`, `{name}`, `{companion}`). `tools/check_unit_vocab.py` fails the build otherwise.",
+    "**Authoring rule:** the journey continues at home. Helping neighbours is speaking, too."
+   ],
+   "leaves": [
+    {
+     "index": 1,
+     "label": "Scene",
+     "title": "boxes on the stairs",
+     "blocks": [
+      {
+       "type": "table",
+       "header": [
+        "",
+        "German",
+        "English"
+       ],
+       "rows": [
+        [
+         "Neighbour",
+         "Oh nein, die Kisten sind so schwer!",
+         "Oh no, the boxes are so heavy!"
+        ],
+        [
+         "You",
+         "Ich helfe Ihnen. Ich trage die Kisten nach oben.",
+         "I’ll help you. I’ll carry the boxes upstairs."
+        ],
+        [
+         "Neighbour",
+         "Der Aufzug ist kaputt. Die Treppe ist lang.",
+         "The lift is broken. The stairs are long."
+        ],
+        [
+         "CHOICE A",
+         "Gut. Die Treppe nach oben.",
+         "Good. The stairs upstairs."
+        ],
+        [
+         "CHOICE B",
+         "Gut. Ich warte hier unten.",
+         "Good. I’ll wait down here."
+        ],
+        [
+         "Neighbour",
+         "[1] Gut. Die Treppe ist lang, aber wir schaffen es.",
+         "Good. The stairs are long, but we can manage it."
+        ],
+        [
+         "Neighbour",
+         "[2] Gut. Der Aufzug kommt bald.",
+         "Good. The lift is coming soon."
+        ],
+        [
+         "You",
+         "Jetzt tragen wir zusammen.",
+         "Now we carry together."
+        ],
+        [
+         "Neighbour",
+         "Vielen Dank! Sie sind sehr nett.",
+         "Thank you very much! You are very kind."
+        ]
+       ],
+       "dialog": true
+      }
+     ]
+    },
+    {
+     "index": 2,
+     "label": "Shadow",
+     "title": "helping lines",
+     "blocks": [
+      {
+       "type": "table",
+       "header": [
+        "Line",
+        "English"
+       ],
+       "rows": [
+        [
+         "Ich helfe Ihnen.",
+         "I’ll help you."
+        ],
+        [
+         "Ich trage die Kisten nach oben.",
+         "I’ll carry the boxes upstairs."
+        ],
+        [
+         "Der Aufzug ist kaputt.",
+         "The lift is broken."
+        ],
+        [
+         "Die Treppe ist lang.",
+         "The stairs are long."
+        ],
+        [
+         "Jetzt tragen wir zusammen.",
+         "Now we carry together."
+        ],
+        [
+         "Sie sind sehr nett.",
+         "You are very kind."
+        ]
+       ],
+       "speakFirst": true
+      }
+     ]
+    },
+    {
+     "index": 3,
+     "label": "Respond",
+     "title": "on the stairs",
+     "blocks": [
+      {
+       "type": "table",
+       "header": [
+        "Heard",
+        "Model answer"
+       ],
+       "rows": [
+        [
+         "Sind die Kisten schwer?",
+         "Ja, aber ich helfe Ihnen."
+        ],
+        [
+         "Der Aufzug ist kaputt, oder?",
+         "Ja. Die Treppe ist lang."
+        ],
+        [
+         "Schaffen wir das zusammen?",
+         "Ja, wir schaffen das."
+        ],
+        [
+         "Vielen Dank!",
+         "Gern geschehen."
+        ]
+       ],
+       "maskLast": true
+      }
+     ]
+    },
+    {
+     "index": 4,
+     "label": "Notice",
+     "title": "one pattern only",
+     "blocks": [
+      {
+       "type": "para",
+       "text": "**Helping:** `Ich helfe Ihnen.` + carry together."
+      },
+      {
+       "type": "table",
+       "header": [
+        "German",
+        "English"
+       ],
+       "rows": [
+        [
+         "Ich helfe Ihnen.",
+         "I’ll help you."
+        ],
+        [
+         "Wir tragen die Kisten zusammen.",
+         "We carry the boxes together."
+        ],
+        [
+         "Der Aufzug ist kaputt.",
+         "The lift is broken."
+        ]
+       ]
+      },
+      {
+       "type": "para",
+       "text": "One pattern only. The polite dative stays a chunk here; its endings were named much earlier in the course."
+      }
+     ]
+    },
+    {
+     "index": 5,
+     "label": "Drill",
+     "title": "boxes in order",
+     "blocks": [
+      {
+       "type": "para",
+       "text": "**5.1** Say the helping lines in scene order, then alone: help → carry → stairs → together → thanks."
+      },
+      {
+       "type": "para",
+       "text": "**5.2** Circle pairs:"
+      },
+      {
+       "type": "table",
+       "header": [
+        "Given",
+        "Answer"
+       ],
+       "rows": [
+        [
+         "die Kisten",
+         "Kisten"
+        ],
+        [
+         "der Aufzug",
+         "Aufzug"
+        ],
+        [
+         "die Treppe",
+         "Treppe"
+        ]
+       ],
+       "maskLast": true
+      }
+     ]
+    },
+    {
+     "index": 6,
+     "label": "Read",
+     "title": "the move in four lines",
+     "blocks": [
+      {
+       "type": "table",
+       "header": [
+        "",
+        "German",
+        "English"
+       ],
+       "rows": [
+        [
+         "You",
+         "Ich trage die Kisten nach oben.",
+         "I’ll carry the boxes upstairs."
+        ],
+        [
+         "Neighbour",
+         "Die Treppe ist lang.",
+         "The stairs are long."
+        ],
+        [
+         "You",
+         "Jetzt tragen wir zusammen.",
+         "Now we carry together."
+        ],
+        [
+         "Neighbour",
+         "Vielen Dank! Sie sind sehr nett.",
+         "Thank you very much! You are very kind."
+        ]
+       ],
+       "dialog": true
+      },
+      {
+       "type": "quote",
+       "text": "{city}: Umzug heute. Hilfe gefunden. Zusammen geschafft."
+      }
+     ]
+    },
+    {
+     "index": 7,
+     "label": "Write",
+     "title": "the help line",
+     "blocks": [
+      {
+       "type": "para",
+       "text": "**Copy:** `Ich helfe Ihnen.` · `Jetzt tragen wir zusammen.`"
+      },
+      {
+       "type": "para",
+       "text": "**From memory:** write your help line without looking, then check."
+      },
+      {
+       "type": "quote",
+       "text": "Ich helfe Ihnen.",
+       "reveal": true
+      }
+     ]
+    },
+    {
+     "index": 8,
+     "label": "Live",
+     "title": "boxes upstairs",
+     "blocks": [
+      {
+       "type": "para",
+       "text": "Frau Berger waits by the stairs with the last box. Answer in one line."
+      },
+      {
+       "type": "quote",
+       "text": "[1] Und jetzt? → **Jetzt tragen wir die Kisten nach oben.**",
+       "reveal": true
+      },
+      {
+       "type": "quote",
+       "text": "[2] Und jetzt? → **Jetzt warten wir hier unten.**",
+       "reveal": true
+      },
+      {
+       "type": "list",
+       "ordered": true,
+       "items": [
+        "Was trägst du? → **Die Kisten.**",
+        "Wie ist der Aufzug? → **Kaputt.**"
+       ]
+      },
+      {
+       "type": "para",
+       "text": "Unit closes on 2 of 2. The journey continues with practical help among neighbours."
+      }
+     ]
+    }
+   ],
+   "vocabulary": [
+    {
+     "type": "para",
+     "text": "**Chunks**: ich helfe ihnen · ich trage die kisten nach oben · der aufzug ist kaputt · die treppe ist lang · jetzt tragen wir zusammen · sie sind sehr nett · `{city}` · `{name}` · `{companion}`"
+    },
+    {
+     "type": "para",
+     "text": "**Nouns**: die Kiste, -n · der Aufzug, -e · die Treppe, -n"
+    },
+    {
+     "type": "para",
+     "text": "**Verbs**: helfen · tragen · schaffen · warten · kommen"
+    },
+    {
+     "type": "para",
+     "text": "**Function words**: nach oben · zusammen · bald"
+    },
+    {
+     "type": "para",
+     "text": "**Reused from Episodes 1-48**: helping lines (Ep 23) · neighbour words (Ep 9) · stairs and lift talk (Ep 23)"
+    },
+    {
+     "type": "para",
+     "text": "**Proper names:** placeholders resolve from your character creator choices."
+    }
+   ],
+   "limits": [
+    {
+     "type": "list",
+     "ordered": false,
+     "items": [
+      "**No new grammar.** Recombination only, by design.",
+      "**No certificate claim.** Coverage and can-dos are estimates; exams are external.",
+      "**No spoken exam.** Speaking here remains rehearsed aloud, unrecorded, unscored."
+     ]
+    }
+   ]
   }
  ]
 }
