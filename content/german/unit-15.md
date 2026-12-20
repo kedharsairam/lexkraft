@@ -15,8 +15,10 @@ a placeholder (`{city}`, `{name}`, `{companion}`). `tools/check_unit_vocab.py` f
 |---|---|---|
 | You, breathless | Tut mir leid! Ich habe verschlafen. Mein Wecker war aus. | Sorry! I overslept. My alarm was off. |
 | `{companion}` | Kein Problem. Der Zug war heute auch spät. | No problem. The train was late today too. |
-| You | Ich brauche noch fünf Minuten. Dann gehen wir zusammen. | I still need five minutes. Then we’ll go together. |
-| `{companion}` | Gut. Ich warte unten mit dem Kaffee. | Good. I’ll wait downstairs with coffee. |
+| CHOICE A | Ich brauche noch fünf Minuten. | I still need five minutes. |
+| CHOICE B | Ich bin bereit. Jetzt gehen wir zusammen. | I’m ready. Let’s go together now. |
+| `{companion}` | [1] Gut. Ich warte unten mit dem Kaffee. | Good. I’ll wait downstairs with coffee. |
+| `{companion}` | [2] Gut. Dann gehen wir jetzt zusammen. | Good. Then we’ll go together now. |
 | You, at the door | Danke! Jetzt bin ich bereit. | Thanks! Now I’m ready. |
 | `{companion}` | Der Bus fährt um Viertel vor acht. | The bus leaves at quarter to eight. |
 | You | Viertel vor acht? Dann zur Haltestelle. | Quarter to eight? Then to the bus stop. |

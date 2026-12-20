@@ -20,7 +20,10 @@ Units 1-6, is a person's name, or is a story placeholder (`{city}`, `{name}`, `{
 | `{companion}` | Siehst du? Du sprichst schon! | See? You’re speaking already! |
 | You | Ein bisschen. Morgen gehe ich zur Anmeldung. | A little. Tomorrow I’m going to registration. |
 | `{companion}` | Gut. Ich komme mit. Neun Uhr? | Good. I’ll come along. Nine o’clock? |
-| You | Ja, neun Uhr. Danke für heute! | Yes, nine o’clock. Thanks for today! |
+| CHOICE A | Ja, neun Uhr. Danke für heute! | Yes, nine o’clock. Thanks for today! |
+| CHOICE B | Ja, zehn Uhr. Danke für heute! | Yes, ten o’clock. Thanks for today! |
+| `{companion}` | [1] Gut. Neun Uhr morgen. | Good. Nine o’clock tomorrow. |
+| `{companion}` | [2] Gut. Zehn Uhr morgen. | Good. Ten o’clock tomorrow. |
 
 ---
 

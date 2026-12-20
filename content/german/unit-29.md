@@ -14,8 +14,10 @@ a placeholder (`{city}`, `{name}`, `{companion}`). `tools/check_unit_vocab.py` f
 | | German | English |
 |---|---|---|
 | Lead / lecturer | Die Arbeit ist gut. Nur der Anfang ist noch kurz. Können Sie ihn verlängern? | The work is good. Only the beginning is still short. Can you extend it? |
-| You | Vielen Dank für die Rückmeldung. Ich verlängere den Anfang und schicke es morgen. | Thank you very much for the feedback. I’ll extend the beginning and send it tomorrow. |
-| Lead / lecturer | Perfekt. Bis Freitag dann. Viel Erfolg! | Perfect. See you Friday, then. Good luck! |
+| CHOICE A | Ja, ich verlängere den Anfang. Vielen Dank! | Yes, I’ll extend the beginning. Thank you very much! |
+| CHOICE B | Nein, der Anfang ist gut so. Vielen Dank! | No, the beginning is good as it is. Thank you very much! |
+| Lead / lecturer | [1] Perfekt. Bis Freitag dann. Viel Erfolg! | Perfect. See you Friday, then. Good luck! |
+| Lead / lecturer | [2] Gut. Dann bis Freitag. | Good. Then see you Friday. |
 | You | Danke! Ich versuche es bis Freitag. | Thanks! I’ll try by Friday. |
 | Colleague / fellow student | Der junge Kunde wartet. | The young customer is waiting. |
 | You | Ich sehe den Kunden gleich. | I’ll see the customer right away. |

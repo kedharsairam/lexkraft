@@ -18,10 +18,12 @@ person's name, or is a placeholder (`{city}`, `{name}`, `{companion}`).
 | You | Gut! Am Montag habe ich mich angemeldet. Dann war ich einkaufen und in der Apotheke. | Good! On Monday I registered. Then I went shopping and to the pharmacy. |
 | You | Am Freitag habe ich beim Umzug geholfen. Nächste Woche fängt die Arbeit an. | On Friday I helped with the move. Next week work starts. |
 | `{companion}` | Klingt nach einem echten Start. Bereit? | Sounds like a real start. Ready? |
-| You | Bereit. Ein bisschen nervös, aber bereit. | Ready. A bit nervous, but ready. |
+| CHOICE A | Bereit. Ein bisschen nervös, aber bereit. | Ready. A bit nervous, but ready. |
+| CHOICE B | Ein bisschen nervös, noch nicht bereit. | A bit nervous, not ready yet. |
+| `{companion}` | [1] Das ist normal. Morgen zeige ich dir den Weg. | That’s normal. Tomorrow I’ll show you the way. |
+| `{companion}` | [2] Kein Problem. Morgen zeige ich dir den Weg. | No problem. Tomorrow I’ll show you the way. |
 | You | Am Sonntag lese ich die Zeitung und höre Musik. | On Sunday I read the newspaper and listen to music. |
 | `{companion}` | Das ist Ruhe pur. | That is pure rest. |
-| `{companion}` | Das ist normal. Morgen zeige ich dir den Weg. | That’s normal. Tomorrow I’ll show you the way. |
 
 ---
 

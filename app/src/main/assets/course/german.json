@@ -1953,9 +1953,24 @@
          "Good. I’ll come along. Nine o’clock?"
         ],
         [
-         "You",
+         "CHOICE A",
          "Ja, neun Uhr. Danke für heute!",
          "Yes, nine o’clock. Thanks for today!"
+        ],
+        [
+         "CHOICE B",
+         "Ja, zehn Uhr. Danke für heute!",
+         "Yes, ten o’clock. Thanks for today!"
+        ],
+        [
+         "`{companion}`",
+         "[1] Gut. Neun Uhr morgen.",
+         "Good. Nine o’clock tomorrow."
+        ],
+        [
+         "`{companion}`",
+         "[2] Gut. Zehn Uhr morgen.",
+         "Good. Ten o’clock tomorrow."
         ]
        ],
        "dialog": true
@@ -5407,14 +5422,24 @@
          "No problem. The train was late today too."
         ],
         [
-         "You",
-         "Ich brauche noch fünf Minuten. Dann gehen wir zusammen.",
-         "I still need five minutes. Then we’ll go together."
+         "CHOICE A",
+         "Ich brauche noch fünf Minuten.",
+         "I still need five minutes."
+        ],
+        [
+         "CHOICE B",
+         "Ich bin bereit. Jetzt gehen wir zusammen.",
+         "I’m ready. Let’s go together now."
         ],
         [
          "`{companion}`",
-         "Gut. Ich warte unten mit dem Kaffee.",
+         "[1] Gut. Ich warte unten mit dem Kaffee.",
          "Good. I’ll wait downstairs with coffee."
+        ],
+        [
+         "`{companion}`",
+         "[2] Gut. Dann gehen wir jetzt zusammen.",
+         "Good. Then we’ll go together now."
         ],
         [
          "You, at the door",
@@ -8848,9 +8873,24 @@
          "Sounds like a real start. Ready?"
         ],
         [
-         "You",
+         "CHOICE A",
          "Bereit. Ein bisschen nervös, aber bereit.",
          "Ready. A bit nervous, but ready."
+        ],
+        [
+         "CHOICE B",
+         "Ein bisschen nervös, noch nicht bereit.",
+         "A bit nervous, not ready yet."
+        ],
+        [
+         "`{companion}`",
+         "[1] Das ist normal. Morgen zeige ich dir den Weg.",
+         "That’s normal. Tomorrow I’ll show you the way."
+        ],
+        [
+         "`{companion}`",
+         "[2] Kein Problem. Morgen zeige ich dir den Weg.",
+         "No problem. Tomorrow I’ll show you the way."
         ],
         [
          "You",
@@ -8861,11 +8901,6 @@
          "`{companion}`",
          "Das ist Ruhe pur.",
          "That is pure rest."
-        ],
-        [
-         "`{companion}`",
-         "Das ist normal. Morgen zeige ich dir den Weg.",
-         "That’s normal. Tomorrow I’ll show you the way."
         ]
        ],
        "dialog": true
@@ -10714,14 +10749,24 @@
          "The work is good. Only the beginning is still short. Can you extend it?"
         ],
         [
-         "You",
-         "Vielen Dank für die Rückmeldung. Ich verlängere den Anfang und schicke es morgen.",
-         "Thank you very much for the feedback. I’ll extend the beginning and send it tomorrow."
+         "CHOICE A",
+         "Ja, ich verlängere den Anfang. Vielen Dank!",
+         "Yes, I’ll extend the beginning. Thank you very much!"
+        ],
+        [
+         "CHOICE B",
+         "Nein, der Anfang ist gut so. Vielen Dank!",
+         "No, the beginning is good as it is. Thank you very much!"
         ],
         [
          "Lead / lecturer",
-         "Perfekt. Bis Freitag dann. Viel Erfolg!",
+         "[1] Perfekt. Bis Freitag dann. Viel Erfolg!",
          "Perfect. See you Friday, then. Good luck!"
+        ],
+        [
+         "Lead / lecturer",
+         "[2] Gut. Dann bis Freitag.",
+         "Good. Then see you Friday."
         ],
         [
          "You",
