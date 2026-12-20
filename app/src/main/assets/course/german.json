@@ -473,9 +473,14 @@
          "I’ll wait at the door. See you soon!"
         ],
         [
-         "You",
+         "CHOICE A",
          "Gleich bin ich da!",
          "I’ll be there soon!"
+        ],
+        [
+         "CHOICE B",
+         "Gleich bin ich da. Bis gleich!",
+         "I’ll be there soon. See you soon!"
         ],
         [
          "Clerk",

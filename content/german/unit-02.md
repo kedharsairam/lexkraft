@@ -27,7 +27,8 @@ episode starts at the ticket counter before boarding.
 | Clerk | [1] Bitte schön. Gute Fahrt! | Here you are. Safe journey! |
 | Clerk | [2] Bitte schön. Gute Fahrt! | Here you are. Safe journey! |
 | `{companion}` (message) | Ich warte an der Tür. Bis gleich! | I’ll wait at the door. See you soon! |
-| You | Gleich bin ich da! | I’ll be there soon! |
+| CHOICE A | Gleich bin ich da! | I’ll be there soon! |
+| CHOICE B | Gleich bin ich da. Bis gleich! | I’ll be there soon. See you soon! |
 | Clerk | Zone eins oder Zone zwei? | Zone one or zone two? |
 | CHOICE A | Zone eins, bitte. | Zone one, please. |
 | CHOICE B | Zone zwei, bitte. | Zone two, please. |
