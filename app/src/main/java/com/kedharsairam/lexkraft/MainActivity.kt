@@ -224,6 +224,8 @@ class MainActivity : ComponentActivity() {
                                     onGear = { nav = nav.openSettings("root") },
                                     onRateChange = { vm.saveRate(it) },
                                     onVoiceChange = { vm.saveVoiceName(it) },
+                                    castAssignments = vm.castAssignments,
+                                    onCastChange = { key, voiceName -> vm.setCast(key, voiceName) },
                                 )
                                 else -> {
                                     val exportContext = LocalContext.current

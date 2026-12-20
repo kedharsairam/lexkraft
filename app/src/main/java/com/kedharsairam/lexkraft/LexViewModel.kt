@@ -54,6 +54,11 @@ class LexViewModel(application: Application) : AndroidViewModel(application) {
     var textScale by mutableStateOf(paletteStore.loadTextScale())
         private set
 
+    var castAssignments by mutableStateOf(
+        voiceStore.loadCast(com.kedharsairam.lexkraft.audio.MAIN_CAST.map { it.key })
+    )
+        private set
+
     var languageId by mutableStateOf(languageStore.load())
         private set
 
@@ -110,6 +115,16 @@ class LexViewModel(application: Application) : AndroidViewModel(application) {
 
     fun saveVoiceName(name: String?) = voiceStore.saveVoiceName(name)
 
+    fun setCast(key: String, voiceName: String?) {
+        voiceStore.saveCast(key, voiceName)
+        castAssignments = if (voiceName == null) {
+            castAssignments - key
+        } else {
+            castAssignments + (key to voiceName)
+        }
+        speakerInstance?.loadCast(castAssignments)
+    }
+
     fun loadCourse(fileName: String) {
         if (fileName == loadingFor) return
         if (fileName == loadedFile && loadedCourse?.isSuccess == true) return
@@ -149,6 +164,7 @@ class LexViewModel(application: Application) : AndroidViewModel(application) {
             initialRate = voiceStore.loadRate(),
             initialVoiceName = voiceStore.loadVoiceName(),
         ).also {
+            it.loadCast(castAssignments)
             speakerInstance = it
             speakerLocale = course.locale
         }

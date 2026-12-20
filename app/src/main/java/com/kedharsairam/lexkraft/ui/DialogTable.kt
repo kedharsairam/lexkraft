@@ -82,7 +82,12 @@ internal fun DialogTable(block: TableBlock, speaker: Speaker?) {
         val row = block.rows.getOrNull(index) ?: return
         val id = "dlg-$index-${utteranceCounter++}"
         utteranceIds[id] = index
-        spk.speak(row.getOrNull(targetCol) ?: "", queue = queue, utteranceId = id)
+        val text = row.getOrNull(targetCol) ?: ""
+        if (hasSpeakerCol) {
+            spk.speakAs(row.getOrNull(0) ?: "", text, queue = queue, utteranceId = id)
+        } else {
+            spk.speak(text, queue = queue, utteranceId = id)
+        }
     }
 
     fun speakRowRepeated(index: Int) {

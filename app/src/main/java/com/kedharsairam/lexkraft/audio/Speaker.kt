@@ -12,6 +12,22 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import java.util.Locale
 
+/** One recurring story role that can carry its own voice. */
+data class CastRole(val key: String, val display: String, val sample: String)
+
+/** The recurring voices of the German story. Keys match [Speaker.castKey]. */
+val MAIN_CAST: List<CastRole> = listOf(
+    CastRole("You", "You, the protagonist", "Guten Tag. Ich suche den Zug."),
+    CastRole("Companion", "Your companion", "Ich warte an der Tür. Bis gleich!"),
+    CastRole("Clerk", "Clerk", "Einfach oder hin und zurück?"),
+    CastRole("Neighbour", "Neighbour", "Guten Abend! Sie sind neu hier, oder?"),
+    CastRole("Colleague / fellow student", "Colleague", "Freut mich! Bei Fragen einfach melden."),
+    CastRole("Landlord / flatmate", "Landlord or flatmate", "Die Miete ist achthundert Euro, warm."),
+    CastRole("Staff", "Staff", "Guten Tag! Willkommen in Berlin."),
+    CastRole("Lead / lecturer", "Lead or lecturer", "Willkommen! Stellen Sie sich kurz vor?"),
+    CastRole("Announcement", "Station announcements", "Achtung: Der Zug fällt heute aus."),
+)
+
 /**
  * On-device TextToSpeech for the target language.
  *
@@ -41,13 +57,26 @@ class Speaker(
     var selectedVoiceName by mutableStateOf(initialVoiceName)
         private set
 
+    /**
+     * Per-character voice choices, keyed by normalised cast key (see
+     * [castKey]). Roles without an entry fall back to the selected
+     * voice at a gentle pitch of their own. Loaded by the owner;
+     * kept in sync here so playback can switch per line.
+     */
+    var castAssignments by mutableStateOf<Map<String, String>>(emptyMap())
+        private set
+
+    fun loadCast(assignments: Map<String, String>) {
+        castAssignments = assignments
+    }
+
     /** Reports (utteranceId, started) on the main thread; one owner at a time. */
     var utteranceListener: ((String, Boolean) -> Unit)? = null
 
     private var utteranceSeq = 0
 
     private var tts: TextToSpeech? = null
-    private val pending = ArrayDeque<Pair<String, Boolean>>()
+    private val pending = ArrayDeque<Triple<String, Boolean, String?>>()
 
     private val mainHandler = Handler(Looper.getMainLooper())
 
@@ -115,7 +144,8 @@ class Speaker(
         })
         status = Status.Ready
         while (pending.isNotEmpty()) {
-            val (text, queue) = pending.removeFirst()
+            val (text, queue, label) = pending.removeFirst()
+            applyCastFor(label)
             engine.speak(cleanSpeech(text), if (queue) TextToSpeech.QUEUE_ADD else TextToSpeech.QUEUE_FLUSH, null, "lexkraft")
         }
     }
@@ -131,17 +161,52 @@ class Speaker(
         selectedVoiceName = voice.name
     }
 
+    /**
+     * Point the engine at [label]'s cast voice, or the selected
+     * voice at the role's fallback pitch when none is chosen. A
+     * null label restores the plain selected voice at pitch 1.0.
+     * Called immediately before every utterance so queued dialog
+     * lines keep the voice they were queued with.
+     */
+    private fun applyCastFor(label: String?) {
+        val engine = tts ?: return
+        if (label == null) {
+            voices.firstOrNull { it.name == selectedVoiceName }?.let { engine.voice = it }
+            engine.setPitch(1.0f)
+            return
+        }
+        val key = castKey(label)
+        val assigned = castAssignments[key]?.let { wanted ->
+            voices.firstOrNull { it.name == wanted }
+        }
+        if (assigned != null) {
+            engine.voice = assigned
+            engine.setPitch(1.0f)
+        } else {
+            voices.firstOrNull { it.name == selectedVoiceName }?.let { engine.voice = it }
+            engine.setPitch(pitchForKey(key))
+        }
+    }
+
     fun speak(text: String, queue: Boolean = false, utteranceId: String? = null) {
+        speakAs(null, text, queue, utteranceId)
+    }
+
+    /** Speak as a story character; the voice switches per line. */
+    fun speakAs(speakerLabel: String?, text: String, queue: Boolean = false, utteranceId: String? = null) {
         val engine = tts ?: return
         val id = utteranceId ?: "lexkraft-${utteranceSeq++}"
         when (status) {
-            Status.Ready -> engine.speak(
-                cleanSpeech(text),
-                if (queue) TextToSpeech.QUEUE_ADD else TextToSpeech.QUEUE_FLUSH,
-                null,
-                id,
-            )
-            Status.Initialising -> pending.addLast(text to queue)
+            Status.Ready -> {
+                applyCastFor(speakerLabel)
+                engine.speak(
+                    cleanSpeech(text),
+                    if (queue) TextToSpeech.QUEUE_ADD else TextToSpeech.QUEUE_FLUSH,
+                    null,
+                    id,
+                )
+            }
+            Status.Initialising -> pending.addLast(Triple(text, queue, speakerLabel))
             Status.Unavailable -> Unit
         }
     }
@@ -160,6 +225,33 @@ class Speaker(
     }
 
     companion object {
+        /**
+         * Normalised cast key for a raw dialog speaker label:
+         * every "You ..." variant is the protagonist, every
+         * "{companion} ..." variant is the companion, station and
+         * platform announcements share one voice, and all other
+         * roles keep their own name.
+         */
+        fun castKey(label: String): String {
+            val trimmed = label.trim()
+            return when {
+                trimmed.startsWith("You") -> "You"
+                trimmed.contains("{companion}") -> "Companion"
+                trimmed.contains("Announcement") -> "Announcement"
+                else -> trimmed
+            }
+        }
+
+        /** Gentle per-role pitch used when no voice is cast. */
+        fun pitchForKey(key: String): Float = when (key) {
+            "You" -> 1.0f
+            "Companion" -> 1.1f
+            "Announcement" -> 0.9f
+            else -> listOf(0.9f, 0.95f, 1.0f, 1.05f, 1.1f)[
+                (key.hashCode().mod(5) + 5) % 5
+            ]
+        }
+
         /** Strip the inline markdown the authored content carries. */
         fun cleanSpeech(text: String): String = text
             .replace("**", "")

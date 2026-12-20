@@ -33,9 +33,22 @@ class VoiceStore internal constructor(private val prefs: SharedPreferences) {
         editor.commit()
     }
 
+    fun loadCast(keys: List<String>): Map<String, String> = keys.mapNotNull { key ->
+        prefs.getString(KEY_CAST_PREFIX + key, null)?.let { key to it }
+    }.toMap()
+
+    @SuppressLint("ApplySharedPref")
+    fun saveCast(key: String, voiceName: String?) {
+        val editor = prefs.edit()
+        if (voiceName == null) editor.remove(KEY_CAST_PREFIX + key)
+        else editor.putString(KEY_CAST_PREFIX + key, voiceName)
+        editor.commit()
+    }
+
     private companion object {
         const val PREFS_NAME = "lexkraft_voice"
         const val KEY_RATE = "speech_rate"
         const val KEY_VOICE = "voice_name"
+        const val KEY_CAST_PREFIX = "cast_"
     }
 }
