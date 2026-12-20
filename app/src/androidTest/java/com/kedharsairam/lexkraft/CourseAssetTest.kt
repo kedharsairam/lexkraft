@@ -21,8 +21,8 @@ class CourseAssetTest {
         val context = InstrumentationRegistry.getInstrumentation().targetContext
         val course = CourseRepository.load(context.applicationContext.assets, "german.json")
         assertEquals("German", course.language)
-        assertEquals(49, course.units.size)
-        assertEquals((1..49).toList(), course.units.map { it.number })
+        assertEquals(51, course.units.size)
+        assertEquals((1..51).toList(), course.units.map { it.number })
         for (unit in course.units) {
             assertEquals(8, unit.leaves.size)
             assertTrue(unit.leaves.all { it.blocks.isNotEmpty() || it.label.isNotBlank() })

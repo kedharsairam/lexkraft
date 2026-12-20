@@ -19213,6 +19213,724 @@
      ]
     }
    ]
+  },
+  {
+   "id": "unit-50",
+   "number": 50,
+   "language": "German",
+   "title": "Der neue Kurs",
+   "station": "B2",
+   "totalUnits": 60,
+   "targetMinutes": "25-30",
+   "entries": "Formal & Future, Episode 50 (after the journey)",
+   "meta": "Station B2 · Unit 50 of 60 (+ German plates) · target time 25-30 minutes · Formal & Future, Episode 50 (after the journey)",
+   "provenance": [
+    "Provenance: original story episode. The evening course continues the enrolment lines of Episode 31. Every German word below is in Units 1-50, is a person's name, or is a placeholder (`{city}`, `{name}`, `{companion}`). `tools/check_unit_vocab.py` fails the build otherwise.",
+    "**Authoring rule:** learning stays a habit, not a schoolroom lecture. Short lines, real choice."
+   ],
+   "leaves": [
+    {
+     "index": 1,
+     "label": "Scene",
+     "title": "signing up for the course",
+     "blocks": [
+      {
+       "type": "table",
+       "header": [
+        "",
+        "German",
+        "English"
+       ],
+       "rows": [
+        [
+         "You",
+         "Guten Abend. Ich möchte einen Kurs machen.",
+         "Good evening. I’d like to take a course."
+        ],
+        [
+         "Clerk",
+         "Gern. Abends oder am Wochenende?",
+         "Gladly. Evenings or at the weekend?"
+        ],
+        [
+         "CHOICE A",
+         "Abends, bitte. Zweimal pro Woche.",
+         "Evenings, please. Twice a week."
+        ],
+        [
+         "CHOICE B",
+         "Am Wochenende, bitte. Einmal pro Woche.",
+         "At the weekend, please. Once a week."
+        ],
+        [
+         "Clerk",
+         "[1] Gut. Abends um achtzehn Uhr.",
+         "Good. Evenings at six."
+        ],
+        [
+         "Clerk",
+         "[2] Gut. Am Samstag um zehn Uhr.",
+         "Good. On Saturday at ten."
+        ],
+        [
+         "You",
+         "Vielen Dank. Was brauche ich dafür?",
+         "Thank you very much. What do I need for that?"
+        ],
+        [
+         "Clerk",
+         "Nur Ihren Pass und Ihre Nummer.",
+         "Only your passport and your number."
+        ]
+       ],
+       "dialog": true
+      }
+     ]
+    },
+    {
+     "index": 2,
+     "label": "Shadow",
+     "title": "course lines",
+     "blocks": [
+      {
+       "type": "table",
+       "header": [
+        "Line",
+        "English"
+       ],
+       "rows": [
+        [
+         "Ich möchte einen Kurs machen.",
+         "I’d like to take a course."
+        ],
+        [
+         "Abends oder am Wochenende?",
+         "Evenings or at the weekend?"
+        ],
+        [
+         "Zweimal pro Woche.",
+         "Twice a week."
+        ],
+        [
+         "Was brauche ich dafür?",
+         "What do I need for that?"
+        ],
+        [
+         "Nur Ihren Pass und Ihre Nummer.",
+         "Only your passport and your number."
+        ],
+        [
+         "Vielen Dank!",
+         "Thank you very much!"
+        ]
+       ],
+       "speakFirst": true
+      }
+     ]
+    },
+    {
+     "index": 3,
+     "label": "Respond",
+     "title": "at the desk",
+     "blocks": [
+      {
+       "type": "table",
+       "header": [
+        "Heard",
+        "Model answer"
+       ],
+       "rows": [
+        [
+         "Abends oder am Wochenende?",
+         "Abends, bitte."
+        ],
+        [
+         "Was brauchst du?",
+         "Meinen Pass und meine Nummer."
+        ],
+        [
+         "Wann beginnt der Kurs?",
+         "Am Montag um achtzehn Uhr."
+        ],
+        [
+         "Vielen Dank!",
+         "Gern geschehen."
+        ]
+       ],
+       "maskLast": true
+      }
+     ]
+    },
+    {
+     "index": 4,
+     "label": "Notice",
+     "title": "one pattern only",
+     "blocks": [
+      {
+       "type": "para",
+       "text": "**Enrolling:** `Ich möchte einen Kurs machen.`"
+      },
+      {
+       "type": "table",
+       "header": [
+        "German",
+        "English"
+       ],
+       "rows": [
+        [
+         "Ich möchte einen Kurs machen.",
+         "I’d like to take a course."
+        ],
+        [
+         "Zweimal pro Woche.",
+         "Twice a week."
+        ],
+        [
+         "Am Samstag um zehn Uhr.",
+         "On Saturday at ten."
+        ]
+       ]
+      },
+      {
+       "type": "para",
+       "text": "One pattern only. Frequency words stay chunks; their endings were named earlier in the course."
+      }
+     ]
+    },
+    {
+     "index": 5,
+     "label": "Drill",
+     "title": "days in order",
+     "blocks": [
+      {
+       "type": "para",
+       "text": "**5.1** Say the course lines in scene order, then alone: enrol → evenings → passport → thanks."
+      },
+      {
+       "type": "para",
+       "text": "**5.2** Circle pairs:"
+      },
+      {
+       "type": "table",
+       "header": [
+        "Given",
+        "Answer"
+       ],
+       "rows": [
+        [
+         "der Kurs",
+         "Kurs"
+        ],
+        [
+         "der Samstag",
+         "Samstag"
+        ],
+        [
+         "die Woche",
+         "Woche"
+        ]
+       ],
+       "maskLast": true
+      }
+     ]
+    },
+    {
+     "index": 6,
+     "label": "Read",
+     "title": "the course card",
+     "blocks": [
+      {
+       "type": "table",
+       "header": [
+        "",
+        "German",
+        "English"
+       ],
+       "rows": [
+        [
+         "You",
+         "Ich möchte einen Kurs machen.",
+         "I’d like to take a course."
+        ],
+        [
+         "Clerk",
+         "Abends oder am Wochenende?",
+         "Evenings or at the weekend?"
+        ],
+        [
+         "You",
+         "Abends, bitte.",
+         "Evenings, please."
+        ],
+        [
+         "Clerk",
+         "Nur Ihren Pass und Ihre Nummer.",
+         "Only your passport and your number."
+        ]
+       ],
+       "dialog": true
+      },
+      {
+       "type": "quote",
+       "text": "{city}: Kurs heute. Abend gefunden. Woche geplant."
+      }
+     ]
+    },
+    {
+     "index": 7,
+     "label": "Write",
+     "title": "the enrolment line",
+     "blocks": [
+      {
+       "type": "para",
+       "text": "**Copy:** `Ich möchte einen Kurs machen.` · `Zweimal pro Woche.`"
+      },
+      {
+       "type": "para",
+       "text": "**From memory:** write your enrolment line without looking, then check."
+      },
+      {
+       "type": "quote",
+       "text": "Ich möchte einen Kurs machen.",
+       "reveal": true
+      }
+     ]
+    },
+    {
+     "index": 8,
+     "label": "Live",
+     "title": "first evening",
+     "blocks": [
+      {
+       "type": "para",
+       "text": "The course room fills. Tell {companion} your time in one line."
+      },
+      {
+       "type": "quote",
+       "text": "[1] Wann ist dein Kurs? → **Abends um achtzehn Uhr. Zweimal pro Woche.**",
+       "reveal": true
+      },
+      {
+       "type": "quote",
+       "text": "[2] Wann ist dein Kurs? → **Am Samstag um zehn Uhr. Einmal pro Woche.**",
+       "reveal": true
+      },
+      {
+       "type": "list",
+       "ordered": true,
+       "items": [
+        "Was machst du? → **Einen Kurs.**",
+        "Was brauchst du? → **Meinen Pass.**"
+       ]
+      },
+      {
+       "type": "para",
+       "text": "Unit closes on 2 of 2. The journey continues at the citizens’ office."
+      }
+     ]
+    }
+   ],
+   "vocabulary": [
+    {
+     "type": "para",
+     "text": "**Chunks**: ich möchte einen kurs machen · abends oder am wochenende? · zweimal pro woche · einmal pro woche · was brauche ich dafür? · nur ihren pass und ihre nummer · `{city}` · `{name}` · `{companion}`"
+    },
+    {
+     "type": "para",
+     "text": "**Nouns**: der Kurs, -e · die Woche, -n · die Volkshochschule, -n"
+    },
+    {
+     "type": "para",
+     "text": "**Verbs**: machen · brauchen · beginnen · kommen"
+    },
+    {
+     "type": "para",
+     "text": "**Function words**: abends · zweimal · einmal · dafür"
+    },
+    {
+     "type": "para",
+     "text": "**Reused from Episodes 1-49**: enrolment lines (Ep 7) · office lines (Ep 31) · week words (Ep 27)"
+    },
+    {
+     "type": "para",
+     "text": "**Proper names:** placeholders resolve from your character creator choices."
+    }
+   ],
+   "limits": [
+    {
+     "type": "list",
+     "ordered": false,
+     "items": [
+      "**No new grammar.** Recombination only, by design.",
+      "**No certificate claim.** Coverage and can-dos are estimates; exams are external.",
+      "**No spoken exam.** Speaking here remains rehearsed aloud, unrecorded, unscored."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "unit-51",
+   "number": 51,
+   "language": "German",
+   "title": "Beim Amt",
+   "station": "B2",
+   "totalUnits": 60,
+   "targetMinutes": "25-30",
+   "entries": "Formal & Future, Episode 51 (after the journey)",
+   "meta": "Station B2 · Unit 51 of 60 (+ German plates) · target time 25-30 minutes · Formal & Future, Episode 51 (after the journey)",
+   "provenance": [
+    "Provenance: original story episode. Registration facts were verified for Episode 7 (DE two weeks, AT three days, CH fourteen days) and are not restated as advice here. Every German word below is in Units 1-51, is a person's name, or is a placeholder (`{city}`, `{name}`, `{companion}`). `tools/check_unit_vocab.py` fails the build otherwise.",
+    "**Authoring rule:** the office name follows the creator city, exactly as in Episode 7."
+   ],
+   "leaves": [
+    {
+     "index": 1,
+     "label": "Scene",
+     "title": "the appointment",
+     "blocks": [
+      {
+       "type": "table",
+       "header": [
+        "",
+        "German",
+        "English"
+       ],
+       "rows": [
+        [
+         "You",
+         "Guten Tag. Ich habe einen Termin.",
+         "Hello. I have an appointment."
+        ],
+        [
+         "Clerk",
+         "[DE] Willkommen im Bürgeramt.",
+         "Welcome to the citizens’ office (Germany)."
+        ],
+        [
+         "Clerk",
+         "[AT] Willkommen im Bezirksamt.",
+         "Welcome to the district office (Austria)."
+        ],
+        [
+         "Clerk",
+         "[CH] Willkommen in der Einwohnerkontrolle.",
+         "Welcome to the residents’ control office (Switzerland)."
+        ],
+        [
+         "Clerk",
+         "Ihren Pass, bitte. Und die Bestätigung?",
+         "Your passport, please. And the confirmation?"
+        ],
+        [
+         "CHOICE A",
+         "Hier ist alles. Ich bin fertig.",
+         "Here is everything. I am done."
+        ],
+        [
+         "CHOICE B",
+         "Einen Moment, bitte. Ich suche noch.",
+         "One moment, please. I am still looking."
+        ],
+        [
+         "Clerk",
+         "[1] Gut. Alles ist da.",
+         "Good. Everything is here."
+        ],
+        [
+         "Clerk",
+         "[2] Gut. Nehmen Sie sich Zeit.",
+         "Good. Take your time."
+        ],
+        [
+         "You",
+         "Vielen Dank für Ihre Hilfe.",
+         "Thank you very much for your help."
+        ]
+       ],
+       "dialog": true
+      }
+     ]
+    },
+    {
+     "index": 2,
+     "label": "Shadow",
+     "title": "office lines",
+     "blocks": [
+      {
+       "type": "table",
+       "header": [
+        "Line",
+        "English"
+       ],
+       "rows": [
+        [
+         "Ich habe einen Termin.",
+         "I have an appointment."
+        ],
+        [
+         "Ihren Pass, bitte.",
+         "Your passport, please."
+        ],
+        [
+         "Hier ist alles.",
+         "Here is everything."
+        ],
+        [
+         "Nehmen Sie sich Zeit.",
+         "Take your time."
+        ],
+        [
+         "Vielen Dank für Ihre Hilfe.",
+         "Thank you very much for your help."
+        ],
+        [
+         "Auf Wiedersehen!",
+         "Goodbye!"
+        ]
+       ],
+       "speakFirst": true
+      }
+     ]
+    },
+    {
+     "index": 3,
+     "label": "Respond",
+     "title": "at the counter",
+     "blocks": [
+      {
+       "type": "table",
+       "header": [
+        "Heard",
+        "Model answer"
+       ],
+       "rows": [
+        [
+         "Ihren Pass, bitte.",
+         "Hier ist mein Pass."
+        ],
+        [
+         "Haben Sie die Bestätigung?",
+         "Ja, hier ist sie."
+        ],
+        [
+         "Ist alles da?",
+         "Ja, alles ist da."
+        ],
+        [
+         "Vielen Dank!",
+         "Gern geschehen."
+        ]
+       ],
+       "maskLast": true
+      }
+     ]
+    },
+    {
+     "index": 4,
+     "label": "Notice",
+     "title": "one pattern only",
+     "blocks": [
+      {
+       "type": "para",
+       "text": "**At the office:** `Ich habe einen Termin.`"
+      },
+      {
+       "type": "table",
+       "header": [
+        "German",
+        "English"
+       ],
+       "rows": [
+        [
+         "Ich habe einen Termin.",
+         "I have an appointment."
+        ],
+        [
+         "Hier ist alles.",
+         "Here is everything."
+        ],
+        [
+         "Nehmen Sie sich Zeit.",
+         "Take your time."
+        ]
+       ]
+      },
+      {
+       "type": "para",
+       "text": "One pattern only. Office names stay chunks; Episode 7 already taught all three."
+      }
+     ]
+    },
+    {
+     "index": 5,
+     "label": "Drill",
+     "title": "documents in order",
+     "blocks": [
+      {
+       "type": "para",
+       "text": "**5.1** Say the office lines in scene order, then alone: appointment → passport → confirmation → thanks."
+      },
+      {
+       "type": "para",
+       "text": "**5.2** Circle pairs:"
+      },
+      {
+       "type": "table",
+       "header": [
+        "Given",
+        "Answer"
+       ],
+       "rows": [
+        [
+         "der Termin",
+         "Termin"
+        ],
+        [
+         "der Pass",
+         "Pass"
+        ],
+        [
+         "die Bestätigung",
+         "Bestätigung"
+        ]
+       ],
+       "maskLast": true
+      }
+     ]
+    },
+    {
+     "index": 6,
+     "label": "Read",
+     "title": "the appointment card",
+     "blocks": [
+      {
+       "type": "table",
+       "header": [
+        "",
+        "German",
+        "English"
+       ],
+       "rows": [
+        [
+         "Clerk",
+         "Ihren Pass, bitte.",
+         "Your passport, please."
+        ],
+        [
+         "You",
+         "Hier ist alles.",
+         "Here is everything."
+        ],
+        [
+         "Clerk",
+         "Gut. Alles ist da.",
+         "Good. Everything is here."
+        ],
+        [
+         "You",
+         "Vielen Dank für Ihre Hilfe.",
+         "Thank you very much for your help."
+        ]
+       ],
+       "dialog": true
+      },
+      {
+       "type": "quote",
+       "text": "{city}: Termin heute. Alles da. Hilfe gefunden."
+      }
+     ]
+    },
+    {
+     "index": 7,
+     "label": "Write",
+     "title": "the ready line",
+     "blocks": [
+      {
+       "type": "para",
+       "text": "**Copy:** `Ich habe einen Termin.` · `Hier ist alles.`"
+      },
+      {
+       "type": "para",
+       "text": "**From memory:** write your ready line without looking, then check."
+      },
+      {
+       "type": "quote",
+       "text": "Ich habe einen Termin.",
+       "reveal": true
+      }
+     ]
+    },
+    {
+     "index": 8,
+     "label": "Live",
+     "title": "everything here",
+     "blocks": [
+      {
+       "type": "para",
+       "text": "The clerk stamps the form. Confirm in one line."
+      },
+      {
+       "type": "quote",
+       "text": "[1] Alles da? → **Ja, alles ist da. Vielen Dank!**",
+       "reveal": true
+      },
+      {
+       "type": "quote",
+       "text": "[2] Alles da? → **Ja, einen Moment noch. Vielen Dank!**",
+       "reveal": true
+      },
+      {
+       "type": "list",
+       "ordered": true,
+       "items": [
+        "Was hast du? → **Einen Termin.**",
+        "Was zeigst du? → **Meinen Pass.**"
+       ]
+      },
+      {
+       "type": "para",
+       "text": "Unit closes on 2 of 2. The journey continues to friends in another city."
+      }
+     ]
+    }
+   ],
+   "vocabulary": [
+    {
+     "type": "para",
+     "text": "**Chunks**: ich habe einen termin · ihren pass, bitte · hier ist alles · alles ist da · nehmen sie sich zeit · vielen dank für ihre hilfe · `{city}` · `{name}` · `{companion}`"
+    },
+    {
+     "type": "para",
+     "text": "**Nouns**: der Termin, -e · die Bestätigung, -en · der Stempel, -"
+    },
+    {
+     "type": "para",
+     "text": "**Verbs**: haben · suchen · nehmen · zeigen · stempeln"
+    },
+    {
+     "type": "para",
+     "text": "**Function words**: noch · da · alles"
+    },
+    {
+     "type": "para",
+     "text": "**Reused from Episodes 1-50**: registration office lines (Ep 7) · appointment lines (Ep 17) · form lines (Ep 31)"
+    },
+    {
+     "type": "para",
+     "text": "**Proper names:** placeholders resolve from your character creator choices."
+    }
+   ],
+   "limits": [
+    {
+     "type": "list",
+     "ordered": false,
+     "items": [
+      "**No new grammar.** Recombination only, by design.",
+      "**No certificate claim.** Coverage and can-dos are estimates; exams are external.",
+      "**No spoken exam.** Speaking here remains rehearsed aloud, unrecorded, unscored."
+     ]
+    }
+   ]
   }
  ]
 }

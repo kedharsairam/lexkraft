@@ -23,14 +23,14 @@ class CourseModelTest {
         )
         assertEquals("German", doc.language)
         assertTrue(doc.locale.startsWith("de"))
-        assertEquals(49, doc.units.size)
+        assertEquals(51, doc.units.size)
         for (unit in doc.units) {
             assertTrue("unit ${unit.id} leaves", unit.leaves.size in 5..10)
             assertEquals((1..unit.leaves.size).toList(), unit.leaves.map { it.index })
             assertEquals(60, unit.totalUnits)
             assertTrue("unit ${unit.id} has vocabulary", unit.vocabulary.isNotEmpty())
         }
-        assertEquals((1..49).toList(), doc.units.map { it.number })
+        assertEquals((1..51).toList(), doc.units.map { it.number })
         assertEquals("Ankunft", doc.units.first().title)
         assertEquals("A1", doc.units.first().station)
     }
