@@ -23,8 +23,10 @@ a placeholder (`{city}`, `{name}`, `{companion}`). `tools/check_unit_vocab.py` f
 | `{companion}` | [1] Gut. Mit dem Rad zum Markt. | Good. By bike to the market. |
 | `{companion}` | [2] Gut. Zu Fuß zum Markt. | Good. On foot to the market. |
 | `{companion}` | Die Enten sind am Teich. | The ducks are at the pond. |
-| You | Und die Bäume werden grün. | And the trees are turning green. |
-| `{companion}` | Die Eichhörnchen spielen im Baum. | The squirrels play in the tree. |
+| CHOICE A | Und die Bäume werden grün. | And the trees are turning green. |
+| CHOICE B | Und die Eichhörnchen? Spielen sie im Baum? | And the squirrels? Are they playing in the tree? |
+| `{companion}` | [1] Ja, die Bäume werden grün. | Yes, the trees are turning green. |
+| `{companion}` | [2] Ja, sie spielen im Baum. | Yes, they are playing in the tree. |
 | You | Und die Blumen sind rot und gelb. | And the flowers are red and yellow. |
 | `{companion}` | Die Vögel singen im Park. | The birds sing in the park. |
 | You | Ich höre sie gern. | I like hearing them. |

@@ -14715,14 +14715,24 @@
          "The ducks are at the pond."
         ],
         [
-         "You",
+         "CHOICE A",
          "Und die Bäume werden grün.",
          "And the trees are turning green."
         ],
         [
+         "CHOICE B",
+         "Und die Eichhörnchen? Spielen sie im Baum?",
+         "And the squirrels? Are they playing in the tree?"
+        ],
+        [
          "`{companion}`",
-         "Die Eichhörnchen spielen im Baum.",
-         "The squirrels play in the tree."
+         "[1] Ja, die Bäume werden grün.",
+         "Yes, the trees are turning green."
+        ],
+        [
+         "`{companion}`",
+         "[2] Ja, sie spielen im Baum.",
+         "Yes, they are playing in the tree."
         ],
         [
          "You",
