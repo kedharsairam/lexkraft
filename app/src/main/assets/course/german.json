@@ -20420,6 +20420,31 @@
          "Good. The food is on the table."
         ],
         [
+         "`{companion}`",
+         "Und jetzt?",
+         "And now?"
+        ],
+        [
+         "CHOICE A",
+         "Jetzt tanzen wir.",
+         "Now we dance."
+        ],
+        [
+         "CHOICE B",
+         "Jetzt singen wir.",
+         "Now we sing."
+        ],
+        [
+         "`{companion}`",
+         "[1] Gut. Tanzen im Hof.",
+         "Good. Dancing in the yard."
+        ],
+        [
+         "`{companion}`",
+         "[2] Gut. Singen im Hof.",
+         "Good. Singing in the yard."
+        ],
+        [
          "You",
          "Schöner Sommerabend!",
          "Lovely summer evening!"
@@ -20683,7 +20708,7 @@
     },
     {
      "type": "para",
-     "text": "**Verbs**: helfen (hilfst) · kommen · essen · stehen"
+     "text": "**Verbs**: helfen (hilfst) · kommen · essen · stehen · singen"
     },
     {
      "type": "para",

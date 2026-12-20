@@ -21,6 +21,11 @@ Units 1-53, is a person's name, or is a placeholder (`{city}`, `{name}`, `{compa
 | CHOICE B | Ich komme nur zum Essen. | I’ll just come to eat. |
 | Neighbour | [1] Gut. Die Tische stehen im Hof. | Good. The tables stand in the yard. |
 | Neighbour | [2] Gut. Das Essen ist auf dem Tisch. | Good. The food is on the table. |
+| `{companion}` | Und jetzt? | And now? |
+| CHOICE A | Jetzt tanzen wir. | Now we dance. |
+| CHOICE B | Jetzt singen wir. | Now we sing. |
+| `{companion}` | [1] Gut. Tanzen im Hof. | Good. Dancing in the yard. |
+| `{companion}` | [2] Gut. Singen im Hof. | Good. Singing in the yard. |
 | You | Schöner Sommerabend! | Lovely summer evening! |
 
 ---
@@ -125,7 +130,7 @@ die tische stehen im hof · schöner sommerabend! ·
 **Nouns**: das Fest, -e · der Kuchen, - · der Saft, -e · der Aufbau, - ·
 der Sommerabend, -e
 
-**Verbs**: helfen (hilfst) · kommen · essen · stehen
+**Verbs**: helfen (hilfst) · kommen · essen · stehen · singen
 
 **Function words**: heute · nur · beim
 
