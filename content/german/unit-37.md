@@ -106,7 +106,9 @@ Superlatives ride as chunks (<code>am liebsten</code>, <code>am schönsten</code
 
 {companion} asks for your final word. Compare and conclude in two lines.
 
-> Und? → **{city} ist größer, aber zu Hause ist es ruhiger. Im Sommer bleibe ich hier.**
+> [1] Und? → **{city} ist größer, aber zu Hause ist es ruhiger. Im Sommer bleibe ich hier.**
+
+> [2] Und? → **{city} ist größer, aber zu Hause ist es ruhiger. In den Bergen bleibe ich gern.**
 
 1. Was ist größer? → **`{city}` ist größer.**
 2. Wo bleibst du am liebsten im Sommer? → **Hier in `{city}`.**

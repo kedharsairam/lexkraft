@@ -108,7 +108,9 @@ a placeholder (`{city}`, `{name}`, `{companion}`). `tools/check_unit_vocab.py` f
 
 {companion} opens the calendar. Confirm the sequence in two lines.
 
-> Also nächsten Monat? → **Ja. Zuerst sparen, dann Tickets kaufen.**
+> [1] Also nächsten Monat? → **Ja. Zuerst sparen, dann Tickets kaufen.**
+
+> [2] Also nächsten Monat? → **Ja. Morgen kaufen wir die Tickets.**
 
 1. Was möchtest du machen? → **Eine Reise ans Meer.**
 2. Was machst du zuerst? → **Geld sparen.**

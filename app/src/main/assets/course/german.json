@@ -14390,7 +14390,12 @@
       },
       {
        "type": "quote",
-       "text": "Und? → **{city} ist größer, aber zu Hause ist es ruhiger. Im Sommer bleibe ich hier.**",
+       "text": "[1] Und? → **{city} ist größer, aber zu Hause ist es ruhiger. Im Sommer bleibe ich hier.**",
+       "reveal": true
+      },
+      {
+       "type": "quote",
+       "text": "[2] Und? → **{city} ist größer, aber zu Hause ist es ruhiger. In den Bergen bleibe ich gern.**",
        "reveal": true
       },
       {
@@ -15189,7 +15194,12 @@
       },
       {
        "type": "quote",
-       "text": "Also nächsten Monat? → **Ja. Zuerst sparen, dann Tickets kaufen.**",
+       "text": "[1] Also nächsten Monat? → **Ja. Zuerst sparen, dann Tickets kaufen.**",
+       "reveal": true
+      },
+      {
+       "type": "quote",
+       "text": "[2] Also nächsten Monat? → **Ja. Morgen kaufen wir die Tickets.**",
        "reveal": true
       },
       {
