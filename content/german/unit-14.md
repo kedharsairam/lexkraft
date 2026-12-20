@@ -17,9 +17,10 @@ person's name, or is a placeholder (`{city}`, `{name}`, `{companion}`).
 | `{companion}` | Komm rein! Schön, dass du da bist. | Come in! Lovely that you’re here. |
 | You | Danke für die Einladung! Die Blumen sind für dich. | Thanks for the invitation! The flowers are for you. |
 | `{companion}` | Setz dich hin. Es gibt Suppe und Brot. Magst du Tee oder Kaffee? | Sit down. There’s soup and bread. Would you like tea or coffee? |
-| You A | Gern Tee, bitte. Die Suppe schmeckt sehr gut! | Tea please. The soup tastes very good! |
-| You B | Gern Kaffee, bitte. Die Suppe schmeckt sehr gut! | Coffee please. The soup tastes very good! |
-| `{companion}` | Freut mich. Nimm noch etwas Brot. | Glad to hear it. Have some more bread. |
+| CHOICE A | Gern Tee, bitte. Die Suppe schmeckt sehr gut! | Tea please. The soup tastes very good! |
+| CHOICE B | Gern Kaffee, bitte. Die Suppe schmeckt sehr gut! | Coffee please. The soup tastes very good! |
+| `{companion}` | [1] Gern. Hier ist dein Tee. | Gladly. Here is your tea. |
+| `{companion}` | [2] Gern. Hier ist dein Kaffee. | Gladly. Here is your coffee. |
 | You | Vielen Dank für alles. Es war ein schöner Abend. | Thank you for everything. It was a lovely evening. |
 | `{companion}` | Es gibt auch Kuchen zum Nachtisch. | There’s also cake for dessert. |
 | You | Gern! Ich liebe Kuchen. | Gladly! I love cake. |

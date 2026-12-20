@@ -21,9 +21,10 @@ a placeholder (`{city}`, `{name}`, `{companion}`). `tools/check_unit_vocab.py` f
 | `{companion}` | Die Straßen sind voll. | The streets are full. |
 | You | Der Verkehr ist auch laut. | The traffic is loud too. |
 | You | Stimmt. Aber der Ring ist bald fertig. | True. But the ring road is finished soon. |
-| You A | Ja, teuer, aber lebendig. | Yes, expensive, but lively. |
-| You B | Nein, die Lage wird besser. | No, the situation will get better. |
-| You | Wenn alles gut geht, wird die Lage nächstes Jahr besser sein. Zusammenfassend: teuer, aber lebendig. | If all goes well, the situation will be better next year. In summary: expensive, but lively. |
+| CHOICE A | Ja, teuer, aber lebendig. | Yes, expensive, but lively. |
+| CHOICE B | Nein, die Lage wird besser. | No, the situation will get better. |
+| You | [1] Wenn alles gut geht, wird die Lage nächstes Jahr besser sein. Zusammenfassend: teuer, aber lebendig. | If all goes well, the situation will be better next year. In summary: expensive, but lively. |
+| You | [2] Wenn alles gut geht, wird die Lage nächstes Jahr besser sein. | If all goes well, the situation will be better next year. |
 | `{companion}` | Die Wohnungen in der Mitte sind klein. | The flats in the centre are small. |
 | You | Stimmt. Aber die Stadt baut neue Wohnungen am Rand. | True. But the city is building new flats on the edge. |
 

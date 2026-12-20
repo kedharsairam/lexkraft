@@ -75,5 +75,10 @@ class NavStateTest {
         assertTrue(s.openMeter().showProgress)
         assertEquals(7, s.openUnitAt(7).openUnit)
         assertEquals(-1, s.openUnitAt(7).closeUnit().openUnit)
+        // Opening an episode from a settings sub-page (story map,
+        // level check) must leave settings, which outrank units.
+        val fromSettings = NavState(settingsSection = "storymap").openUnitAt(13)
+        assertEquals(null, fromSettings.settingsSection)
+        assertEquals(Dest.UnitDest(13), fromSettings.dest(48, hasReport = true))
     }
 }

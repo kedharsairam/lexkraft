@@ -20,10 +20,12 @@ a placeholder (`{city}`, `{name}`, `{companion}`). `tools/check_unit_vocab.py` f
 | You | Der Frühling ist kurz, aber die Tage werden länger. | Spring is short, but the days grow longer. |
 | `{companion}` | Das stimmt. Und der Herbst? | True. And autumn? |
 | You | Der Herbst ist bunt. Ich mag die Farben. | Autumn is colourful. I like the colours. |
-| You A | Ja, Sommer ist besser. | Yes, summer is better. |
-| You B | Nein, der Winter ist schöner. | No, winter is lovelier. |
-| `{companion}` | Einverstanden. Kaffee? | Agreed. Coffee? |
-| You | Gern! Kaffee ist im Winter am besten. | Gladly! Coffee is best in winter. |
+| CHOICE A | Ja, Sommer ist besser. | Yes, summer is better. |
+| CHOICE B | Nein, der Winter ist schöner. | No, winter is lovelier. |
+| `{companion}` | [1] Einverstanden. Sommer und Kaffee, gern! | Agreed. Summer and coffee, gladly! |
+| `{companion}` | [2] Einverstanden. Winter und Kaffee, gern! | Agreed. Winter and coffee, gladly! |
+| You | [1] Gern! Kaffee ist im Sommer auch gut. | Gladly! Coffee is good in summer too. |
+| You | [2] Gern! Kaffee ist im Winter am besten. | Gladly! Coffee is best in winter. |
 
 ---
 

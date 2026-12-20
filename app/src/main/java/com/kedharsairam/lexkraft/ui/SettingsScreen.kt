@@ -105,6 +105,8 @@ fun SettingsScreen(
     onOpenMissions: () -> Unit = {},
     onOpenPassPlay: () -> Unit = {},
     onOpenPostCredits: () -> Unit = {},
+    onOpenStoryMap: () -> Unit = {},
+    onOpenSeasonal: () -> Unit = {},
     onOpenWhatsNew: () -> Unit = {},
     onExportProgress: () -> Unit = {},
     textScale: Float = 1f,
@@ -238,6 +240,10 @@ fun SettingsScreen(
             GroupNavRow("Pass and play", "Two players, one phone, one scene", onOpenPassPlay)
             Hairline(t.rule)
             GroupNavRow("Post-credits lines", "The closing line of every episode", onOpenPostCredits)
+            Hairline(t.rule)
+            GroupNavRow("Story map", "Every episode by station, at a glance", onOpenStoryMap)
+            Hairline(t.rule)
+            GroupNavRow("Seasonal specials", "Lines where the seasons speak", onOpenSeasonal)
         }
 
         SectionHeader("APPEARANCE")

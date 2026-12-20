@@ -81,7 +81,19 @@ data class NavState(
 
     fun closeMeter(): NavState = copy(showProgress = false)
 
-    fun openUnitAt(index: Int): NavState = copy(openUnit = index)
+    /**
+     * Opens a unit from anywhere, including Settings sub-pages
+     * (story map, level check): leaves settings and the tab
+     * destinations behind, since settings outrank units in [dest].
+     */
+    fun openUnitAt(index: Int): NavState = copy(
+        openUnit = index,
+        settingsSection = null,
+        showProgress = false,
+        showReview = false,
+        showPhrases = false,
+        showSession = false,
+    )
 
     fun closeUnit(): NavState = copy(openUnit = -1)
 

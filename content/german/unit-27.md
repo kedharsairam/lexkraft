@@ -16,9 +16,10 @@ a placeholder (`{city}`, `{name}`, `{companion}`). `tools/check_unit_vocab.py` f
 | Lead / lecturer | Was denken Sie? Sollen wir den Termin verschieben? | What do you think? Should we move the date? |
 | You | Meiner Meinung nach ja. Am Montag haben mehr Zeit, weil die Woche noch neu ist. | In my opinion yes. On Monday more people have time, because the week is still fresh. |
 | Colleague / fellow student | Ich stimme zu. Montag passt mir auch besser. | I agree. Monday suits me better too. |
-| You A | Ja, Montag passt mir auch besser. | Yes, Monday suits me better too. |
-| You B | Aber Montag ist der Anfang der Woche. | But Monday is the start of the week. |
-| Lead / lecturer | Gut, dann Montag um zehn Uhr. Einverstanden? | Good, then Monday at ten. Agreed? |
+| CHOICE A | Ja, Montag passt mir auch besser. | Yes, Monday suits me better too. |
+| CHOICE B | Aber Montag ist der Anfang der Woche. | But Monday is the start of the week. |
+| Lead / lecturer | [1] Gut, dann Montag um zehn Uhr. Einverstanden? | Good, then Monday at ten. Agreed? |
+| Lead / lecturer | [2] Gut. Dann bis Montag um zehn Uhr. | Good. Then see you Monday at ten. |
 | You | Einverstanden. Danke! | Agreed. Thanks! |
 | Colleague / fellow student | Dann sehen wir uns Montag. | Then we’ll see each other Monday. |
 | Colleague / fellow student | Der Vorschlag ist gut, aber der Termin ist zu früh. | The suggestion is good, but the date is too early. |

@@ -4899,19 +4899,24 @@
          "Sit down. There’s soup and bread. Would you like tea or coffee?"
         ],
         [
-         "You A",
+         "CHOICE A",
          "Gern Tee, bitte. Die Suppe schmeckt sehr gut!",
          "Tea please. The soup tastes very good!"
         ],
         [
-         "You B",
+         "CHOICE B",
          "Gern Kaffee, bitte. Die Suppe schmeckt sehr gut!",
          "Coffee please. The soup tastes very good!"
         ],
         [
          "`{companion}`",
-         "Freut mich. Nimm noch etwas Brot.",
-         "Glad to hear it. Have some more bread."
+         "[1] Gern. Hier ist dein Tee.",
+         "Gladly. Here is your tea."
+        ],
+        [
+         "`{companion}`",
+         "[2] Gern. Hier ist dein Kaffee.",
+         "Gladly. Here is your coffee."
         ],
         [
          "You",
@@ -9679,19 +9684,24 @@
          "I agree. Monday suits me better too."
         ],
         [
-         "You A",
+         "CHOICE A",
          "Ja, Montag passt mir auch besser.",
          "Yes, Monday suits me better too."
         ],
         [
-         "You B",
+         "CHOICE B",
          "Aber Montag ist der Anfang der Woche.",
          "But Monday is the start of the week."
         ],
         [
          "Lead / lecturer",
-         "Gut, dann Montag um zehn Uhr. Einverstanden?",
+         "[1] Gut, dann Montag um zehn Uhr. Einverstanden?",
          "Good, then Monday at ten. Agreed?"
+        ],
+        [
+         "Lead / lecturer",
+         "[2] Gut. Dann bis Montag um zehn Uhr.",
+         "Good. Then see you Monday at ten."
         ],
         [
          "You",
@@ -12291,23 +12301,33 @@
          "Autumn is colourful. I like the colours."
         ],
         [
-         "You A",
+         "CHOICE A",
          "Ja, Sommer ist besser.",
          "Yes, summer is better."
         ],
         [
-         "You B",
+         "CHOICE B",
          "Nein, der Winter ist schöner.",
          "No, winter is lovelier."
         ],
         [
          "`{companion}`",
-         "Einverstanden. Kaffee?",
-         "Agreed. Coffee?"
+         "[1] Einverstanden. Sommer und Kaffee, gern!",
+         "Agreed. Summer and coffee, gladly!"
+        ],
+        [
+         "`{companion}`",
+         "[2] Einverstanden. Winter und Kaffee, gern!",
+         "Agreed. Winter and coffee, gladly!"
         ],
         [
          "You",
-         "Gern! Kaffee ist im Winter am besten.",
+         "[1] Gern! Kaffee ist im Sommer auch gut.",
+         "Gladly! Coffee is good in summer too."
+        ],
+        [
+         "You",
+         "[2] Gern! Kaffee ist im Winter am besten.",
          "Gladly! Coffee is best in winter."
         ]
        ],
@@ -16331,19 +16351,24 @@
          "True. But the ring road is finished soon."
         ],
         [
-         "You A",
+         "CHOICE A",
          "Ja, teuer, aber lebendig.",
          "Yes, expensive, but lively."
         ],
         [
-         "You B",
+         "CHOICE B",
          "Nein, die Lage wird besser.",
          "No, the situation will get better."
         ],
         [
          "You",
-         "Wenn alles gut geht, wird die Lage nächstes Jahr besser sein. Zusammenfassend: teuer, aber lebendig.",
+         "[1] Wenn alles gut geht, wird die Lage nächstes Jahr besser sein. Zusammenfassend: teuer, aber lebendig.",
          "If all goes well, the situation will be better next year. In summary: expensive, but lively."
+        ],
+        [
+         "You",
+         "[2] Wenn alles gut geht, wird die Lage nächstes Jahr besser sein.",
+         "If all goes well, the situation will be better next year."
         ],
         [
          "`{companion}`",
