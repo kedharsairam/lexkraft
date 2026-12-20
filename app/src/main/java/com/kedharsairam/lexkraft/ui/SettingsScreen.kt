@@ -108,6 +108,7 @@ fun SettingsScreen(
     onOpenStoryMap: () -> Unit = {},
     onOpenSeasonal: () -> Unit = {},
     onOpenPlaces: () -> Unit = {},
+    onOpenYourChoices: () -> Unit = {},
     onOpenWhatsNew: () -> Unit = {},
     onExportProgress: () -> Unit = {},
     textScale: Float = 1f,
@@ -241,6 +242,8 @@ fun SettingsScreen(
             GroupNavRow("Pass and play", "Two players, one phone, one scene", onOpenPassPlay)
             Hairline(t.rule)
             GroupNavRow("Post-credits lines", "The closing line of every episode", onOpenPostCredits)
+            Hairline(t.rule)
+            GroupNavRow("Your choices", "Every story choice you have made", onOpenYourChoices)
             Hairline(t.rule)
             GroupNavRow("Story map", "Every episode by station, at a glance", onOpenStoryMap)
             Hairline(t.rule)

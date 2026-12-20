@@ -96,6 +96,7 @@ import com.kedharsairam.lexkraft.ui.PostCreditsScreen
 import com.kedharsairam.lexkraft.ui.SeasonalScreen
 import com.kedharsairam.lexkraft.ui.StoryMapScreen
 import com.kedharsairam.lexkraft.ui.PlacesScreen
+import com.kedharsairam.lexkraft.ui.YourChoicesScreen
 import com.kedharsairam.lexkraft.ui.FirstRunScreen
 
 class MainActivity : ComponentActivity() {
@@ -235,6 +236,7 @@ class MainActivity : ComponentActivity() {
                                 "storymap" -> StoryMapScreen(course = course, done = done, onOpenUnit = { nav = nav.openUnitAt(it) }, onBack = { nav = nav.openSettings("root") })
                                 "seasonal" -> SeasonalScreen(course = course, speaker = speaker, onBack = { nav = nav.openSettings("root") })
                                 "places" -> PlacesScreen(course = course, speaker = speaker, homeCity = vm.creatorProfile?.city, onBack = { nav = nav.openSettings("root") })
+                                "yourchoices" -> YourChoicesScreen(course = course, choices = vm.choices, speaker = speaker, onBack = { nav = nav.openSettings("root") })
                                 "placement" -> PlacementScreen(course = course, speaker = speaker, onBack = { nav = nav.openSettings("root") }, onOpenUnit = { nav = nav.openUnitAt(it) })
                                 "whatsnew" -> WhatsNewScreen(onBack = { nav = nav.openSettings("root") })
                                 "voice" -> VoiceScreen(
@@ -278,6 +280,7 @@ class MainActivity : ComponentActivity() {
                                     onOpenStoryMap = { nav = nav.openSettings("storymap") },
                                     onOpenSeasonal = { nav = nav.openSettings("seasonal") },
                                     onOpenPlaces = { nav = nav.openSettings("places") },
+                                    onOpenYourChoices = { nav = nav.openSettings("yourchoices") },
                                     onOpenWhatsNew = { nav = nav.openSettings("whatsnew") },
                                     textScale = vm.textScale,
                                     onSelectTextScale = { vm.selectTextScale(it) },
