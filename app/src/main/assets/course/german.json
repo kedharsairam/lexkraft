@@ -318,7 +318,12 @@
       },
       {
        "type": "quote",
-       "text": "Entschuldigung, wo ist der Zug in die Stadt? → **Auf Gleis drei, dort hinten. Zwei Minuten zu Fuß.**",
+       "text": "[1] Entschuldigung, wo ist der Zug in die Stadt? → **Auf Gleis drei, dort hinten. Zwei Minuten zu Fuß.**",
+       "reveal": true
+      },
+      {
+       "type": "quote",
+       "text": "[2] Entschuldigung, wo ist der Zug in die Stadt? → **Auf Gleis drei. Nur zwei Minuten zu Fuß.**",
        "reveal": true
       },
       {
@@ -3495,7 +3500,12 @@
       },
       {
        "type": "quote",
-       "text": "Gut geschlafen? → **Ja, sehr gut. Und Sie?**",
+       "text": "[1] Gut geschlafen? → **Ja, sehr gut. Und Sie?**",
+       "reveal": true
+      },
+      {
+       "type": "quote",
+       "text": "[2] Gut geschlafen? → **Ja, gut. Ich wohne im dritten Stock.**",
        "reveal": true
       },
       {
@@ -14834,7 +14844,12 @@
       },
       {
        "type": "quote",
-       "text": "Morgen zum Markt? → **Ja. Zusammen mit dem Rad.**",
+       "text": "[1] Morgen zum Markt? → **Ja. Zusammen mit dem Rad.**",
+       "reveal": true
+      },
+      {
+       "type": "quote",
+       "text": "[2] Morgen zum Markt? → **Ja. Zusammen zu Fuß.**",
        "reveal": true
       },
       {

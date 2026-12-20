@@ -113,7 +113,9 @@ Titles + surname until first names are offered. Neighbourhood German is formal a
 
 Frau Berger again at the stairs. Greet her correctly for the hour and ask back.
 
-> Gut geschlafen? → **Ja, sehr gut. Und Sie?**
+> [1] Gut geschlafen? → **Ja, sehr gut. Und Sie?**
+
+> [2] Gut geschlafen? → **Ja, gut. Ich wohne im dritten Stock.**
 
 1. Wie heißt die Nachbarin? → **Frau Berger.**
 2. In welchem Stock wohnst du? → **Im dritten Stock.**

@@ -115,7 +115,9 @@ Tap any German word to hear it again.
 
 A new traveller stops you: “Entschuldigung, wo ist der Zug?” Answer with the direction chunk.
 
-> Entschuldigung, wo ist der Zug in die Stadt? → **Auf Gleis drei, dort hinten. Zwei Minuten zu Fuß.**
+> [1] Entschuldigung, wo ist der Zug in die Stadt? → **Auf Gleis drei, dort hinten. Zwei Minuten zu Fuß.**
+
+> [2] Entschuldigung, wo ist der Zug in die Stadt? → **Auf Gleis drei. Nur zwei Minuten zu Fuß.**
 
 1. Wo ist der Zug? → **Auf Gleis drei.**
 2. Wie weit ist es? → **Zwei Minuten zu Fuß.**

@@ -109,7 +109,9 @@ a placeholder (`{city}`, `{name}`, `{companion}`). `tools/check_unit_vocab.py` f
 
 {companion} checks the bikes by the door. Confirm the plan.
 
-> Morgen zum Markt? → **Ja. Zusammen mit dem Rad.**
+> [1] Morgen zum Markt? → **Ja. Zusammen mit dem Rad.**
+
+> [2] Morgen zum Markt? → **Ja. Zusammen zu Fuß.**
 
 1. Warum trennst du den Müll? → **Für die Umwelt.**
 2. Wie fährst du fast immer? → **Mit dem Rad.**
