@@ -14,6 +14,9 @@ or is a placeholder (`{city}`, `{name}`, `{companion}`). `tools/check_unit_vocab
 | | German | English |
 |---|---|---|
 | Vendor | Guten Morgen! Was darf es sein? | Good morning! What may it be? |
+| Vendor | [DE] Frische Bratwurst heute. | Fresh bratwurst today (Germany). |
+| Vendor | [AT] Frische Mozartkugeln heute. | Fresh Mozartkugeln today (Austria). |
+| Vendor | [CH] Frische Schokolade heute. | Fresh chocolate today (Switzerland). |
 | You | Guten Morgen. Ich nehme heute Äpfel. | Good morning. I’ll take apples today. |
 | Vendor | Gern. Und Birnen auch? | Of course. And pears too? |
 | CHOICE A | Ja, auch Birnen, bitte. | Yes, pears too, please. |
@@ -121,7 +124,7 @@ Unit closes on 2 of 2. The journey continues into the summer holidays.
 auch birnen, bitte · nur äpfel · wie viel kostet das zusammen? ·
 fünf euro zusammen · `{city}` · `{name}` · `{companion}`
 
-**Nouns**: der Apfel, ¨- · die Birne, -n · der Markt, -e · der Einkauf, -e
+**Nouns**: der Apfel, ¨- · die Birne, -n · der Markt, -e · der Einkauf, -e · die Bratwurst, -e · die Mozartkugel, -n · die Schokolade, -n
 
 **Verbs**: nehmen (nehme) · kaufen · kosten
 

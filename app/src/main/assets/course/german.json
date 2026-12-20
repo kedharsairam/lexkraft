@@ -21471,6 +21471,21 @@
          "Good morning! What may it be?"
         ],
         [
+         "Vendor",
+         "[DE] Frische Bratwurst heute.",
+         "Fresh bratwurst today (Germany)."
+        ],
+        [
+         "Vendor",
+         "[AT] Frische Mozartkugeln heute.",
+         "Fresh Mozartkugeln today (Austria)."
+        ],
+        [
+         "Vendor",
+         "[CH] Frische Schokolade heute.",
+         "Fresh chocolate today (Switzerland)."
+        ],
+        [
          "You",
          "Guten Morgen. Ich nehme heute Äpfel.",
          "Good morning. I’ll take apples today."
@@ -21765,7 +21780,7 @@
     },
     {
      "type": "para",
-     "text": "**Nouns**: der Apfel, ¨- · die Birne, -n · der Markt, -e · der Einkauf, -e"
+     "text": "**Nouns**: der Apfel, ¨- · die Birne, -n · der Markt, -e · der Einkauf, -e · die Bratwurst, -e · die Mozartkugel, -n · die Schokolade, -n"
     },
     {
      "type": "para",
