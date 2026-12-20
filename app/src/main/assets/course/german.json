@@ -4657,7 +4657,12 @@
       },
       {
        "type": "quote",
-       "text": "Hast du alles verstanden? → **Ja. Dreimal täglich, nach dem Essen.**",
+       "text": "[1] Hast du alles verstanden? → **Ja. Dreimal täglich, nach dem Essen.**",
+       "reveal": true
+      },
+      {
+       "type": "quote",
+       "text": "[2] Hast du alles verstanden? → **Ja. Dreimal täglich. Der Kopf tut weh.**",
        "reveal": true
       },
       {
@@ -5032,7 +5037,12 @@
       },
       {
        "type": "quote",
-       "text": "Fertig! → **Meine Nummer ist aktiv!**",
+       "text": "[1] Fertig! → **Meine Nummer ist aktiv!**",
+       "reveal": true
+      },
+      {
+       "type": "quote",
+       "text": "[2] Fertig! → **Meine Nummer ist aktiv. Zwölf Monate.**",
        "reveal": true
       },
       {

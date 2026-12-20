@@ -113,7 +113,9 @@ a placeholder (`{city}`, `{name}`, `{companion}`). `tools/check_unit_vocab.py` f
 
 Evening. {companion} asks if you understood the pharmacist. Answer with the dosage.
 
-> Hast du alles verstanden? → **Ja. Dreimal täglich, nach dem Essen.**
+> [1] Hast du alles verstanden? → **Ja. Dreimal täglich, nach dem Essen.**
+
+> [2] Hast du alles verstanden? → **Ja. Dreimal täglich. Der Kopf tut weh.**
 
 1. Was hast du? → **Halsschmerzen und Husten.**
 2. Wie oft nimmst du die Tabletten? → **Dreimal täglich.**

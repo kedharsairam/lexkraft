@@ -106,7 +106,9 @@ Price repeat-back (<code>Fünfzehn Euro monatlich?</code>) closes every shop dea
 
 Your new number works. Call {companion} from the shop door.
 
-> Fertig! → **Meine Nummer ist aktiv!**
+> [1] Fertig! → **Meine Nummer ist aktiv!**
+
+> [2] Fertig! → **Meine Nummer ist aktiv. Zwölf Monate.**
 
 1. Was brauchst du? → **Eine SIM-Karte.**
 2. Was kostet der Vertrag? → **Fünfzehn Euro im Monat.**
