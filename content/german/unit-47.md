@@ -22,7 +22,10 @@ a placeholder (`{city}`, `{name}`, `{companion}`). `tools/check_unit_vocab.py` f
 | `{companion}` | Es gibt auch Apfelsaft und Wasser. | There’s also apple juice and water. |
 | You | Apfelsaft ist gut. | Apple juice is good. |
 | `{companion}` | Und jetzt? | And now? |
-| You | Jetzt feiern wir. Morgen geht es weiter. | Now we celebrate. Tomorrow life goes on. |
+| CHOICE A | Jetzt feiern wir. Morgen geht es weiter. | Now we celebrate. Tomorrow life goes on. |
+| CHOICE B | Jetzt tanzen wir. Morgen geht es weiter. | Now we dance. Tomorrow life goes on. |
+| `{companion}` | [1] Prost! Jetzt feiern wir. | Cheers! Now we celebrate. |
+| `{companion}` | [2] Prost! Jetzt tanzen wir. | Cheers! Now we dance. |
 
 ---
 
@@ -124,7 +127,7 @@ jetzt feiern wir · morgen geht es weiter · `{city}` · `{name}`
 
 **Nouns**: der Glückwunsch, -e · das Fest, -e · die Hilfe, -n · der Abend, -e · das Glas, ¨-er
 
-**Verbs**: freuen · kommen · gehen · sein (wäre heard whole) · danken · vergessen
+**Verbs**: freuen · kommen · gehen · sein (wäre heard whole) · danken · vergessen · tanzen
 
 **Function words**: endlich · so · ohne · dich · alles · was · jetzt · morgen · weiter
 

@@ -15,6 +15,9 @@ Units 1-19, is a person's name, or is a placeholder (`{city}`, `{name}`, `{compa
 | | German | English |
 |---|---|---|
 | You | Guten Tag. Ich möchte ein Konto eröffnen. | Hello. I’d like to open an account. |
+| Bank clerk | [DE] Willkommen bei der Sparkasse. | Welcome to the Sparkasse savings bank (Germany). |
+| Bank clerk | [AT] Willkommen bei der Raiffeisenbank. | Welcome to Raiffeisenbank (Austria). |
+| Bank clerk | [CH] Willkommen bei Raiffeisen. | Welcome to Raiffeisen (Switzerland). |
 | Bank clerk | Gern. Das Konto ist kostenlos. Die Karte kommt in einer Woche. | Of course. The account is free. The card arrives in a week. |
 | You | Und die Gebühr für die Karte? Und Bargeld abheben? | And the card fee? And withdrawing cash? |
 | Bank clerk | Keine Gebühr. Bargeld gibt es am Automaten dort drüben, kostenlos. | No fee. Cash is at the machine over there, free. |
@@ -119,10 +122,11 @@ Unit closes on 2 of 2. Daily Life continues with a broken train day.
 
 **Chunks**: ich möchte ein Konto eröffnen · die Karte kommt in einer Woche ·
 keine Gebühr · Bargeld abheben · am Automaten · muss ich die Karte aktivieren? ·
+Willkommen bei der Sparkasse · Raiffeisen ·
 ihre PIN kommt per Post · `{city}` · `{name}` · `{companion}`
 
 **Nouns**: das Geld, -er · das Konto, -en · die Gebühr, -en · das Bargeld, - · der Automat, -en · die PIN, -s ·
-die Post, - · die Konditionen,
+die Post, - · die Konditionen, · die Sparkasse, -n · die Raiffeisenbank, -en
 
 **Verbs**: eröffnen · zahlen · abheben · aktivieren · kommen · müssen · können · überweisen
 

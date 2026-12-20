@@ -1543,14 +1543,24 @@
          "Straight ahead, then left. At the corner, next to the post office."
         ],
         [
-         "You",
+         "CHOICE A",
          "Links? Langsamer, bitte. Ich verstehe noch wenig.",
          "Left? Slower, please. I still understand little."
         ],
         [
+         "CHOICE B",
+         "Links? Noch einmal, bitte. Ich verstehe noch wenig.",
+         "Left? Once more, please. I still understand little."
+        ],
+        [
          "Passerby",
-         "Geradeaus. Dann links. Die Bäckerei ist an der Ecke.",
+         "[1] Geradeaus. Dann links. Die Bäckerei ist an der Ecke.",
          "Straight ahead. Then left. The bakery is at the corner."
+        ],
+        [
+         "Passerby",
+         "[2] Geradeaus. Dann links. An der Ecke, neben der Post.",
+         "Straight ahead. Then left. At the corner, next to the post office."
         ],
         [
          "You",
@@ -1834,6 +1844,10 @@
     {
      "type": "para",
      "text": "**Adjective**: perfekt"
+    },
+    {
+     "type": "para",
+     "text": "**Particle**: einmal"
     },
     {
      "type": "para",
@@ -3451,9 +3465,29 @@
          "Anything else?"
         ],
         [
+         "CHOICE A",
+         "Nein, danke. Das ist alles.",
+         "No thanks, that’s all."
+        ],
+        [
+         "CHOICE B",
+         "Ja, noch Brot, bitte.",
+         "Yes, more bread, please."
+        ],
+        [
+         "Baker",
+         "[1] Gut. Auf Wiedersehen!",
+         "Good. Goodbye!"
+        ],
+        [
+         "Baker",
+         "[2] Gern. Das Brot ist frisch.",
+         "Of course. The bread is fresh."
+        ],
+        [
          "You",
-         "Nein, danke. Das ist alles. Stimmt so. Auf Wiedersehen!",
-         "No thanks, that’s all. Keep the change. Goodbye!"
+         "Stimmt so. Auf Wiedersehen!",
+         "Keep the change. Goodbye!"
         ],
         [
          "Cashier, one week later",
@@ -6815,6 +6849,21 @@
         ],
         [
          "Bank clerk",
+         "[DE] Willkommen bei der Sparkasse.",
+         "Welcome to the Sparkasse savings bank (Germany)."
+        ],
+        [
+         "Bank clerk",
+         "[AT] Willkommen bei der Raiffeisenbank.",
+         "Welcome to Raiffeisenbank (Austria)."
+        ],
+        [
+         "Bank clerk",
+         "[CH] Willkommen bei Raiffeisen.",
+         "Welcome to Raiffeisen (Switzerland)."
+        ],
+        [
+         "Bank clerk",
          "Gern. Das Konto ist kostenlos. Die Karte kommt in einer Woche.",
          "Of course. The account is free. The card arrives in a week."
         ],
@@ -7109,11 +7158,11 @@
    "vocabulary": [
     {
      "type": "para",
-     "text": "**Chunks**: ich möchte ein Konto eröffnen · die Karte kommt in einer Woche · keine Gebühr · Bargeld abheben · am Automaten · muss ich die Karte aktivieren? · ihre PIN kommt per Post · `{city}` · `{name}` · `{companion}`"
+     "text": "**Chunks**: ich möchte ein Konto eröffnen · die Karte kommt in einer Woche · keine Gebühr · Bargeld abheben · am Automaten · muss ich die Karte aktivieren? · Willkommen bei der Sparkasse · Raiffeisen · ihre PIN kommt per Post · `{city}` · `{name}` · `{companion}`"
     },
     {
      "type": "para",
-     "text": "**Nouns**: das Geld, -er · das Konto, -en · die Gebühr, -en · das Bargeld, - · der Automat, -en · die PIN, -s · die Post, - · die Konditionen,"
+     "text": "**Nouns**: das Geld, -er · das Konto, -en · die Gebühr, -en · das Bargeld, - · der Automat, -en · die PIN, -s · die Post, - · die Konditionen, · die Sparkasse, -n · die Raiffeisenbank, -en"
     },
     {
      "type": "para",
@@ -12783,14 +12832,24 @@
          "Shall we take a trip at the weekend? To the lake, for example."
         ],
         [
-         "You",
-         "Gern! Fahren wir mit dem Zug hin und zurück, oder mit dem Bus?",
-         "Gladly! Shall we go there and back by train, or by bus?"
+         "CHOICE A",
+         "Mit dem Zug, hin und zurück, bitte.",
+         "By train, there and back, please."
+        ],
+        [
+         "CHOICE B",
+         "Mit dem Bus, hin und zurück, bitte.",
+         "By bus, there and back, please."
         ],
         [
          "`{companion}`",
-         "Mit dem Zug ist es schneller. Ich kaufe die Tickets heute.",
+         "[1] Mit dem Zug ist es schneller. Ich kaufe die Tickets heute.",
          "By train is faster. I’ll buy the tickets today."
+        ],
+        [
+         "`{companion}`",
+         "[2] Mit dem Bus ist es gut. Ich kaufe die Tickets heute.",
+         "By bus is fine. I’ll buy the tickets today."
         ],
         [
          "You",
@@ -17242,9 +17301,24 @@
          "And now?"
         ],
         [
-         "You",
+         "CHOICE A",
          "Jetzt feiern wir. Morgen geht es weiter.",
          "Now we celebrate. Tomorrow life goes on."
+        ],
+        [
+         "CHOICE B",
+         "Jetzt tanzen wir. Morgen geht es weiter.",
+         "Now we dance. Tomorrow life goes on."
+        ],
+        [
+         "`{companion}`",
+         "[1] Prost! Jetzt feiern wir.",
+         "Cheers! Now we celebrate."
+        ],
+        [
+         "`{companion}`",
+         "[2] Prost! Jetzt tanzen wir.",
+         "Cheers! Now we dance."
         ]
        ],
        "dialog": true
@@ -17504,7 +17578,7 @@
     },
     {
      "type": "para",
-     "text": "**Verbs**: freuen · kommen · gehen · sein (wäre heard whole) · danken · vergessen"
+     "text": "**Verbs**: freuen · kommen · gehen · sein (wäre heard whole) · danken · vergessen · tanzen"
     },
     {
      "type": "para",

@@ -16,8 +16,10 @@ person's name, or is a story placeholder (`{city}`, `{name}`, `{origin}`, `{comp
 |---|---|---|
 | You | Entschuldigung, wo ist die Bäckerei? | Excuse me, where is the bakery? |
 | Passerby | Geradeaus, dann links. An der Ecke, neben der Post. | Straight ahead, then left. At the corner, next to the post office. |
-| You | Links? Langsamer, bitte. Ich verstehe noch wenig. | Left? Slower, please. I still understand little. |
-| Passerby | Geradeaus. Dann links. Die Bäckerei ist an der Ecke. | Straight ahead. Then left. The bakery is at the corner. |
+| CHOICE A | Links? Langsamer, bitte. Ich verstehe noch wenig. | Left? Slower, please. I still understand little. |
+| CHOICE B | Links? Noch einmal, bitte. Ich verstehe noch wenig. | Left? Once more, please. I still understand little. |
+| Passerby | [1] Geradeaus. Dann links. Die Bäckerei ist an der Ecke. | Straight ahead. Then left. The bakery is at the corner. |
+| Passerby | [2] Geradeaus. Dann links. An der Ecke, neben der Post. | Straight ahead. Then left. At the corner, next to the post office. |
 | You | Ah, dort! Vielen Dank! | Ah, there! Thank you very much! |
 | Passerby | Gern geschehen. Schönen Tag! | You’re welcome. Have a nice day! |
 | Bakery sign, reading as you arrive | Bäckerei Sommer, frische Brötchen ab sechs Uhr. | Bakery Sommer, fresh rolls from six o’clock. |
@@ -126,6 +128,8 @@ langsamer, bitte · ich verstehe noch wenig · ah, dort! · schönen Tag! ·
 **Verbs**: verstehen · finden (gefunden) · suchen · haben (habe)
 
 **Adjective**: perfekt
+
+**Particle**: einmal
 
 **Places and names**: Sommer
 

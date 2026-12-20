@@ -14,8 +14,10 @@ a placeholder (`{city}`, `{name}`, `{companion}`). `tools/check_unit_vocab.py` f
 | | German | English |
 |---|---|---|
 | `{companion}` | Wollen wir am Wochenende einen Ausflug machen? Zum Beispiel an den See. | Shall we take a trip at the weekend? To the lake, for example. |
-| You | Gern! Fahren wir mit dem Zug hin und zurück, oder mit dem Bus? | Gladly! Shall we go there and back by train, or by bus? |
-| `{companion}` | Mit dem Zug ist es schneller. Ich kaufe die Tickets heute. | By train is faster. I’ll buy the tickets today. |
+| CHOICE A | Mit dem Zug, hin und zurück, bitte. | By train, there and back, please. |
+| CHOICE B | Mit dem Bus, hin und zurück, bitte. | By bus, there and back, please. |
+| `{companion}` | [1] Mit dem Zug ist es schneller. Ich kaufe die Tickets heute. | By train is faster. I’ll buy the tickets today. |
+| `{companion}` | [2] Mit dem Bus ist es gut. Ich kaufe die Tickets heute. | By bus is fine. I’ll buy the tickets today. |
 | You | Gut. Das Gepäck bleibt hier. Wir nehmen nur Rucksäcke mit. | Good. The luggage stays here. We’ll only take backpacks. |
 | `{companion}` | Und das Wetter? Am Samstag wird es schön. | And the weather? On Saturday it will be fine. |
 | You | Perfekt. Abfahrt um neun Uhr, oder? | Perfect. Departure at nine, right? |

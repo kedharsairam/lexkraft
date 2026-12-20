@@ -16,7 +16,11 @@ a placeholder (`{city}`, `{name}`, `{companion}`). `tools/check_unit_vocab.py` f
 | `{companion}`, supermarket | Erst Brot und Brötchen. Dann Milch und Eier. | First bread and rolls. Then milk and eggs. |
 | You, bakery counter | Vier Brötchen, bitte. Und ein Brot. | Four rolls, please. And a loaf. |
 | Baker | Noch etwas? | Anything else? |
-| You | Nein, danke. Das ist alles. Stimmt so. Auf Wiedersehen! | No thanks, that’s all. Keep the change. Goodbye! |
+| CHOICE A | Nein, danke. Das ist alles. | No thanks, that’s all. |
+| CHOICE B | Ja, noch Brot, bitte. | Yes, more bread, please. |
+| Baker | [1] Gut. Auf Wiedersehen! | Good. Goodbye! |
+| Baker | [2] Gern. Das Brot ist frisch. | Of course. The bread is fresh. |
+| You | Stimmt so. Auf Wiedersehen! | Keep the change. Goodbye! |
 | Cashier, one week later | Das macht vierzehn Euro zwanzig. | That’s fourteen twenty. |
 | You | Mit Karte, bitte. Danke! | By card, please. Thanks! |
 | You, next aisle | Noch Reis, Tomaten und Joghurt, bitte. | Also rice, tomatoes and yoghurt, please. |
