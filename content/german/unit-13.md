@@ -19,8 +19,10 @@ a placeholder (`{city}`, `{name}`, `{companion}`). `tools/check_unit_vocab.py` f
 | Assistant | Hier ist Ihre Nummer, gleich auf der Karte. Möchten Sie die Karte aktivieren? | Here is your number, right on the card. Would you like me to activate it? |
 | You | Ja, bitte. Vielen Dank! | Yes, please. Thank you very much! |
 | Assistant | Fertig! Ihre Nummer ist aktiv. | Done! Your number is active. |
-| You | Mit Vertrag für zwölf Monate, oder monatlich kündbar? | With a contract for twelve months, or cancellable monthly? |
-| Assistant | Monatlich kündbar ist gut. Kein Risiko. | Cancellable monthly is good. No risk. |
+| CHOICE A | Monatlich kündbar, bitte. | Cancellable monthly, please. |
+| CHOICE B | Mit Vertrag für zwölf Monate, bitte. | With a contract for twelve months, please. |
+| Assistant | [1] Monatlich kündbar ist gut. Kein Risiko. | Cancellable monthly is good. No risk. |
+| Assistant | [2] Zwölf Monate. Kein Risiko. | Twelve months. No risk. |
 
 ---
 

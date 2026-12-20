@@ -22,7 +22,10 @@ a placeholder (`{city}`, `{name}`, `{companion}`). `tools/check_unit_vocab.py` f
 | `{companion}` | Und am Abend? | And in the evening? |
 | You | Am Abend lese ich ein Buch und höre Musik. | In the evening I read a book and listen to music. |
 | `{companion}` | Ein Buch oder ein Film? | A book or a film? |
-| You | Heute ein Film, morgen ein Buch. | Today a film, tomorrow a book. |
+| CHOICE A | Heute ein Buch, bitte. | Today a book, please. |
+| CHOICE B | Heute ein Film, bitte. | Today a film, please. |
+| `{companion}` | [1] Gut. Ein schöner Abend. | Good. A lovely evening. |
+| `{companion}` | [2] Gut. Ein schöner Film. | Good. A lovely film. |
 | You | Gern! Ich freue mich schon. | Gladly! I’m already looking forward to it. |
 
 ---

@@ -17,8 +17,10 @@ a placeholder (`{city}`, `{name}`, `{companion}`). `tools/check_unit_vocab.py` f
 | Landlord / flatmate | Ja. Sie ist ab Mai frei. Die Miete ist achthundert Euro, warm. | Yes. It’s free from May. The rent is eight hundred euros, utilities included. |
 | You | Warm oder kalt? Und wann kann ich einziehen? | Included or not? And when can I move in? |
 | Landlord / flatmate | Warm. Am ersten Juni. Möchten Sie sie sehen? | Included. On the first of June. Would you like to see it? |
-| You | Gern. Ist die Küche groß? Und der Balkon? | Gladly. Is the kitchen big? And the balcony? |
-| Landlord / flatmate | Die Küche ist neu. Der Balkon ist klein, aber sonnig. | The kitchen is new. The balcony is small, but sunny. |
+| CHOICE A | Gern. Die Küche, bitte. | Gladly. The kitchen first, please. |
+| CHOICE B | Gern. Der Balkon, bitte. | Gladly. The balcony first, please. |
+| Landlord / flatmate | [1] Die Küche ist neu. | The kitchen is new. |
+| Landlord / flatmate | [2] Der Balkon ist klein, aber sonnig. | The balcony is small, but sunny. |
 | You | Das passt gut. Ich melde mich morgen. | That works well. I’ll confirm tomorrow. |
 | Landlord / flatmate | Im Wohnzimmer steht ein Sofa und ein Tisch. | In the living room there’s a sofa and a table. |
 | You | Gut. Und die Stühle? | Good. And the chairs? |

@@ -2700,14 +2700,24 @@
          "Included. On the first of June. Would you like to see it?"
         ],
         [
-         "You",
-         "Gern. Ist die Küche groß? Und der Balkon?",
-         "Gladly. Is the kitchen big? And the balcony?"
+         "CHOICE A",
+         "Gern. Die Küche, bitte.",
+         "Gladly. The kitchen first, please."
+        ],
+        [
+         "CHOICE B",
+         "Gern. Der Balkon, bitte.",
+         "Gladly. The balcony first, please."
         ],
         [
          "Landlord / flatmate",
-         "Die Küche ist neu. Der Balkon ist klein, aber sonnig.",
-         "The kitchen is new. The balcony is small, but sunny."
+         "[1] Die Küche ist neu.",
+         "The kitchen is new."
+        ],
+        [
+         "Landlord / flatmate",
+         "[2] Der Balkon ist klein, aber sonnig.",
+         "The balcony is small, but sunny."
         ],
         [
          "You",
@@ -4634,14 +4644,24 @@
          "Done! Your number is active."
         ],
         [
-         "You",
-         "Mit Vertrag für zwölf Monate, oder monatlich kündbar?",
-         "With a contract for twelve months, or cancellable monthly?"
+         "CHOICE A",
+         "Monatlich kündbar, bitte.",
+         "Cancellable monthly, please."
+        ],
+        [
+         "CHOICE B",
+         "Mit Vertrag für zwölf Monate, bitte.",
+         "With a contract for twelve months, please."
         ],
         [
          "Assistant",
-         "Monatlich kündbar ist gut. Kein Risiko.",
+         "[1] Monatlich kündbar ist gut. Kein Risiko.",
          "Cancellable monthly is good. No risk."
+        ],
+        [
+         "Assistant",
+         "[2] Zwölf Monate. Kein Risiko.",
+         "Twelve months. No risk."
         ]
        ],
        "dialog": true
@@ -11021,9 +11041,24 @@
          "A book or a film?"
         ],
         [
-         "You",
-         "Heute ein Film, morgen ein Buch.",
-         "Today a film, tomorrow a book."
+         "CHOICE A",
+         "Heute ein Buch, bitte.",
+         "Today a book, please."
+        ],
+        [
+         "CHOICE B",
+         "Heute ein Film, bitte.",
+         "Today a film, please."
+        ],
+        [
+         "`{companion}`",
+         "[1] Gut. Ein schöner Abend.",
+         "Good. A lovely evening."
+        ],
+        [
+         "`{companion}`",
+         "[2] Gut. Ein schöner Film.",
+         "Good. A lovely film."
         ],
         [
          "You",
