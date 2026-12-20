@@ -104,7 +104,9 @@ a placeholder (`{city}`, `{name}`, `{companion}`). `tools/check_unit_vocab.py` f
 
 Boots ready, sun out. Confirm the plan to {companion} in two lines.
 
-> Bereit? → **Bereit! Nachmittags passt gut.**
+> [1] Bereit? → **Bereit! Nachmittags passt gut. Kino am Sonntag.**
+
+> [2] Bereit? → **Bereit! Nachmittags passt gut.**
 
 1. Hast du Lust auf Fußball? → **Gern!**
 2. Wann passt es dir? → **Nachmittags.**

@@ -108,7 +108,9 @@ The person helped takes the dative: <code>ich helfe dir</code>. Heard whole, nam
 
 Boxes up, coffee poured. Close the morning in two lines.
 
-> Danke für deine Hilfe! → **Gern geschehen. Jederzeit.**
+> [1] Danke für deine Hilfe! → **Gern geschehen. Jederzeit.**
+
+> [2] Danke für deine Hilfe! → **Gern geschehen. Auf Wiedersehen!**
 
 1. Wem hilfst du? → **Der Nachbarin.**
 2. Was nimmst du nach oben? → **Die schweren Kisten.**

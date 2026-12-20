@@ -106,7 +106,9 @@ person's name, or is a placeholder (`{city}`, `{name}`, `{companion}`).
 
 Alarm set, bag by the door. One line to {companion} before bed.
 
-> Bereit? → **Bereit. Bis morgen!**
+> [1] Bereit? → **Bereit. Bis morgen!**
+
+> [2] Bereit? → **Ein bisschen nervös. Bis morgen!**
 
 1. Wie war deine Woche? → **Gut, ein echter Start.**
 2. Was fängt nächste Woche an? → **Die Arbeit.**

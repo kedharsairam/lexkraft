@@ -8177,7 +8177,12 @@
       },
       {
        "type": "quote",
-       "text": "Schön heute! → **Heute gehen wir in den Park.**",
+       "text": "[1] Schön heute! → **Heute gehen wir in den Park.**",
+       "reveal": true
+      },
+      {
+       "type": "quote",
+       "text": "[2] Schön heute! → **Heute bleiben wir im Garten.**",
        "reveal": true
       },
       {
@@ -8544,7 +8549,12 @@
       },
       {
        "type": "quote",
-       "text": "Bereit? → **Bereit! Nachmittags passt gut.**",
+       "text": "[1] Bereit? → **Bereit! Nachmittags passt gut. Kino am Sonntag.**",
+       "reveal": true
+      },
+      {
+       "type": "quote",
+       "text": "[2] Bereit? → **Bereit! Nachmittags passt gut.**",
        "reveal": true
       },
       {
@@ -8925,7 +8935,12 @@
       },
       {
        "type": "quote",
-       "text": "Danke für deine Hilfe! → **Gern geschehen. Jederzeit.**",
+       "text": "[1] Danke für deine Hilfe! → **Gern geschehen. Jederzeit.**",
+       "reveal": true
+      },
+      {
+       "type": "quote",
+       "text": "[2] Danke für deine Hilfe! → **Gern geschehen. Auf Wiedersehen!**",
        "reveal": true
       },
       {
@@ -9301,7 +9316,12 @@
       },
       {
        "type": "quote",
-       "text": "Bereit? → **Bereit. Bis morgen!**",
+       "text": "[1] Bereit? → **Bereit. Bis morgen!**",
+       "reveal": true
+      },
+      {
+       "type": "quote",
+       "text": "[2] Bereit? → **Ein bisschen nervös. Bis morgen!**",
        "reveal": true
       },
       {

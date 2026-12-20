@@ -109,7 +109,9 @@ Stance words (<code>zum Glück</code>, <code>hoffentlich</code>, <code>vielleich
 
 {companion} checks the sky at breakfast. Give the plan in one line.
 
-> Schön heute! → **Heute gehen wir in den Park.**
+> [1] Schön heute! → **Heute gehen wir in den Park.**
+
+> [2] Schön heute! → **Heute bleiben wir im Garten.**
 
 1. Wie ist das Wetter heute? → **Schön, sonnig.**
 2. Was macht ihr am Samstag? → **In den Park gehen.**
