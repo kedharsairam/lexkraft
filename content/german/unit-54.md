@@ -17,6 +17,9 @@ word is in Units 1-54, is a person's name, or is a placeholder (`{city}`, `{name
 | Lead / lecturer | Willkommen im Team! Heute essen wir zusammen. | Welcome to the team! Today we eat together. |
 | You | [JOB] Ich arbeite hier als … | I work here as … |
 | You | [STUDY] Ich lerne hier jeden Tag. | I learn here every day. |
+| Colleague / fellow student | [DE] Heute gibt es Currywurst. | Today there is currywurst (Germany). |
+| Colleague / fellow student | [AT] Heute gibt es Wiener Schnitzel. | Today there is Viennese schnitzel (Austria). |
+| Colleague / fellow student | [CH] Heute gibt es Fondue. | Today there is fondue (Switzerland). |
 | Colleague / fellow student | Ich nehme Pasta. Und du? | I’ll have pasta. And you? |
 | CHOICE A | Ich nehme Pasta, bitte. | I’ll have pasta, please. |
 | CHOICE B | Ich nehme Salat, bitte. | I’ll have salad, please. |
@@ -122,9 +125,11 @@ Unit closes on 2 of 2. The journey continues with a flat of your own.
 ich nehme pasta · ich nehme salat · um zwölf uhr ·
 `{city}` · `{name}` · `{companion}`
 
-**Nouns**: die Pasta, - · der Salat, -e · das Team, -s · das Mittagessen, - · der Mittag, -e
+**Nouns**: die Pasta, - · der Salat, -e · das Team, -s · das Mittagessen, - · der Mittag, -e · die Currywurst, -e · das Schnitzel, - · das Fondue, -s
 
 **Verbs**: nehmen (nehme, nimmst) · essen · arbeiten · lernen
+
+**Adjectives**: wiener
 
 **Function words**: heute · zusammen · alle
 

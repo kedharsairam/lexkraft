@@ -20755,6 +20755,21 @@
         ],
         [
          "Colleague / fellow student",
+         "[DE] Heute gibt es Currywurst.",
+         "Today there is currywurst (Germany)."
+        ],
+        [
+         "Colleague / fellow student",
+         "[AT] Heute gibt es Wiener Schnitzel.",
+         "Today there is Viennese schnitzel (Austria)."
+        ],
+        [
+         "Colleague / fellow student",
+         "[CH] Heute gibt es Fondue.",
+         "Today there is fondue (Switzerland)."
+        ],
+        [
+         "Colleague / fellow student",
          "Ich nehme Pasta. Und du?",
          "I’ll have pasta. And you?"
         ],
@@ -21038,11 +21053,15 @@
     },
     {
      "type": "para",
-     "text": "**Nouns**: die Pasta, - · der Salat, -e · das Team, -s · das Mittagessen, - · der Mittag, -e"
+     "text": "**Nouns**: die Pasta, - · der Salat, -e · das Team, -s · das Mittagessen, - · der Mittag, -e · die Currywurst, -e · das Schnitzel, - · das Fondue, -s"
     },
     {
      "type": "para",
      "text": "**Verbs**: nehmen (nehme, nimmst) · essen · arbeiten · lernen"
+    },
+    {
+     "type": "para",
+     "text": "**Adjectives**: wiener"
     },
     {
      "type": "para",
