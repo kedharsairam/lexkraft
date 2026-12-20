@@ -15,6 +15,10 @@ a placeholder (`{city}`, `{name}`, `{companion}`). `tools/check_unit_vocab.py` f
 |---|---|---|
 | You, at hotel desk | Entschuldigung, die Buchung stimmt nicht. Ich habe ein ruhiges Zimmer gebucht, aber das Zimmer ist laut. | Excuse me, the booking isn’t right. I booked a quiet room, but the room is loud. |
 | Receptionist | Das tut mir leid. Wir wechseln das Zimmer in den dritten Stock. Ist das in Ordnung? | I’m sorry. We’ll change the room to the third floor. Is that alright? |
+| CHOICE A | Ja, der dritte Stock ist gut. | Yes, the third floor is good. |
+| CHOICE B | Ja, ein ruhiger Stock ist gut. | Yes, a quiet floor is good. |
+| Receptionist | [1] Gut. Zimmer im dritten Stock. | Good. Room on the third floor. |
+| Receptionist | [2] Gut. Ein ruhiger Stock für Sie. | Good. A quiet floor for you. |
 | You | Ja, vielen Dank. Und das Frühstück gibt es um sieben Uhr, oder? | Yes, thank you. And breakfast is at seven, right? |
 | Receptionist | Ja, von sieben bis zehn Uhr. Gute Nacht! | Yes, from seven to ten. Good night! |
 | CHOICE A | Kann ich später fahren? | Can I travel later? |
@@ -117,7 +121,7 @@ Unit closes on 2 of 2. Travel & Opinions continues with comparisons.
 
 ## Vocabulary: Episode 36 words and chunks
 
-**Adjective**: neu
+**Adjective**: neu · dritte · ruhig
 
 **Chunks**: die Buchung stimmt nicht · ich habe ein ruhiges Zimmer gebucht ·
 wir wechseln das Zimmer · ist das in Ordnung? · das Frühstück gibt es um sieben Uhr ·

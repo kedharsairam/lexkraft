@@ -13897,6 +13897,26 @@
          "I’m sorry. We’ll change the room to the third floor. Is that alright?"
         ],
         [
+         "CHOICE A",
+         "Ja, der dritte Stock ist gut.",
+         "Yes, the third floor is good."
+        ],
+        [
+         "CHOICE B",
+         "Ja, ein ruhiger Stock ist gut.",
+         "Yes, a quiet floor is good."
+        ],
+        [
+         "Receptionist",
+         "[1] Gut. Zimmer im dritten Stock.",
+         "Good. Room on the third floor."
+        ],
+        [
+         "Receptionist",
+         "[2] Gut. Ein ruhiger Stock für Sie.",
+         "Good. A quiet floor for you."
+        ],
+        [
          "You",
          "Ja, vielen Dank. Und das Frühstück gibt es um sieben Uhr, oder?",
          "Yes, thank you. And breakfast is at seven, right?"
@@ -14187,7 +14207,7 @@
    "vocabulary": [
     {
      "type": "para",
-     "text": "**Adjective**: neu"
+     "text": "**Adjective**: neu · dritte · ruhig"
     },
     {
      "type": "para",
