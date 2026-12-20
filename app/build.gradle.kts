@@ -57,7 +57,7 @@ dependencies {
     // pulled hundreds of unused icons into the debug APK for no benefit.
     implementation(libs.androidx.compose.material.icons.core)
     implementation(libs.kotlinx.serialization.json)
-    implementation(files("libs/sherpa-onnx-2.0.4.aar"))
+    implementation(files("libs/sherpa-onnx-1.12.28.aar"))
 
     testImplementation(libs.junit)
     androidTestImplementation(libs.androidx.test.ext.junit)

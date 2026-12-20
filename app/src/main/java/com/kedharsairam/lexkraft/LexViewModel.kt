@@ -84,6 +84,15 @@ class LexViewModel(application: Application) : AndroidViewModel(application) {
         reviewSchedule = reviewSchedule + (term to next)
     }
 
+    var packEnabled by mutableStateOf(voiceStore.loadPackEnabled())
+        private set
+
+    fun applyPackEnabled(on: Boolean) {
+        voiceStore.savePackEnabled(on)
+        packEnabled = on
+        speakerInstance?.applyPackEnabled(on)
+    }
+
     var castAssignments by mutableStateOf(
         voiceStore.loadCast(com.kedharsairam.lexkraft.audio.MAIN_CAST.map { it.key })
     )
@@ -196,6 +205,7 @@ class LexViewModel(application: Application) : AndroidViewModel(application) {
             initialVoiceName = voiceStore.loadVoiceName(),
         ).also {
             it.loadCast(castAssignments)
+            it.applyPackEnabled(packEnabled)
             it.setCompanionName((creatorProfile ?: com.kedharsairam.lexkraft.core.creator.CreatorProfile()).companionName)
             speakerInstance = it
             speakerLocale = course.locale
