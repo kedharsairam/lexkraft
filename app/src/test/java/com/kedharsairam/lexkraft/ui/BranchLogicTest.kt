@@ -9,6 +9,15 @@ import org.junit.Test
 class BranchLogicTest {
 
     @Test
+    fun `reason tags parse and filter by profile reason`() {
+        assertEquals("JOB", reasonBranch("[JOB] Ich arbeite hier als …"))
+        assertEquals("STUDY", reasonBranch("[STUDY] Ich studiere hier."))
+        assertTrue(isLineVisible("[JOB] Ich arbeite hier.", chosen = null, countryCode = "DE", reasonCode = "JOB"))
+        assertFalse(isLineVisible("[STUDY] Ich studiere hier.", chosen = null, countryCode = "DE", reasonCode = "JOB"))
+        assertTrue(isLineVisible("[STUDY] Ich studiere hier.", chosen = null, countryCode = "DE", reasonCode = "STUDY"))
+    }
+
+    @Test
     fun `country tags parse`() {
         assertEquals("DE", countryBranch("[DE] Hier ist Ihre Bestätigung."))
         assertEquals("AT", countryBranch("[AT] Hier ist Ihr Meldezettel."))

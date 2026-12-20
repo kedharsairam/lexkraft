@@ -50,6 +50,10 @@ class LexViewModel(application: Application) : AndroidViewModel(application) {
 
     val creatorDone: Boolean get() = creatorProfile != null
 
+    /** JOB or STUDY from the creator reason. */
+    val reasonCode: String
+        get() = if (creatorProfile?.reason?.contains("tud", ignoreCase = true) == true) "STUDY" else "JOB"
+
     /** DE, AT or CH from the creator city (legacy English names included). */
     val countryCode: String
         get() = when (creatorProfile?.city) {

@@ -15,8 +15,8 @@ Every German word below is in Units 1-25, is a person's name, or is a placeholde
 | | German | English |
 |---|---|---|
 | Team lead / lecturer | Willkommen! Stellen Sie sich kurz vor? | Welcome! Introduce yourself briefly? |
-| You (job) | Guten Tag, ich heiße `{name}`. Ich arbeite hier als … | Hello, I’m `{name}`. I work here as … |
-| You (study) | Guten Tag, ich heiße `{name}`. Ich studiere hier seit diesem Semester. | Hello, I’m `{name}`. I study here since this semester. |
+| You | [JOB] Guten Tag, ich heiße `{name}`. Ich arbeite hier als … | Hello, I’m `{name}`. I work here as … |
+| You | [STUDY] Guten Tag, ich heiße `{name}`. Ich studiere hier seit diesem Semester. | Hello, I’m `{name}`. I study here since this semester. |
 | Colleague / fellow student | Freut mich! Bei Fragen einfach melden. Wir sind ein nettes Team. | Pleased to meet you! Just ask if you have questions. We’re a nice team. |
 | You | Vielen Dank! Ich freue mich auf die Zusammenarbeit. | Thank you very much! I look forward to working together. |
 | Colleague / fellow student | Ich bin Ingenieur. Und du? | I’m an engineer. And you? |

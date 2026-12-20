@@ -3865,14 +3865,24 @@
          "On Saturday it will rain. Shall we go to the museum anyway?"
         ],
         [
-         "You",
-         "Gern. Und am Sonntag machen wir einen Spaziergang im Park.",
-         "Gladly. And on Sunday we’ll walk in the park."
+         "CHOICE A",
+         "Ja, ins Museum am Samstag.",
+         "Yes, to the museum on Saturday."
+        ],
+        [
+         "CHOICE B",
+         "Nein, am Samstag bleiben wir zu Hause.",
+         "No, on Saturday we’ll stay at home."
         ],
         [
          "`{companion}`",
-         "Gut. Aber wenn es stürmt, bleiben wir zu Hause.",
-         "Good. But if it storms, we’ll stay home."
+         "[1] Gut. Und am Sonntag machen wir einen Spaziergang im Park.",
+         "Good. And on Sunday we’ll walk in the park."
+        ],
+        [
+         "`{companion}`",
+         "[2] Gut. Dann schauen wir einen Film zu Hause.",
+         "Good. Then we’ll watch a film at home."
         ],
         [
          "You",
@@ -4153,7 +4163,7 @@
     },
     {
      "type": "para",
-     "text": "**Nouns**: das Wetter, - · der Samstag, -e · der Sonntag, -e · das Museum, -en · der Park, -s · der Spaziergang, ¨-e · der Schirm, -e · der Vormittag, -e · der Nachmittag, -e · der Regen, - · die Sonne, -n · der Grad, -e · der Dezember, - · der Stiefel, - · der Mantel, ¨-"
+     "text": "**Nouns**: das Wetter, - · der Samstag, -e · der Sonntag, -e · das Museum, -en · der Park, -s · der Spaziergang, ¨-e · der Schirm, -e · der Vormittag, -e · der Nachmittag, -e · der Regen, - · der Film, -e die Sonne, -n · der Grad, -e · der Dezember, - · der Stiefel, - · der Mantel, ¨-"
     },
     {
      "type": "para",
@@ -7680,9 +7690,24 @@
          "But in summer the city is at its loveliest. Hopefully it stays like this."
         ],
         [
-         "You",
+         "CHOICE A",
          "Hoffentlich! Am Samstag gehen wir in den Park.",
          "Hopefully! On Saturday we’ll go to the park."
+        ],
+        [
+         "CHOICE B",
+         "Hoffentlich! Am Samstag bleiben wir im Garten.",
+         "Hopefully! On Saturday we’ll stay in the garden."
+        ],
+        [
+         "Neighbour",
+         "[1] Gut. Im Park ist es schön.",
+         "Good. In the park it is lovely."
+        ],
+        [
+         "Neighbour",
+         "[2] Gut. Im Garten ist es schön.",
+         "Good. In the garden it is lovely."
         ],
         [
          "`{companion}`",
@@ -7969,6 +7994,10 @@
     {
      "type": "para",
      "text": "**Adjectives**: warm · mild · kühl · dunkel"
+    },
+    {
+     "type": "para",
+     "text": "**Nouns**: der Garten, ¨-"
     },
     {
      "type": "para",
@@ -9130,13 +9159,13 @@
          "Welcome! Introduce yourself briefly?"
         ],
         [
-         "You (job)",
-         "Guten Tag, ich heiße `{name}`. Ich arbeite hier als …",
+         "You",
+         "[JOB] Guten Tag, ich heiße `{name}`. Ich arbeite hier als …",
          "Hello, I’m `{name}`. I work here as …"
         ],
         [
-         "You (study)",
-         "Guten Tag, ich heiße `{name}`. Ich studiere hier seit diesem Semester.",
+         "You",
+         "[STUDY] Guten Tag, ich heiße `{name}`. Ich studiere hier seit diesem Semester.",
          "Hello, I’m `{name}`. I study here since this semester."
         ],
         [
@@ -13664,9 +13693,24 @@
          "True. In summer I most like staying here."
         ],
         [
-         "You",
-         "Ich auch. Im Winter lieber dort, in den Bergen.",
-         "Me too. In winter rather there, in the mountains."
+         "CHOICE A",
+         "Ich auch. Im Sommer bleibe ich hier.",
+         "Me too. In summer I’ll stay here."
+        ],
+        [
+         "CHOICE B",
+         "Ich auch. Lieber dort, in den Bergen.",
+         "Me too. Rather there, in the mountains."
+        ],
+        [
+         "`{companion}`",
+         "[1] Gut. Der Sommer ist schön hier.",
+         "Good. Summer is lovely here."
+        ],
+        [
+         "`{companion}`",
+         "[2] Gut. Die Berge sind schön.",
+         "Good. The mountains are lovely."
         ],
         [
          "`{companion}`",
@@ -15890,13 +15934,13 @@
        ],
        "rows": [
         [
-         "You (job track)",
-         "Hiermit bewerbe ich mich um die Stelle.",
+         "You",
+         "[JOB] Hiermit bewerbe ich mich um die Stelle.",
          "I hereby apply for the position."
         ],
         [
-         "You (study track)",
-         "Hiermit bewerbe ich mich um den Studienplatz.",
+         "You",
+         "[STUDY] Hiermit bewerbe ich mich um den Studienplatz.",
          "I hereby apply for the study place."
         ],
         [

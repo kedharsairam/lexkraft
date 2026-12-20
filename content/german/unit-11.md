@@ -14,8 +14,10 @@ a placeholder (`{city}`, `{name}`, `{companion}`). `tools/check_unit_vocab.py` f
 | | German | English |
 |---|---|---|
 | `{companion}` | Am Samstag wird es regnen. Wollen wir trotzdem ins Museum? | On Saturday it will rain. Shall we go to the museum anyway? |
-| You | Gern. Und am Sonntag machen wir einen Spaziergang im Park. | Gladly. And on Sunday we’ll walk in the park. |
-| `{companion}` | Gut. Aber wenn es stürmt, bleiben wir zu Hause. | Good. But if it storms, we’ll stay home. |
+| CHOICE A | Ja, ins Museum am Samstag. | Yes, to the museum on Saturday. |
+| CHOICE B | Nein, am Samstag bleiben wir zu Hause. | No, on Saturday we’ll stay at home. |
+| `{companion}` | [1] Gut. Und am Sonntag machen wir einen Spaziergang im Park. | Good. And on Sunday we’ll walk in the park. |
+| `{companion}` | [2] Gut. Dann schauen wir einen Film zu Hause. | Good. Then we’ll watch a film at home. |
 | You | Einverstanden. Ich schaue morgen früh nach dem Wetter. | Agreed. I’ll check the weather tomorrow morning. |
 | `{companion}` | Im Dezember schneit es oft. | In December it often snows. |
 | You | Dann trage ich Stiefel und einen Mantel. | Then I wear boots and a coat. |
@@ -122,6 +124,7 @@ ich schaue morgen früh nach dem Wetter · ich nehme einen Schirm mit ·
 
 **Nouns**: das Wetter, - · der Samstag, -e · der Sonntag, -e · das Museum, -en · der Park, -s ·
 der Spaziergang, ¨-e · der Schirm, -e · der Vormittag, -e · der Nachmittag, -e · der Regen, - ·
+der Film, -e
 die Sonne, -n · der Grad, -e · der Dezember, - · der Stiefel, - · der Mantel, ¨-
 
 **Verbs**: regnen · stürmen · schauen · nehmen · mitnehmen · bleiben · schneien · tragen

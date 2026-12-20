@@ -16,7 +16,10 @@ a placeholder (`{city}`, `{name}`, `{companion}`). `tools/check_unit_vocab.py` f
 | `{companion}` | `{city}` ist größer als mein Heimatort. | `{city}` is bigger than my hometown. |
 | You | Ja, aber mein Heimatort ist ruhiger und billiger. | Yes, but my hometown is quieter and cheaper. |
 | `{companion}` | Das stimmt. Am liebsten bleibe ich hier im Sommer. | True. In summer I most like staying here. |
-| You | Ich auch. Im Winter lieber dort, in den Bergen. | Me too. In winter rather there, in the mountains. |
+| CHOICE A | Ich auch. Im Sommer bleibe ich hier. | Me too. In summer I’ll stay here. |
+| CHOICE B | Ich auch. Lieber dort, in den Bergen. | Me too. Rather there, in the mountains. |
+| `{companion}` | [1] Gut. Der Sommer ist schön hier. | Good. Summer is lovely here. |
+| `{companion}` | [2] Gut. Die Berge sind schön. | Good. The mountains are lovely. |
 | `{companion}` | Jede Stadt hat ihre Jahreszeit. | Every city has its season. |
 | `{companion}` | Die Alpen sind höher als die Hügel hier. | The Alps are higher than the hills here. |
 | You | Stimmt. Aber die Ebene ist ruhiger. | True. But the plain is quieter. |

@@ -16,7 +16,10 @@ a placeholder (`{city}`, `{name}`, `{companion}`). `tools/check_unit_vocab.py` f
 | Neighbour | Schönes Wetter heute, oder? Endlich Sonne! | Lovely weather today, isn’t it? Sunshine at last! |
 | You | Ja, zum Glück! Im Winter ist es hier oft grau. | Yes, thankfully! In winter it’s often grey here. |
 | Neighbour | Aber im Sommer ist die Stadt am schönsten. Hoffentlich bleibt es so. | But in summer the city is at its loveliest. Hopefully it stays like this. |
-| You | Hoffentlich! Am Samstag gehen wir in den Park. | Hopefully! On Saturday we’ll go to the park. |
+| CHOICE A | Hoffentlich! Am Samstag gehen wir in den Park. | Hopefully! On Saturday we’ll go to the park. |
+| CHOICE B | Hoffentlich! Am Samstag bleiben wir im Garten. | Hopefully! On Saturday we’ll stay in the garden. |
+| Neighbour | [1] Gut. Im Park ist es schön. | Good. In the park it is lovely. |
+| Neighbour | [2] Gut. Im Garten ist es schön. | Good. In the garden it is lovely. |
 | `{companion}` | Im Januar ist es sehr kalt. Hast du einen Schal? | In January it is very cold. Do you have a scarf? |
 | You | Ja, einen Schal und eine Mütze. Und eine warme Jacke. | Yes, a scarf and a hat. And a warm jacket. |
 | `{companion}` | Im März kommt der Frühling. Dann wird es heller. | In March spring comes. Then it grows brighter. |
@@ -123,6 +126,8 @@ am Samstag gehen wir in den Park · vielleicht grillen wir auch ·
 `{city}` · `{name}` · `{companion}`
 
 **Adjectives**: warm · mild · kühl · dunkel
+
+**Nouns**: der Garten, ¨-
 
 **Nouns**: das Wetter, - · die Sonne, -n · der Winter, - · der Sommer, - · der Frühling, - ·
 der Herbst, -e · der Park, -s · der Grad, -e · der Januar, -e · der März, -e · der April, -s · der Oktober, -s · der November, -s ·

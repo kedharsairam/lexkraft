@@ -337,6 +337,7 @@ class MainActivity : ComponentActivity() {
                                     choices = vm.choices,
                                     onChoiceMade = { scope, option -> vm.makeChoice(scope, option) },
                                     countryCode = vm.countryCode,
+                                    reasonCode = vm.reasonCode,
                                 )
                             }
                         }

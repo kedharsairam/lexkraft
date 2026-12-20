@@ -66,6 +66,7 @@ internal fun DialogTable(
     choiceScope: String = "",
     onChoiceMade: (String, Int) -> Unit = { _, _ -> },
     countryCode: String = "DE",
+    reasonCode: String = "JOB",
 ) {
     val t = LocalInstrument.current
     val hasSpeakerCol = block.header.firstOrNull()?.isBlank() == true
@@ -114,7 +115,7 @@ internal fun DialogTable(
         Regex("^\\[(\\d+)\\]\\s*").find(text)?.groupValues?.get(1)?.toIntOrNull()?.minus(1)
 
     fun stripBranch(text: String): String =
-        text.replace(Regex("^\\[(?:\\d+|DE|AT|CH)\\]\\s*"), "")
+        text.replace(Regex("^\\[(?:\\d+|DE|AT|CH|JOB|STUDY)\\]\\s*"), "")
 
     val chosenChoice: Int? = choiceScope.takeIf { it.isNotBlank() }?.let { choices[it] }
     val playbackIndices: List<Int> = block.rows.indices.filter { idx ->
@@ -123,10 +124,12 @@ internal fun DialogTable(
         val option = choiceOptionIndex(label)
         val branch = branchIndex(row.getOrNull(targetCol) ?: "")
         val country = countryBranch(row.getOrNull(targetCol) ?: "")
+        val reason = reasonBranch(row.getOrNull(targetCol) ?: "")
         when {
             option != null -> chosenChoice == option
             branch != null -> chosenChoice == branch
             country != null -> country == countryCode
+            reason != null -> reason == reasonCode
             else -> true
         }
     }
@@ -402,7 +405,7 @@ internal fun DialogTable(
                     }
                 }
             } else if ((branch == null || branch == chosenChoice) &&
-                isLineVisible(row.getOrNull(targetCol) ?: "", chosenChoice, countryCode)
+                isLineVisible(row.getOrNull(targetCol) ?: "", chosenChoice, countryCode, reasonCode)
             ) {
             Row(
                 modifier = Modifier
@@ -534,6 +537,10 @@ internal fun DialogTable(
     }
 }
 
+/** Reason branch tag at the start of a line: [JOB] or [STUDY]. */
+internal fun reasonBranch(text: String): String? =
+    Regex("^\\[(JOB|STUDY)\\]\\s*").find(text)?.groupValues?.get(1)
+
 /** Country branch tag at the start of a line: [DE], [AT] or [CH]. */
 internal fun countryBranch(text: String): String? =
     Regex("^\\[(DE|AT|CH)\\]\\s*").find(text)?.groupValues?.get(1)
@@ -544,11 +551,18 @@ internal fun numericBranch(text: String): Int? =
 
 /** A line is visible when its choice branch (if any) is the chosen
  * one and its country branch (if any) matches the profile country. */
-internal fun isLineVisible(text: String, chosen: Int?, countryCode: String): Boolean {
+internal fun isLineVisible(
+    text: String,
+    chosen: Int?,
+    countryCode: String,
+    reasonCode: String = "JOB",
+): Boolean {
     val branch = numericBranch(text)
     if (branch != null && branch != chosen) return false
     val country = countryBranch(text)
-    return country == null || country == countryCode
+    if (country != null && country != countryCode) return false
+    val reason = reasonBranch(text)
+    return reason == null || reason == reasonCode
 }
 
 // ---------------------------------------------------------------------------

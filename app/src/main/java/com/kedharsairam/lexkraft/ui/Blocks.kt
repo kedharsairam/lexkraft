@@ -135,6 +135,7 @@ fun BlockColumn(
     choiceScope: String = "",
     onChoiceMade: (String, Int) -> Unit = { _, _ -> },
     countryCode: String = "DE",
+    reasonCode: String = "JOB",
     unitId: String = "",
 ) {
     Column(modifier) {
@@ -150,7 +151,7 @@ fun BlockColumn(
                         }
                     }
                 }
-                is TableBlock -> TableView(block, speaker, wordMeanings, choices, choiceScope, onChoiceMade, countryCode)
+                is TableBlock -> TableView(block, speaker, wordMeanings, choices, choiceScope, onChoiceMade, countryCode, reasonCode)
                 is QuoteBlock -> {
                     // Cross-leaf memory: a [1]/[2] quote belongs to the
                     // choice made in this unit's Scene leaf (leaf 1).

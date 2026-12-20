@@ -13,8 +13,8 @@ a placeholder (`{city}`, `{name}`, `{companion}`). `tools/check_unit_vocab.py` f
 
 | | German | English |
 |---|---|---|
-| You (job track) | Hiermit bewerbe ich mich um die Stelle. | I hereby apply for the position. |
-| You (study track) | Hiermit bewerbe ich mich um den Studienplatz. | I hereby apply for the study place. |
+| You | [JOB] Hiermit bewerbe ich mich um die Stelle. | I hereby apply for the position. |
+| You | [STUDY] Hiermit bewerbe ich mich um den Studienplatz. | I hereby apply for the study place. |
 | You | Meine Erfahrung ist gut. Ich habe schon in {city} gearbeitet. | My experience is good. I have already worked in {city}. |
 | `{companion}`, checking | Sehr gut. Kurz und klar. Und der Schluss? | Very good. Short and clear. And the closing? |
 | You | Ich freue mich auf Ihre Antwort. Mit freundlichen Grüßen, `{name}` | I look forward to your reply. With kind regards, `{name}` |
