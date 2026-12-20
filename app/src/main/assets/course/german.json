@@ -16910,9 +16910,24 @@
          "SRF reports too (Switzerland)."
         ],
         [
-         "You",
-         "Es heißt, der Zugverkehr streike morgen. Anna sagt, sie sei heute krank.",
-         "They say the trains strike tomorrow. Anna says she is ill today."
+         "CHOICE A",
+         "Es heißt, der Zugverkehr streike morgen.",
+         "They say the trains strike tomorrow."
+        ],
+        [
+         "CHOICE B",
+         "Anna sagt, sie sei heute krank.",
+         "Anna says she is ill today."
+        ],
+        [
+         "`{companion}`",
+         "[1] Oh nein, der Zug!",
+         "Oh no, the train!"
+        ],
+        [
+         "`{companion}`",
+         "[2] Oh nein, Anna!",
+         "Oh no, Anna!"
         ],
         [
          "`{companion}`",
@@ -17218,7 +17233,7 @@
       },
       {
        "type": "quote",
-       "text": "[2] Und dein Bericht? → **Es heißt, morgen regnet es. Anna ist krank. Tom hat Tickets.**",
+       "text": "[2] Und dein Bericht? → **Es heißt, Anna sei heute krank. Tom hat Tickets.**",
        "reveal": true
       },
       {

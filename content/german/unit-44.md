@@ -17,7 +17,10 @@ a placeholder (`{city}`, `{name}`, `{companion}`). `tools/check_unit_vocab.py` f
 | `{companion}` | [DE] Die ARD berichtet auch. | ARD reports too (Germany). |
 | `{companion}` | [AT] Der ORF berichtet auch. | ORF reports too (Austria). |
 | `{companion}` | [CH] Das SRF berichtet auch. | SRF reports too (Switzerland). |
-| You | Es heißt, der Zugverkehr streike morgen. Anna sagt, sie sei heute krank. | They say the trains strike tomorrow. Anna says she is ill today. |
+| CHOICE A | Es heißt, der Zugverkehr streike morgen. | They say the trains strike tomorrow. |
+| CHOICE B | Anna sagt, sie sei heute krank. | Anna says she is ill today. |
+| `{companion}` | [1] Oh nein, der Zug! | Oh no, the train! |
+| `{companion}` | [2] Oh nein, Anna! | Oh no, Anna! |
 | `{companion}` | Und Tom? Er habe schon Tickets, sagt er. | And Tom? He is said to already have tickets, he says. |
 | You | Dann wird er wohl morgen fahren. Hoffentlich ohne Verspätung. | Then he will presumably travel tomorrow. Hopefully without delay. |
 | You | Gestern hat es geregnet, sagt der Wetterbericht. | Yesterday it rained, says the weather report. |
@@ -117,7 +120,7 @@ The reporter does not claim the fact. Distance is the whole lesson.
 
 > [1] Und dein Bericht? → **Es heißt, morgen streikt der Zug. Anna ist krank. Tom hat Tickets.**
 
-> [2] Und dein Bericht? → **Es heißt, morgen regnet es. Anna ist krank. Tom hat Tickets.**
+> [2] Und dein Bericht? → **Es heißt, Anna sei heute krank. Tom hat Tickets.**
 
 1. Was sagt Anna? → **Sie sei heute krank.**
 2. Was hat Tom? → **Er habe schon Tickets.**
