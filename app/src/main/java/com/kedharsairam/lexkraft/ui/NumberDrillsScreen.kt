@@ -47,13 +47,19 @@ internal object GermanNumbers {
     )
 
     fun words(n: Int): String {
-        require(n in 0..999) { "number out of range: $n" }
+        require(n in 0..9999) { "number out of range: $n" }
         if (n < 20) return underTwenty[n]
         if (n < 100) return twoDigit(n)
-        val hundreds = n / 100
-        val prefix = (if (hundreds == 1) "ein" else underTwenty[hundreds]) + "hundert"
-        val rest = n % 100
-        return if (rest == 0) prefix else prefix + words(rest)
+        if (n < 1000) {
+            val hundreds = n / 100
+            val prefix = (if (hundreds == 1) "ein" else underTwenty[hundreds]) + "hundert"
+            val rest = n % 100
+            return if (rest == 0) prefix else prefix + words(rest)
+        }
+        val thousands = n / 1000
+        val thousandPrefix = (if (thousands == 1) "ein" else underTwenty[thousands]) + "tausend"
+        val rest = n % 1000
+        return if (rest == 0) thousandPrefix else thousandPrefix + words(rest)
     }
 
     private fun twoDigit(n: Int): String {
@@ -82,13 +88,14 @@ fun NumberDrillsScreen(speaker: Speaker?, onBack: () -> Unit) {
     val max = when {
         round < 5 -> 20
         round < 10 -> 100
-        else -> 999
+        round < 15 -> 999
+        else -> 9999
     }
     val target = remember(round) { Random(round * 7919 + 17).nextInt(max + 1) }
     val options = remember(round, target) {
         val distractors = listOf(-10, -2, -1, 1, 2, 10, 3, -3, 11, -11)
             .map { target + it }
-            .filter { it in 0..999 && it != target }
+            .filter { it in 0..9999 && it != target }
             .distinct()
             .take(3)
         (distractors + target).shuffled(Random(round * 104729 + 5))
@@ -132,7 +139,7 @@ fun NumberDrillsScreen(speaker: Speaker?, onBack: () -> Unit) {
             modifier = Modifier.padding(top = 6.dp),
         )
         Text(
-            text = "Tap the card to hear a German number, then tap its digits. First to 20, then to 100, then to 999.",
+            text = "Tap the card to hear a German number, then tap its digits. First to 20, then to 100, then to 999, then to 9999.",
             color = t.inkMuted,
             fontSize = 14.sp,
             lineHeight = 20.sp,

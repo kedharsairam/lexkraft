@@ -28,6 +28,15 @@ class GermanNumbersTest {
     }
 
     @Test
+    fun `thousands prefix and combine`() {
+        assertEquals("eintausend", GermanNumbers.words(1000))
+        assertEquals("eintausendeins", GermanNumbers.words(1001))
+        assertEquals("eintausendzweihundertzwölf", GermanNumbers.words(1212))
+        assertEquals("zweitausend", GermanNumbers.words(2000))
+        assertEquals("neuntausendneunhundertneunundneunzig", GermanNumbers.words(9999))
+    }
+
+    @Test
     fun `hundreds prefix and combine`() {
         assertEquals("einhundert", GermanNumbers.words(100))
         assertEquals("einhunderteins", GermanNumbers.words(101))
