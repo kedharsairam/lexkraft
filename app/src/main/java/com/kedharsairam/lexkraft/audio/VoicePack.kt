@@ -1,6 +1,8 @@
 package com.kedharsairam.lexkraft.audio
 
+import android.content.Context
 import android.content.res.AssetManager
+import java.io.File
 import com.k2fsa.sherpa.onnx.OfflineTts
 import com.k2fsa.sherpa.onnx.OfflineTtsConfig
 import com.k2fsa.sherpa.onnx.OfflineTtsModelConfig
@@ -13,7 +15,9 @@ import com.k2fsa.sherpa.onnx.OfflineTtsVitsModelConfig
  * synthesis; failures report null and callers fall back to the
  * system voice, so a broken pack can never silence the course.
  */
-class VoicePack(private val assets: AssetManager) {
+class VoicePack(context: Context) {
+    private val assets: AssetManager = context.applicationContext.assets
+    private val filesDir: File = context.applicationContext.filesDir
     private var tts: OfflineTts? = null
 
     /** Display name for settings UI. */
@@ -28,7 +32,7 @@ class VoicePack(private val assets: AssetManager) {
                     model = "piper-de/de_DE-thorsten-medium.onnx",
                     lexicon = "",
                     tokens = "piper-de/tokens.txt",
-                    dataDir = "piper-de/espeak-ng-data",
+                    dataDir = copyDataDir().absolutePath,
                     dictDir = "",
                     noiseScale = 0.5f,
                     noiseScaleW = 0.333f,
@@ -40,6 +44,35 @@ class VoicePack(private val assets: AssetManager) {
             )
             OfflineTts(assets, OfflineTtsConfig(model = model)).also { tts = it }
         }.getOrNull()
+    }
+
+    /**
+     * The Piper phonemizer reads eSpeak-ng data from a real
+     * directory, not assets (same copy step as the official
+     * sherpa-onnx TTS engine demo). Copies once, then reuses.
+     */
+    private fun copyDataDir(): File {
+        val dest = File(filesDir, "piper-de/espeak-ng-data")
+        if (File(dest, "de_dict").exists()) return dest
+        dest.mkdirs()
+        fun copyRecursive(assetPath: String, outDir: File) {
+            for (name in assets.list(assetPath).orEmpty()) {
+                val childAsset = "$assetPath/$name"
+                val children = assets.list(childAsset)
+                if (!children.isNullOrEmpty()) {
+                    val childDir = File(outDir, name)
+                    childDir.mkdirs()
+                    copyRecursive(childAsset, childDir)
+                } else {
+                    val out = File(outDir, name)
+                    assets.open(childAsset).use { input ->
+                        out.outputStream().use { output -> input.copyTo(output) }
+                    }
+                }
+            }
+        }
+        copyRecursive("piper-de/espeak-ng-data", dest)
+        return dest
     }
 
     /** True once the model loaded successfully at least once. */

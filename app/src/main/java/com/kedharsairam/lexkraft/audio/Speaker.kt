@@ -105,7 +105,7 @@ class Speaker(
      * with no system TTS involved; otherwise the system engine
      * path below runs unchanged.
      */
-    val voicePack: VoicePack = VoicePack(context.applicationContext.assets)
+    val voicePack: VoicePack = VoicePack(context.applicationContext)
 
     var packReady by mutableStateOf(false)
         private set
