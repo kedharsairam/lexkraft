@@ -16,7 +16,10 @@ a placeholder (`{city}`, `{name}`, `{companion}`). `tools/check_unit_vocab.py` f
 | You, drafting aloud with `{companion}` | Betreff: Termin am Freitag. Sehr geehrte Frau Weber, vielen Dank für Ihre E-Mail. | Subject: Appointment on Friday. Dear Mrs Weber, thank you very much for your e-mail. |
 | You | Der Termin am Freitag passt gut. Ich komme um zehn Uhr. | Friday’s appointment suits well. I’ll come at ten o’clock. |
 | `{companion}` | Und der Schluss? | And the closing? |
-| You | Mit freundlichen Grüßen, `{name}`. Gesendet! | With kind regards, `{name}`. Sent! |
+| CHOICE A | Mit freundlichen Grüßen, `{name}`. Gesendet! | With kind regards, `{name}`. Sent! |
+| CHOICE B | Mit freundlichen Grüßen und Dank, `{name}`. Gesendet! | With kind regards and thanks, `{name}`. Sent! |
+| `{companion}` | [1] Gut. Formell und freundlich. | Good. Formal and friendly. |
+| `{companion}` | [2] Gut. Warm und freundlich. | Good. Warm and friendly. |
 | `{companion}` | Hast du den Anhang vergessen? | Did you forget the attachment? |
 | You | Nein, der Anhang ist dabei. Ich sende alles jetzt. | No, the attachment is included. I’ll send everything now. |
 
@@ -119,6 +122,8 @@ ich komme um zehn Uhr · Mit freundlichen Grüßen, `{name}` · gesendet! ·
 **Nouns**: der Betreff, -e · die E-Mail, -s · der Termin, -e · der Schluss, ¨-e · der Gruß, ¨-e
 
 **Verbs**: kommen · passen · danken · senden · schreiben
+
+**Adjectives**: formell · freundlich
 
 **Function words**: für · Ihre · gut · um · zehn · Uhr
 

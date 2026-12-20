@@ -5731,14 +5731,24 @@
          "Exactly like that. Now the tomatoes in, and a little more salt."
         ],
         [
-         "You",
-         "Und jetzt?",
-         "And now?"
+         "CHOICE A",
+         "Und jetzt? Die Tomaten dazu?",
+         "And now? The tomatoes in?"
+        ],
+        [
+         "CHOICE B",
+         "Und jetzt? Noch etwas Salz dazu?",
+         "And now? A little more salt in?"
         ],
         [
          "`{companion}`",
-         "Zehn Minuten kochen. Dann fertig.",
-         "Cook ten minutes. Then done."
+         "[1] Ja, die Tomaten dazu. Zehn Minuten kochen.",
+         "Yes, the tomatoes in. Cook ten minutes."
+        ],
+        [
+         "`{companion}`",
+         "[2] Ja, noch etwas Salz. Zehn Minuten kochen.",
+         "Yes, a little more salt. Cook ten minutes."
         ],
         [
          "You",
@@ -6492,18 +6502,43 @@
         ],
         [
          "Clerk",
+         "[DE] Willkommen bei der Deutschen Post.",
+         "Welcome to Deutsche Post (Germany)."
+        ],
+        [
+         "Clerk",
+         "[AT] Willkommen bei der Österreichischen Post.",
+         "Welcome to Österreichische Post (Austria)."
+        ],
+        [
+         "Clerk",
+         "[CH] Willkommen bei der Schweizerischen Post.",
+         "Welcome to Schweizerische Post (Switzerland)."
+        ],
+        [
+         "Clerk",
          "Einen Moment. Und das hier möchten Sie zurückgeben?",
          "One moment. And you’d like to return this one?"
         ],
         [
-         "You",
+         "CHOICE A",
+         "Ja, zurückgeben. Die Schuhe sind klein.",
+         "Yes, return it. The shoes are small."
+        ],
+        [
+         "CHOICE B",
          "Ja, zurückgeben. Die Schuhe passen nicht.",
          "Yes, return it. The shoes don’t fit."
         ],
         [
          "Clerk",
-         "Gut. Ihre Adresse steht hier. Stimmt alles?",
+         "[1] Gut. Ihre Adresse steht hier. Stimmt alles?",
          "Good. Your address is here. Is everything correct?"
+        ],
+        [
+         "Clerk",
+         "[2] Gut. Dann nehmen wir die Schuhe zurück.",
+         "Good. Then we’ll take the shoes back."
         ],
         [
          "You",
@@ -6780,6 +6815,10 @@
     {
      "type": "para",
      "text": "**Verbs**: geben · zurückgeben · passen · stimmen (gestimmt) · mitbringen · schicken"
+    },
+    {
+     "type": "para",
+     "text": "**Adjectives**: deutsch · österreichisch · schweizerisch"
     },
     {
      "type": "para",
@@ -15078,9 +15117,24 @@
          "And the closing?"
         ],
         [
-         "You",
+         "CHOICE A",
          "Mit freundlichen Grüßen, `{name}`. Gesendet!",
          "With kind regards, `{name}`. Sent!"
+        ],
+        [
+         "CHOICE B",
+         "Mit freundlichen Grüßen und Dank, `{name}`. Gesendet!",
+         "With kind regards and thanks, `{name}`. Sent!"
+        ],
+        [
+         "`{companion}`",
+         "[1] Gut. Formell und freundlich.",
+         "Good. Formal and friendly."
+        ],
+        [
+         "`{companion}`",
+         "[2] Gut. Warm und freundlich.",
+         "Good. Warm and friendly."
         ],
         [
          "`{companion}`",
@@ -15350,6 +15404,10 @@
     },
     {
      "type": "para",
+     "text": "**Adjectives**: formell · freundlich"
+    },
+    {
+     "type": "para",
      "text": "**Function words**: für · Ihre · gut · um · zehn · Uhr"
     },
     {
@@ -15418,6 +15476,26 @@
          "You",
          "ich habe am 3. Mai einen Mantel bestellt. Der Mantel hat einen Mangel: der Knopf ist ab.",
          "I ordered a coat on 3 May. The coat has a defect: the button is off."
+        ],
+        [
+         "CHOICE A",
+         "Die Rechnung wurde am 5. Mai bezahlt. Ich bitte um Umtausch.",
+         "The invoice was paid on 5 May. I request an exchange."
+        ],
+        [
+         "CHOICE B",
+         "Die Rechnung wurde am 5. Mai bezahlt. Ich bitte um Rückerstattung.",
+         "The invoice was paid on 5 May. I request a refund."
+        ],
+        [
+         "`{companion}`",
+         "[1] Höflich und klar.",
+         "Polite and clear."
+        ],
+        [
+         "`{companion}`",
+         "[2] Klar und kurz.",
+         "Clear and short."
         ],
         [
          "You",
@@ -15717,7 +15795,7 @@
     },
     {
      "type": "para",
-     "text": "**Adjectives**: falsch · klein · kaputt der Ärmel, -"
+     "text": "**Adjectives**: falsch · klein · kaputt · höflich der Ärmel, -"
     },
     {
      "type": "para",

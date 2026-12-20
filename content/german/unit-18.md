@@ -14,9 +14,14 @@ a placeholder (`{city}`, `{name}`, `{companion}`). `tools/check_unit_vocab.py` f
 | | German | English |
 |---|---|---|
 | You | Guten Tag. Ein Paket für `{name}`, bitte. | Hello. A parcel for `{name}`, please. |
+| Clerk | [DE] Willkommen bei der Deutschen Post. | Welcome to Deutsche Post (Germany). |
+| Clerk | [AT] Willkommen bei der Österreichischen Post. | Welcome to Österreichische Post (Austria). |
+| Clerk | [CH] Willkommen bei der Schweizerischen Post. | Welcome to Schweizerische Post (Switzerland). |
 | Clerk | Einen Moment. Und das hier möchten Sie zurückgeben? | One moment. And you’d like to return this one? |
-| You | Ja, zurückgeben. Die Schuhe passen nicht. | Yes, return it. The shoes don’t fit. |
-| Clerk | Gut. Ihre Adresse steht hier. Stimmt alles? | Good. Your address is here. Is everything correct? |
+| CHOICE A | Ja, zurückgeben. Die Schuhe sind klein. | Yes, return it. The shoes are small. |
+| CHOICE B | Ja, zurückgeben. Die Schuhe passen nicht. | Yes, return it. The shoes don’t fit. |
+| Clerk | [1] Gut. Ihre Adresse steht hier. Stimmt alles? | Good. Your address is here. Is everything correct? |
+| Clerk | [2] Gut. Dann nehmen wir die Schuhe zurück. | Good. Then we’ll take the shoes back. |
 | You | Ja, stimmt. Vielen Dank! | Yes, correct. Thank you very much! |
 | You | Ich möchte das Paket nach Indien schicken. | I’d like to send the parcel to India. |
 | Clerk | Das kostet zwanzig Euro. In drei Tagen ist es dort. | That costs twenty euros. In three days it will be there. |
@@ -120,6 +125,8 @@ ja, stimmt · `{city}` · `{name}` · `{companion}`
 **Nouns**: das Paket, -e · die Adresse, -n · der Ausweis, -e · die Schuhe, · der Abholzettel, -
 
 **Verbs**: geben · zurückgeben · passen · stimmen (gestimmt) · mitbringen · schicken
+
+**Adjectives**: deutsch · österreichisch · schweizerisch
 
 **Nouns**: der Moment, -e · die Rückgabe, -n
 

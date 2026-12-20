@@ -15,6 +15,10 @@ a placeholder (`{city}`, `{name}`, `{companion}`). `tools/check_unit_vocab.py` f
 |---|---|---|
 | You, writing; `{companion}` checking | Betreff: Reklamation, Bestellung vom 3. Mai. Sehr geehrte Damen und Herren, | Subject: Complaint, order of 3 May. Dear Sir or Madam, |
 | You | ich habe am 3. Mai einen Mantel bestellt. Der Mantel hat einen Mangel: der Knopf ist ab. | I ordered a coat on 3 May. The coat has a defect: the button is off. |
+| CHOICE A | Die Rechnung wurde am 5. Mai bezahlt. Ich bitte um Umtausch. | The invoice was paid on 5 May. I request an exchange. |
+| CHOICE B | Die Rechnung wurde am 5. Mai bezahlt. Ich bitte um Rückerstattung. | The invoice was paid on 5 May. I request a refund. |
+| `{companion}` | [1] Höflich und klar. | Polite and clear. |
+| `{companion}` | [2] Klar und kurz. | Clear and short. |
 | You | Die Rechnung wurde am 5. Mai bezahlt. Ich bitte um Umtausch oder Rückerstattung. | The invoice was paid on 5 May. I request an exchange or a refund. |
 | `{companion}` | Gut. Und die Frist? | Good. And the deadline? |
 | You | Bitte antworten Sie bis zum 20. Mai. Mit freundlichen Grüßen, `{name}` | Please reply by 20 May. With kind regards, `{name}` |
@@ -126,7 +130,7 @@ bitte antworten Sie bis zum 20. Mai · `{city}` · `{name}` · `{companion}`
 die Rückerstattung, -en · die Frist, -en · der Knopf, ¨-e · der Mantel, ¨- · die Antwort, -en ·
 die Größe, -n · des Mantels (genitive chunk)
 
-**Adjectives**: falsch · klein · kaputt
+**Adjectives**: falsch · klein · kaputt · höflich
 der Ärmel, -
 
 **Verbs**: bestellen · haben · bitten · bezahlen · antworten · sein (ist ab heard whole) · schreiben (schreib)

@@ -16,8 +16,10 @@ a placeholder (`{city}`, `{name}`, `{companion}`). `tools/check_unit_vocab.py` f
 | `{companion}` | Heute kochen wir zusammen. Zuerst schneiden wir die Zwiebeln klein. | Today we cook together. First we cut the onions small. |
 | You | Schneide? Ich schneide langsam. So? | Cut? I cut slowly. Like this? |
 | `{companion}` | Genau so. Jetzt die Tomaten dazu und noch etwas Salz. | Exactly like that. Now the tomatoes in, and a little more salt. |
-| You | Und jetzt? | And now? |
-| `{companion}` | Zehn Minuten kochen. Dann fertig. | Cook ten minutes. Then done. |
+| CHOICE A | Und jetzt? Die Tomaten dazu? | And now? The tomatoes in? |
+| CHOICE B | Und jetzt? Noch etwas Salz dazu? | And now? A little more salt in? |
+| `{companion}` | [1] Ja, die Tomaten dazu. Zehn Minuten kochen. | Yes, the tomatoes in. Cook ten minutes. |
+| `{companion}` | [2] Ja, noch etwas Salz. Zehn Minuten kochen. | Yes, a little more salt. Cook ten minutes. |
 | You | Mmm. Das schmeckt gut! Fertig? | Mmm. That tastes good! Done? |
 | `{companion}` | Fertig! Setz dich hin, wir essen. | Done! Sit down, let’s eat. |
 | `{companion}` | Jetzt die Kartoffeln und die Möhren dazu. | Now the potatoes and carrots in. |
