@@ -198,6 +198,30 @@ fun VoiceScreen(
                         fontWeight = FontWeight.Bold,
                     )
                 }
+                Spacer(Modifier.height(8.dp))
+                Box(
+                    modifier = Modifier
+                        .heightIn(min = 44.dp)
+                        .clip(RoundedCornerShape(999.dp))
+                        .background(t.card)
+                        .border(1.dp, t.rule, RoundedCornerShape(999.dp))
+                        .clickable {
+                            val intent = Intent("android.speech.tts.engine.INSTALL_TTS_DATA")
+                            runCatching { setupContext.startActivity(intent) }.onFailure {
+                                runCatching {
+                                    setupContext.startActivity(Intent("android.settings.TTS_SETTINGS"))
+                                }
+                            }
+                        }
+                        .padding(horizontal = 18.dp, vertical = 10.dp),
+                ) {
+                    Text(
+                        text = "Install voice data",
+                        color = t.ink,
+                        fontSize = 13.sp,
+                        fontWeight = FontWeight.Bold,
+                    )
+                }
             }
             Spacer(Modifier.height(8.dp))
         }
