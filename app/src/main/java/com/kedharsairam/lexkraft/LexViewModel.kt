@@ -9,6 +9,8 @@ import androidx.lifecycle.viewModelScope
 import com.kedharsairam.lexkraft.audio.Speaker
 import com.kedharsairam.lexkraft.core.content.CourseDoc
 import com.kedharsairam.lexkraft.core.content.CourseRepository
+import com.kedharsairam.lexkraft.core.creator.CreatorProfile
+import com.kedharsairam.lexkraft.core.creator.CreatorStore
 import com.kedharsairam.lexkraft.core.content.formsInFinishedUnits
 import com.kedharsairam.lexkraft.core.coverage.CoverageRepository
 import com.kedharsairam.lexkraft.core.coverage.MeterReport
@@ -38,6 +40,13 @@ class LexViewModel(application: Application) : AndroidViewModel(application) {
     private val paletteStore = PaletteStore(appContext)
     private val languageStore = LanguageStore(appContext)
     private val voiceStore = VoiceStore(appContext)
+    private val creatorStore = CreatorStore(appContext)
+
+    /** Story identity; null until the learner finishes character setup. */
+    var creatorProfile by mutableStateOf(creatorStore.load())
+        private set
+
+    val creatorDone: Boolean get() = creatorProfile != null
 
     var paletteId by mutableStateOf(paletteStore.load())
         private set
@@ -71,6 +80,14 @@ class LexViewModel(application: Application) : AndroidViewModel(application) {
         done = progressStore.loadDone()
     }
 
+    fun saveCreator(profile: CreatorProfile) {
+        creatorStore.save(profile)
+        creatorProfile = profile
+        val fileName = loadedFile ?: loadingFor ?: return
+        loadedFile = null
+        loadCourse(fileName)
+    }
+
     fun dismissLanguageHint() {
         languageStore.markLanguageHintSeen()
         languageHintSeen = true
@@ -93,7 +110,9 @@ class LexViewModel(application: Application) : AndroidViewModel(application) {
         viewModelScope.launch {
             val result = runCatching {
                 withContext(Dispatchers.IO) {
-                    CourseRepository.load(appContext.assets, fileName)
+                    // Defaults guarantee placeholders never reach the screen,
+                    // even if setup was skipped before saving a profile.
+                    CourseRepository.load(appContext.assets, fileName, creatorProfile ?: CreatorProfile())
                 }
             }
             loadedCourse = result

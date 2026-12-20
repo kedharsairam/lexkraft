@@ -16,21 +16,23 @@ class CourseModelTest {
     private val json = Json { ignoreUnknownKeys = true }
 
     @Test
-    fun `bundled German course decodes with 24 units of 8 leaves`() {
+    fun `bundled German course decodes with 48 episodes of variable leaves`() {
         val doc = json.decodeFromString(
             CourseDoc.serializer(),
             File("src/main/assets/course/german.json").readText(),
         )
         assertEquals("German", doc.language)
         assertTrue(doc.locale.startsWith("de"))
-        assertEquals(24, doc.units.size)
+        assertEquals(48, doc.units.size)
         for (unit in doc.units) {
-            assertEquals("unit ${unit.id}", 8, unit.leaves.size)
-            assertEquals((1..8).toList(), unit.leaves.map { it.index })
+            assertTrue("unit ${unit.id} leaves", unit.leaves.size in 5..10)
+            assertEquals((1..unit.leaves.size).toList(), unit.leaves.map { it.index })
             assertEquals(60, unit.totalUnits)
             assertTrue("unit ${unit.id} has vocabulary", unit.vocabulary.isNotEmpty())
         }
-        assertEquals((1..24).toList(), doc.units.map { it.number })
+        assertEquals((1..48).toList(), doc.units.map { it.number })
+        assertEquals("Ankunft", doc.units.first().title)
+        assertEquals("A1", doc.units.first().station)
     }
 
     @Test
@@ -49,9 +51,9 @@ class CourseModelTest {
                 if (block.dialog) dialogs++
             }
         }
-        // Unit 1 alone carries drill/dialog tables; an all-default parse
+        // The pilot episodes carry scene/drill tables; an all-default parse
         // would mean the flags stopped surviving the builder.
-        assertTrue("tables=$tables", tables > 100)
+        assertTrue("tables=$tables", tables > 10)
         assertTrue("masked=$masked", masked > 0)
         assertTrue("dialogs=$dialogs", dialogs > 0)
     }

@@ -4,6 +4,7 @@ import android.content.Context
 import android.os.Handler
 import android.os.Looper
 import android.speech.tts.TextToSpeech
+import android.speech.tts.UtteranceProgressListener
 import android.speech.tts.Voice
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
@@ -39,6 +40,11 @@ class Speaker(
 
     var selectedVoiceName by mutableStateOf(initialVoiceName)
         private set
+
+    /** Reports (utteranceId, started) on the main thread; one owner at a time. */
+    var utteranceListener: ((String, Boolean) -> Unit)? = null
+
+    private var utteranceSeq = 0
 
     private var tts: TextToSpeech? = null
     private val pending = ArrayDeque<Pair<String, Boolean>>()
@@ -88,6 +94,25 @@ class Speaker(
             val defName = engine.defaultVoice?.name
             selectedVoiceName = voices.firstOrNull { it.name == defName }?.name ?: voices.first().name
         }
+        engine.setOnUtteranceProgressListener(object : UtteranceProgressListener() {
+            override fun onStart(utteranceId: String?) {
+                utteranceId ?: return
+                mainHandler.post { utteranceListener?.invoke(utteranceId, true) }
+            }
+            override fun onDone(utteranceId: String?) {
+                utteranceId ?: return
+                mainHandler.post { utteranceListener?.invoke(utteranceId, false) }
+            }
+            @Deprecated("Deprecated in API level 21")
+            override fun onError(utteranceId: String?) {
+                utteranceId ?: return
+                mainHandler.post { utteranceListener?.invoke(utteranceId, false) }
+            }
+            override fun onError(utteranceId: String?, errorCode: Int) {
+                utteranceId ?: return
+                mainHandler.post { utteranceListener?.invoke(utteranceId, false) }
+            }
+        })
         status = Status.Ready
         while (pending.isNotEmpty()) {
             val (text, queue) = pending.removeFirst()
@@ -106,14 +131,15 @@ class Speaker(
         selectedVoiceName = voice.name
     }
 
-    fun speak(text: String, queue: Boolean = false) {
+    fun speak(text: String, queue: Boolean = false, utteranceId: String? = null) {
         val engine = tts ?: return
+        val id = utteranceId ?: "lexkraft-${utteranceSeq++}"
         when (status) {
             Status.Ready -> engine.speak(
                 cleanSpeech(text),
                 if (queue) TextToSpeech.QUEUE_ADD else TextToSpeech.QUEUE_FLUSH,
                 null,
-                "lexkraft",
+                id,
             )
             Status.Initialising -> pending.addLast(text to queue)
             Status.Unavailable -> Unit

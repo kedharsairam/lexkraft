@@ -71,6 +71,13 @@ import com.kedharsairam.lexkraft.ui.theme.LocalInstrument
 import com.kedharsairam.lexkraft.ui.theme.LocalReducedMotion
 import com.kedharsairam.lexkraft.ui.theme.LexKraftTheme
 import com.kedharsairam.lexkraft.ui.WarningTriangleIcon
+import com.kedharsairam.lexkraft.ui.BottomTabBar
+import com.kedharsairam.lexkraft.ui.HeritageScreen
+import com.kedharsairam.lexkraft.ui.TranslatorScreen
+import com.kedharsairam.lexkraft.ui.TravelScreen
+import com.kedharsairam.lexkraft.ui.CreatorScreen
+import com.kedharsairam.lexkraft.ui.PhrasesScreen
+import com.kedharsairam.lexkraft.ui.ReviewScreen
 import com.kedharsairam.lexkraft.ui.FirstRunScreen
 
 class MainActivity : ComponentActivity() {
@@ -95,7 +102,10 @@ class MainActivity : ComponentActivity() {
                 var nav by rememberSaveable(saver = NavStateSaver) { mutableStateOf(NavState()) }
                 if (vm.languageId == null && nav.settingsSection == null) {
                     FirstRunScreen(
-                        onPick = { entry -> vm.pickLanguage(entry.id) },
+                        onPick = { entry ->
+                            vm.pickLanguage(entry.id)
+                            if (!vm.creatorDone) nav = nav.openCreator()
+                        },
                         onOpenSettings = { nav = nav.openSettings("root") },
                     )
                     return@LexKraftTheme
@@ -169,6 +179,15 @@ class MainActivity : ComponentActivity() {
                         label = "screen",
                     ) { destState ->
                         when (destState) {
+                            Dest.Review -> ReviewScreen(course = course, done = done, speaker = speaker)
+                            Dest.Phrases -> PhrasesScreen(course = course, done = done, speaker = speaker)
+                            Dest.Creator -> CreatorScreen(
+                                initial = vm.creatorProfile,
+                                onDone = { profile ->
+                                    vm.saveCreator(profile)
+                                    nav = nav.closeCreator()
+                                },
+                            )
                             is Dest.SettingsDest -> when (destState.section) {
                                 "language" -> LanguagesScreen(
                                     course = course,
@@ -180,6 +199,9 @@ class MainActivity : ComponentActivity() {
                                 )
                                 "privacy" -> PrivacyScreen(onBack = { nav = nav.openSettings("root") }, onGear = { nav = nav.openSettings("root") })
                                 "licences" -> LicencesScreen(onBack = { nav = nav.openSettings("root") }, onGear = { nav = nav.openSettings("root") })
+                                "translator" -> TranslatorScreen(course = course, speaker = speaker, onBack = { nav = nav.openSettings("root") })
+                                "heritage" -> HeritageScreen(speaker = speaker, onBack = { nav = nav.openSettings("root") })
+                                "travel" -> TravelScreen(speaker = speaker, onBack = { nav = nav.openSettings("root") })
                                 "voice" -> VoiceScreen(
                                     speaker = speaker,
                                     locale = course.locale,
@@ -199,6 +221,9 @@ class MainActivity : ComponentActivity() {
                                     onOpenPrivacy = { nav = nav.openSettings("privacy") },
                                     onOpenLicences = { nav = nav.openSettings("licences") },
                                     onResetProgress = { vm.resetProgress() },
+                                    onOpenTranslator = { nav = nav.openSettings("translator") },
+                                    onOpenHeritage = { nav = nav.openSettings("heritage") },
+                                    onOpenTravel = { nav = nav.openSettings("travel") },
                                 )
                             }
                             Dest.Meter -> report?.let { MeterScreen(report = it, onBack = { nav = nav.closeMeter() }, onGear = { nav = nav.openSettings("root") }) }
@@ -231,6 +256,24 @@ class MainActivity : ComponentActivity() {
                                     speaker = speaker,
                                 )
                             }
+                        }
+                    }
+                    if (dest == Dest.Home || dest == Dest.Review || dest == Dest.Phrases) {
+                        androidx.compose.foundation.layout.Box(
+                            modifier = Modifier.fillMaxSize(),
+                            contentAlignment = androidx.compose.ui.Alignment.BottomCenter,
+                        ) {
+                            BottomTabBar(
+                                selected = when (dest) {
+                                    Dest.Review -> "review"
+                                    Dest.Phrases -> "phrases"
+                                    else -> "home"
+                                },
+                                onHome = { nav = nav.goHomeTab() },
+                                onReview = { nav = nav.openReview() },
+                                onPhrases = { nav = nav.openPhrases() },
+                                onSettings = { nav = nav.openSettings("root") },
+                            )
                         }
                     }
                 }

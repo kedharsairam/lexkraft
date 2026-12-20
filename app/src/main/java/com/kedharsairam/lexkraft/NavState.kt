@@ -18,10 +18,16 @@ sealed interface Dest {
     data class UnitDest(val index: Int) : Dest
     data object Meter : Dest
     data class SettingsDest(val section: String) : Dest
+    data object Creator : Dest
+    data object Review : Dest
+    data object Phrases : Dest
 }
 
 /** Stack depth for slide-direction: pushes move forward, pops back. */
 fun Dest.depth(): Int = when (this) {
+    Dest.Creator -> 0
+    Dest.Review -> 0
+    Dest.Phrases -> 0
     is Dest.UnitDest -> 1
     Dest.Meter -> 1
     is Dest.SettingsDest -> if (section == "root") 0 else 1
@@ -35,9 +41,15 @@ data class NavState(
     val settingsSection: String? = null,
     val showProgress: Boolean = false,
     val openUnit: Int = -1,
+    val showCreator: Boolean = false,
+    val showReview: Boolean = false,
+    val showPhrases: Boolean = false,
 ) {
     fun dest(unitCount: Int, hasReport: Boolean): Dest = when {
+        showCreator -> Dest.Creator
         settingsSection != null -> Dest.SettingsDest(settingsSection)
+        showReview -> Dest.Review
+        showPhrases -> Dest.Phrases
         showProgress && hasReport -> Dest.Meter
         openUnit in 0 until unitCount -> Dest.UnitDest(openUnit)
         else -> Dest.Home
@@ -49,6 +61,9 @@ data class NavState(
      * (the activity's BackHandler is disabled there and back exits).
      */
     fun onBack(unitCount: Int, hasReport: Boolean): NavState = when (val d = dest(unitCount, hasReport)) {
+        Dest.Creator -> copy(showCreator = false)
+        Dest.Review -> copy(showReview = false)
+        Dest.Phrases -> copy(showPhrases = false)
         is Dest.SettingsDest -> copy(settingsSection = if (d.section == "root") null else "root")
         Dest.Meter -> copy(showProgress = false)
         is Dest.UnitDest -> copy(openUnit = -1)
@@ -64,16 +79,29 @@ data class NavState(
     fun openUnitAt(index: Int): NavState = copy(openUnit = index)
 
     fun closeUnit(): NavState = copy(openUnit = -1)
+
+    fun openCreator(): NavState = copy(showCreator = true)
+
+    fun closeCreator(): NavState = copy(showCreator = false)
+
+    fun openReview(): NavState = copy(showReview = true, showPhrases = false)
+
+    fun openPhrases(): NavState = copy(showPhrases = true, showReview = false)
+
+    fun goHomeTab(): NavState = copy(showReview = false, showPhrases = false)
 }
 
 /** Saveable-state encoding (process-death safe); section null <-> "" sentinel. */
 internal fun NavState.encode(): List<Any> =
-    listOf(settingsSection ?: "", showProgress, openUnit)
+    listOf(settingsSection ?: "", showProgress, openUnit, showCreator, showReview, showPhrases)
 
 internal fun decodeNavState(saved: List<Any>): NavState = NavState(
     settingsSection = (saved[0] as String).ifEmpty { null },
     showProgress = saved[1] as Boolean,
     openUnit = saved[2] as Int,
+    showCreator = saved.getOrNull(3) as? Boolean ?: false,
+    showReview = saved.getOrNull(4) as? Boolean ?: false,
+    showPhrases = saved.getOrNull(5) as? Boolean ?: false,
 )
 
 val NavStateSaver: Saver<MutableState<NavState>, List<Any>> = Saver(

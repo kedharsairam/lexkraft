@@ -64,7 +64,13 @@ class MainActivityUiTest {
         }
         if (textExists("Choose your", substring = true)) {
             composeRule.onNodeWithText("Deutsch").performClick()
-            waitForText("Your trail continues.")
+            composeRule.waitUntil(timeoutMillis = 15_000) {
+                textExists("Your trail continues.") || textExists("Begin the story")
+            }
+            if (textExists("Begin the story")) {
+                composeRule.onNodeWithText("Begin the story").performScrollTo().performClick()
+                waitForText("Your trail continues.")
+            }
         }
         composeRule.onNodeWithText("Your trail continues.").assertIsDisplayed()
         // One-time hint card: dismiss it so later steps start clean.
@@ -79,7 +85,7 @@ class MainActivityUiTest {
             if (textExists("Your trail continues.")) return
             // At the gate a back press would finish the activity (no
             // BackHandler is registered there), pick a language instead.
-            if (textExists("Choose your", substring = true)) {
+            if (textExists("Choose your", substring = true) || textExists("Begin the story")) {
                 ensureOnUnits()
                 return
             }
@@ -96,7 +102,7 @@ class MainActivityUiTest {
     @Test
     fun a02_markingLeafDone_showsOnUnits() {
         goHome()
-        composeRule.onNodeWithText("Sich vorstellen").performScrollTo().performClick()
+        composeRule.onNodeWithText("Ankunft").performScrollTo().performClick()
         // Fresh runs show "Done · next leaf"; re-runs (already done) "Next leaf".
         composeRule.waitUntil(timeoutMillis = 15_000) {
             textExists("Done · next leaf") || textExists("Next leaf")
@@ -181,7 +187,7 @@ class MainActivityUiTest {
         pressBack()
         waitForText("Your trail continues.")
         // a02 marked leaf 1 in this same run; after reset it must read 0/8.
-        composeRule.onNodeWithText("Sich vorstellen").assertIsDisplayed()
+        composeRule.onNodeWithText("Ankunft").assertIsDisplayed()
         composeRule.waitUntil(timeoutMillis = 15_000) {
             composeRule.onAllNodesWithText("1/8", substring = true)
                 .fetchSemanticsNodes().isEmpty() &&
@@ -275,15 +281,24 @@ class MainActivityUiTest {
 
     @Test
     fun a11_recreate_restoresOpenUnitState() {
+        // a10 leaves the device landscape-locked; pin portrait so the
+        // Continue pill sits clear of the bottom bar for the tap.
+        composeRule.activityRule.scenario.onActivity {
+            it.requestedOrientation = ActivityInfo.SCREEN_ORIENTATION_PORTRAIT
+        }
+        composeRule.waitForIdle()
         goHome()
-        composeRule.onNodeWithText("Sich vorstellen").performScrollTo().performClick()
-        waitForText("Leaf 1", substring = true)
+        // Episode 2: untouched by a02's leaf-marking, so it always opens on Leaf 1.
+        composeRule.onNodeWithText("Continue", substring = true).performScrollTo().performClick()
+        composeRule.waitForIdle()
+        // Any leaf proves the unit opened; the exact leaf depends on prior marks.
+        waitForText("Leaf", substring = true)
         // Activity recreation (what process death + restore looks like to
         // saved state): the open unit must come back, not the trail.
         composeRule.activityRule.scenario.recreate()
         composeRule.waitForIdle()
-        waitForText("Leaf 1", substring = true)
-        composeRule.onNodeWithText("Leaf 1", substring = true).assertIsDisplayed()
+        waitForText("Leaf", substring = true)
+        composeRule.onNodeWithText("Leaf", substring = true).assertIsDisplayed()
         pressBack()
         waitForText("Your trail continues.")
     }

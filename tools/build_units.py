@@ -171,14 +171,14 @@ def mark_blocks(blocks, label):
     for b in blocks:
         b = dict(b)
         if b["type"] == "table":
-            if label == "Drill":
+            if label in ("Drill", "Respond"):
                 b["maskLast"] = True
-            if label == "Sound":
+            if label in ("Sound", "Shadow"):
                 b["speakFirst"] = True
-            if label == "Text":
+            if label in ("Text", "Scene", "Read"):
                 b["dialog"] = True
         elif b["type"] == "quote":
-            if label in ("Drill", "Write"):
+            if label in ("Drill", "Write", "Respond", "Live"):
                 b["reveal"] = True
             if label == "Listen":
                 b["transcript"] = True
@@ -305,7 +305,7 @@ def parse_unit(path):
                 raise ConvertError(f"{where}: two Vocabulary sections")
             vocabulary = parse_blocks(body, f"{where} vocabulary")
             continue
-        if low.startswith("what this unit does not do"):
+        if low.startswith("what this unit does not do") or low.startswith("what this episode does not do"):
             if limits is not None:
                 raise ConvertError(f"{where}: two limits sections")
             limits = parse_blocks(body, f"{where} limits")
@@ -313,11 +313,11 @@ def parse_unit(path):
 
         raise ConvertError(f"{where}: unrecognised section heading {heading!r}")
 
-    if len(leaves) != 8:
-        raise ConvertError(f"{where}: {len(leaves)} leaves, expected 8")
+    if not 5 <= len(leaves) <= 10:
+        raise ConvertError(f"{where}: {len(leaves)} leaves, expected 5..10 activities")
     for i, leaf in enumerate(leaves, start=1):
         if leaf["index"] != i:
-            raise ConvertError(f"{where}: leaves not numbered 1..8 in order (leaf {leaf['index']})")
+            raise ConvertError(f"{where}: leaves not numbered 1..N in order (leaf {leaf['index']})")
     if vocabulary is None:
         raise ConvertError(f"{where}: no Vocabulary section")
     if limits is None:

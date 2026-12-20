@@ -39,7 +39,7 @@ NAMES = {
 SKIP_HEADERS = ("english", "ipa", "meaning", "where the sound", "notation", "means",
                 "spoken", "written", "ending", "why",
                 "negating", "word", "when",
-                "what the spelling")
+                "what the spelling", "who")
 
 ENGLISH_RESIDUE = {
     "a", "an", "and", "answer", "as", "at", "back", "book", "by", "clearing", "copy",
@@ -188,6 +188,9 @@ def german_strings(path: Path) -> list[str]:
     for table in read_tables(text):
         header = [c.lower() for c in table[0]]
         keep = [i for i, h in enumerate(header) if not any(k in h for k in SKIP_HEADERS)]
+        # Dialogue tables: an empty first header marks speaker labels, not German content.
+        if header and header[0] == "":
+            keep = [i for i in keep if i != 0]
         if not keep:
             keep = list(range(len(header))) if len(header) < 3 else [0]
         for row in table[1:]:

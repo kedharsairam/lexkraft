@@ -1,265 +1,145 @@
-# German · Unit 21 · Vergleich und Meinung
+# German · Unit 21 · Die Jahreszeiten
 
-**Station A2 · Unit 21 of 60 (+ German plates) · target time 45-50 minutes · 10 new entries**
+**Station B1 · Unit 21 of 60 (+ German plates) · target time 20-25 minutes · Daily Life, Episode 21**
 
-Provenance: every grammar claim below is sourced in `research/31-german-unit21-sources.md`. The
-comparison patterns (`als` after a comparative, `so ... wie` for equality) and the causal `denn` are
-**open** (en.wiktionary entries for als, so, denn); the opinion verbs and nouns are **open**
-(en.wiktionary entries for meinen, glauben, denken, Meinung, Ansicht, nett); the `ä` sounds are
-**open** (en.wikipedia *German orthography*). The closing Use text is course-authored in survey
-register; its coverage is measured (see Leaf 8).
+Provenance: original story episode. Every German word below is in Units 1-21, is a person's name, or is
+a placeholder (`{city}`, `{name}`, `{companion}`). `tools/check_unit_vocab.py` fails the build otherwise.
 
-**Authoring rule, unchanged:** every German word that appears here is either in this unit's list, in the
-lists of units 1-20, or a person's name. The checker in `tools/check_unit_vocab.py` fails the build
-otherwise. Leaf 8's two underlined words are new and are listed in this unit's vocabulary.
+**Authoring rule:** weather small talk with stance words. Seasons carry opinions naturally.
 
 ---
 
-## Leaf 1 · Sound: `ä` is [ɛː] long, [ɛ] short
-
-| Word | IPA | Meaning | What the spelling is telling you |
-|---|---|---|---|
-| **spät** | [ʃpɛːt] | late (unit 6) | `ä` is [ɛː] |
-| **die Männer** | [ˈmɛnɐ] | the men (plural of `der Mann`, unit 1) | `ä` is [ɛ] |
-
-**The rule:** en.wikipedia's article on German orthography lists `ä` with the long vowel [ɛː] and the
-short [ɛ], the same long/short pairing as `ö` in unit 17 and `ü` in unit 16. `spät` carries the long
-one in an open syllable; `Männer` the short one before the doubled `nn` (unit 3's rule).
-
-**With the plural:** `der Mann` → `die Männer` shows umlaut + `-er` together (unit 1's plural), the
-spelling twin of unit 16's `Buch` → `Bücher`.
-
----
-
-## Leaf 2 · Text: Was meinst du?
-
-Listen once with the text covered.
+## Leaf 1 · Scene: stairwell sunshine
 
 | | German | English |
 |---|---|---|
-| A | Was meinst du? Ist Berlin größer als München? | What do you think? Is Berlin bigger than Munich? |
-| B | Ich denke, dass München größer ist. | I think that Munich is bigger. |
-| A | Und Köln? Ist Köln so schön wie Berlin? | And Cologne? Is Cologne as beautiful as Berlin? |
-| B | Ich glaube, dass Köln nett ist. | I believe that Cologne is nice. |
-| A | Gut. Ich bleibe in Berlin, denn Berlin ist schön. | Good. I will stay in Berlin, for Berlin is beautiful. |
-
-**Formal version.** Opinions with `Sie`:
-
-| | German |
-|---|---|
-| A | Was meinen Sie? Ist München so groß wie Berlin? |
-| B | Ich denke, dass München größer ist. |
-| A | Glauben Sie, dass Köln nett ist? |
-| B | Ja, ich glaube, dass Köln nett ist. |
-
-Look at the three joins: `größer als Berlin` (als after the comparative, unit 9), `so schön wie Berlin`
-(equality with `wie`), and `..., denn Berlin ist schön`, after `denn` the verb stays in position 2,
-unlike `weil` in unit 18.
+| Neighbour | Schönes Wetter heute, oder? Endlich Sonne! | Lovely weather today, isn’t it? Sunshine at last! |
+| You | Ja, zum Glück! Im Winter ist es hier oft grau. | Yes, thankfully! In winter it’s often grey here. |
+| Neighbour | Aber im Sommer ist die Stadt am schönsten. Hoffentlich bleibt es so. | But in summer the city is at its loveliest. Hopefully it stays like this. |
+| You | Hoffentlich! Am Samstag gehen wir in den Park. | Hopefully! On Saturday we’ll go to the park. |
+| `{companion}` | Im Januar ist es sehr kalt. Hast du einen Schal? | In January it is very cold. Do you have a scarf? |
+| You | Ja, einen Schal und eine Mütze. Und eine warme Jacke. | Yes, a scarf and a hat. And a warm jacket. |
+| `{companion}` | Im März kommt der Frühling. Dann wird es heller. | In March spring comes. Then it grows brighter. |
+| `{companion}` | Im April ist es mild, im Oktober kühl. | In April it is mild, in October cool. |
+| You | Der April ist schön, der November ist dunkel. | April is lovely, November is dark. |
+| `{companion}`, joining | Ich komme gern mit. Vielleicht grillen wir auch. | I’ll gladly come too. Maybe we’ll barbecue as well. |
 
 ---
 
-## Leaf 3 · Notice: six constructions
+## Leaf 2 · Shadow: season lines
 
-**1. `als` after a comparative (revision of unit 9)**
-
-The dictionary's comparative use of `als` is glossed "(used with a comparison or as an exception)
-than", with its example "Zwei ist größer als eins". The `denn` entry's usage note confirms the
-standard: "The normal conjunction after a comparative is als".
-
-| German | English |
+| Line | English |
 |---|---|
-| Berlin ist größer als Köln. | Berlin is bigger than Cologne. |
-| München ist größer als Berlin. | Munich is bigger than Berlin. |
-| Das Handy ist kleiner als das Telefon. | The mobile phone is smaller than the telephone. |
-
-**2. `so` + adjective + `wie`: equality**
-
-The dictionary's gloss for adverbial `so` includes the frame "(followed by an adjective or adverb plus
-wie in a statement of equality)". de.wikipedia's *Komparation* example shows it in the wild: "nicht so
-alt wie eine alte Dame".
-
-| German | English |
-|---|---|
-| Köln ist so schön wie Berlin. | Cologne is as beautiful as Berlin. |
-| München ist so groß wie Berlin. | Munich is as big as Berlin. |
-| Anna ist so nett wie Lena. | Anna is as nice as Lena. |
-
-**3. `denn`, "for / because" with the verb in position 2**
-
-The dictionary lists `denn` as a conjunction "for; because; since", and its example shows the order:
-after `denn` the clause runs like a main clause (subject, then verb). It attaches to unit 12's joining
-words (`und`, `aber`, `oder`) as the causal one:
-
-| German | English |
-|---|---|
-| Ich bleibe zu Hause, denn ich bin krank. | I stay at home, for I am ill. |
-| Wir gehen nicht, denn es regnet. | We are not going, for it is raining. |
-| Sie ruft an, denn sie hat den Termin verschoben. | She calls, for she postponed the appointment. |
-
-**4. `denn` vs `weil`: the order contrast (revision of unit 18)**
-
-| German | English |
-|---|---|
-| ..., weil ich krank bin. | weil (unit 18): the verb goes last |
-| ..., denn ich bin krank. | denn (this unit): the verb stays second |
-
-Both give a reason; only the verb position differs, exactly as unit 18's rule predicts for a
-subordinating conjunction (`weil`) versus a coordinating one (`denn`, like `und`/`aber`).
-
-**5. Opinion verbs: `meinen`, `denken`, `glauben` + dass-clause**
-
-The dictionary: `meinen` "to opine, to think; to believe; to suppose" (synonyms: denken, glauben);
-`glauben` "to believe something (to consider true)"; `denken` "to think". With unit 18's `dass`:
-
-| German | English |
-|---|---|
-| Ich meine, dass Berlin schön ist. | I think Berlin is beautiful. |
-| Anna denkt, dass München größer ist. | Anna thinks that Munich is bigger. |
-| Tom glaubt, dass Köln nett ist. | Tom believes that Cologne is nice. |
-| Glauben Sie, dass der Termin morgen ist? | Do you believe the appointment is tomorrow? |
-
-**6. `Meinung`, `Ansicht`, `nett`**
-
-`die Meinung` is "opinion" (its entry's example: "Sie ist der Meinung, dass ...", she is of the opinion
-that ...); `die Ansicht` is listed there as its synonym. `nett` is the adjective "nice, sweet":
-
-| German | English |
-|---|---|
-| Das ist meine Meinung. | That is my opinion. |
-| Die Meinung ist gut. | The opinion is good. |
-| Anna ist nett. | Anna is nice. |
-| Köln ist so nett wie Berlin. | Cologne is as nice as Berlin. |
-
-**Also in this unit, listed not taught:** the superlative (`am größten`, unit 9's listing) · `als` in
-time clauses ("when", unit 15's listing) · comparative `denn` (archaic/dialectal "than", per the
-entry's note) · `meinen` in its "to mean/say" sense · `denken` with `an` + accusative ("think about").
+| Schönes Wetter heute! | Lovely weather today! |
+| Im Winter ist es grau. | In winter it is grey. |
+| Im Sommer ist die Stadt am schönsten. | In summer the city is at its loveliest. |
+| Hoffentlich bleibt es so. | Hopefully it stays like this. |
+| Am Samstag gehen wir in den Park. | On Saturday we’ll go to the park. |
+| Vielleicht grillen wir auch. | Maybe we’ll barbecue too. |
 
 ---
 
-## Leaf 4 · Drill: four ways to move a sentence
-
-**4.1 Substitution.** Replace the comparison.
-`Berlin ist größer als Köln.` → als München · so groß wie München · so schön wie München
-> Berlin ist größer als München. · Berlin ist so groß wie München. · Berlin ist so schön wie München.
-
-`Ich denke, dass München größer ist.` → Berlin · Köln
-> Ich denke, dass Berlin größer ist. · Ich denke, dass Köln größer ist.
-
-**4.2 Variation.** `weil` (verb last) → `denn` (verb second) and back.
-
-| Given | Answer |
-|---|---|
-| Ich bleibe zu Hause, weil ich krank bin. | Ich bleibe zu Hause, denn ich bin krank. |
-| Wir gehen nicht, denn es regnet. | Wir gehen nicht, weil es regnet. |
-| Sie ruft an, weil sie den Termin verschoben hat. | Sie ruft an, denn sie hat den Termin verschoben. |
-
-**4.3 Response.** You hear the question; answer for yourself.
+## Leaf 3 · Respond: neighbour talk
 
 | Heard | Model answer |
 |---|---|
-| Was meinst du? Ist Berlin größer als München? | Ich denke, dass München größer ist. |
-| Ist Köln so schön wie Berlin? | Ich glaube, dass Köln so schön ist wie Berlin. |
-| Bleibst du zu Hause? | Ja, denn ich bin krank. |
-| Glauben Sie, dass der Termin morgen ist? | Ja, ich glaube, dass der Termin morgen ist. |
-| Ist München so groß wie Berlin? | Ja, München ist so groß wie Berlin. |
+| Schönes Wetter heute, oder? | Ja, zum Glück! Endlich Sonne! |
+| Im Winter ist es grau. | Stimmt. Hoffentlich bleibt es so. |
+| Was machst du am Samstag? | Wir gehen in den Park. |
+| Kommst du mit? | Gern, ich komme mit. |
 
-**4.4 Translation.**
+---
 
-| English | German |
+## Leaf 4 · Notice: one pattern only
+
+**Seasons with `im`:** `im Winter / im Sommer / im Frühling / im Herbst`
+
+| German | English |
 |---|---|
-| Munich is bigger than Berlin. | München ist größer als Berlin. |
-| Cologne is as nice as Berlin. | Köln ist so nett wie Berlin. |
-| I stay at home, for I am ill. | Ich bleibe zu Hause, denn ich bin krank. |
-| She thinks that the appointment is tomorrow. | Sie denkt, dass der Termin morgen ist. |
-| Do you believe that Cologne is nice? | Glaubst du, dass Köln nett ist? |
-| That is my opinion. | Das ist meine Meinung. |
-| Anna is as nice as Lena. | Anna ist so nett wie Lena. |
-| We are not going, for it is raining. | Wir gehen nicht, denn es regnet. |
+| Im Winter ist es grau. | In winter it is grey. |
+| Im Sommer ist die Stadt schön. | In summer the city is lovely. |
+| Hoffentlich bleibt es so. | Hopefully it stays like this. |
 
-**4.5 Comparisons aloud.** Say each pair with `als`, then with `so ... wie`.
-`Berlin / München · Köln / Berlin · Handy / Telefon`
-> Berlin ist größer als München. · Berlin ist so groß wie München. · Köln ist größer als Berlin. · Köln ist so groß wie Berlin. · Das Handy ist kleiner als das Telefon. · Das Handy ist so klein wie das Telefon.
+Stance words (<code>zum Glück</code>, <code>hoffentlich</code>, <code>vielleicht</code>) colour every weather sentence.
 
 ---
 
-## Leaf 5 · Speak: eight things to say
+## Leaf 5 · Drill: seasons by ear
 
-1. Say that you think Berlin is beautiful.
-2. Say that Munich is bigger than Berlin.
-3. Say that Cologne is as nice as Berlin.
-4. Say that you stay at home, for you are ill.
-5. Ask a friend what he or she thinks. (Use `Was meinst du?`)
-6. Say that Anna believes the appointment is tomorrow.
-7. Say that Anna is nice.
-8. Say that that is your opinion.
+**5.1** Hear the season, say it back: `Winter` · `Frühling` · `Sommer` · `Herbst`
 
-Model answers after the attempt, never before. No score, no accent judgement.
+**5.2** Weather pairs:
 
----
-
-## Leaf 6 · Write: copy, then give your opinion
-
-**6.1 Copy.** `Ich denke, dass München größer ist.` · `Ich bleibe zu Hause, denn ich bin krank.`
-
-**6.2 Transform.** Rewrite each `weil` sentence with `denn` (verb second).
-`Ich bleibe zu Hause, weil ich krank bin.` · `Wir gehen nicht, weil es regnet.` · `Sie ruft an, weil sie den Termin verschoben hat.`
-> Ich bleibe zu Hause, denn ich bin krank. · Wir gehen nicht, denn es regnet. · Sie ruft an, denn sie hat den Termin verschoben.
-
-**6.3 Compose.** Your opinion in four sentences: a city comparison with `als`, one with `so ... wie`, one
-reason with `denn`, and your opinion verb (`meine`/`denke`/`glaube`) with a `dass`-clause.
+| Given | Answer |
+|---|---|
+| die Sonne | Sonne |
+| der Winter | Winter |
+| der Sommer | Sommer |
+| der Park | Park |
 
 ---
 
-## Leaf 7 · Listen: no transcript
+## Leaf 6 · Read: forecast note
 
-> Hallo! Ich heiße Jonas Klein. Ich denke, dass Berlin schön ist. Anna meint, dass München größer ist als Berlin. Tom glaubt, dass Köln so schön ist wie Berlin. Die Stadt ist nett. Ich bleibe in Berlin, denn die Stadt ist groß. Das ist meine Meinung.
+| | German | English |
+|---|---|---|
+| Neighbour | Schönes Wetter heute, oder? | Lovely weather today, isn’t it? |
+| You | Ja, zum Glück! | Yes, thankfully! |
+| Neighbour | Hoffentlich bleibt es so. | Hopefully it stays like this. |
+| You | Am Samstag gehen wir in den Park. | On Saturday we’ll go to the park. |
 
-1. Was denkt Jonas? → **Dass Berlin schön ist.**
-2. Was meint Anna? → **Dass München größer ist als Berlin.**
-3. Was glaubt Tom? → **Dass Köln so schön ist wie Berlin.**
-4. Bleibt Jonas in Berlin? → **Ja, denn die Stadt ist groß.**
-5. Was ist die Meinung? → **Dass Berlin schön ist.**
-
----
-
-## Leaf 8 · Use: Umfrage in der Stadt
-
-> **Umfrage** in der Stadt
-> **Viele** meinen, dass Berlin schön ist. Anna denkt, dass München größer ist als Berlin. Tom glaubt, dass Köln so schön ist wie Berlin. Anna ist nett. Die Meinung ist gut. Ich denke, dass Berlin groß ist.
-
-**Coverage: 95.0% measured** (38 of 40 words known from units 1-20 and this unit's taught
-vocabulary). Two words were new, **Umfrage**, **viele**, and are in this unit's vocabulary list
-with the sentences they appeared in.
-
-1. Was meinen viele?
-2. Was denkt Anna?
-3. Was glaubt Tom?
-
-Unit closes on 2 of 3 correct. The drills did not decide it.
+> Wetter morgen: sonnig, 22 Grad. Samstag: Regen am Vormittag.
 
 ---
 
-## Vocabulary: 10 new entries
+## Leaf 7 · Write: the season line
 
-**Nouns (3, article + plural)**: die Meinung, -en · die Ansicht, -en · die Umfrage, -en *(reading word from Leaf 8)*
+**Copy:** `Im Sommer ist die Stadt am schönsten.` · `Hoffentlich bleibt es so.`
 
-**Verbs (3)**: meinen *(meine, meinst, meint, meinen, meint, meinen; Perfekt: hat gemeint)* · glauben *(glaube, glaubst, glaubt, glauben, glaubt, glauben; Perfekt: hat geglaubt)* · denken *(denke, denkst, denkt, denken, denkt, denken; Perfekt: hat gedacht)*
+**From memory:** write your favourite season line without looking, then check.
 
-**Adjectives (2)**: nett · viele *(reading word from Leaf 8; plural form of `viel`)*
-
-**Function words (2)**: so · denn
-
-**Reused from units 1-20**: the complete vocabulary of units 1-20, not repeated here.
-
-**Proper names:** Anna Weber, Jonas Klein, Lena Fischer, Tom Berger, Jan, Nina Weber, Max.
+> Hoffentlich bleibt es so.
 
 ---
 
-## What this unit does not do
+## Leaf 8 · Live: Saturday plan
 
-- **No superlative.** `am größten` remains listed from unit 9.
-- **No time-clause `als`.** The "when" sense waits.
-- **No dialectal comparative `denn`.** The entry marks it archaic/dialectal; standard `als` is taught.
-- **No `meinen` = "to mean".** Only the opinion sense is taught.
-- **No claim that the Use text is a quotation.** It is course-authored in survey register; the
-  coverage number is measured (see `research/31-german-unit21-sources.md`).
+{companion} checks the sky at breakfast. Give the plan in one line.
+
+> Schön heute! → **Heute gehen wir in den Park.**
+
+1. Wie ist das Wetter heute? → **Schön, sonnig.**
+2. Was macht ihr am Samstag? → **In den Park gehen.**
+
+Unit closes on 2 of 2. Daily Life continues with hobbies and weekends.
+
+---
+
+## Vocabulary: Episode 21 words and chunks
+
+**Chunks**: schönes Wetter heute · endlich Sonne · zum Glück · im Winter ist es grau ·
+im Sommer ist die Stadt am schönsten · hoffentlich bleibt es so ·
+am Samstag gehen wir in den Park · vielleicht grillen wir auch ·
+`{city}` · `{name}` · `{companion}`
+
+**Adjectives**: warm · mild · kühl · dunkel
+
+**Nouns**: das Wetter, - · die Sonne, -n · der Winter, - · der Sommer, - · der Frühling, - ·
+der Herbst, -e · der Park, -s · der Grad, -e · der Januar, -e · der März, -e · der April, -s · der Oktober, -s · der November, -s ·
+der Schal, -s · die Mütze, -n · die Jacke, -n
+
+**Verbs**: bleiben · gehen · grillen · kommen
+
+**Function words**: heute · oft · aber · auch · vielleicht · endlich · gern
+
+**Reused from Episodes 1-20**: schönes Wetter (Ep 11 family) · im Park (Ep 11) · gern geschehen
+
+**Proper names:** placeholders resolve from your character creator choices.
+
+---
+
+## What this episode does not do
+
+- **No forecast numbers beyond Grad in the note.** Weather talk stays spoken.
+- **No season system beyond im + season.** One frame, well used.
+- **No fluency claim.** One minute of weather talk, sustained.

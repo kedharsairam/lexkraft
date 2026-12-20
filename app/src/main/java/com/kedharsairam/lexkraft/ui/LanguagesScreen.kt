@@ -150,7 +150,22 @@ fun LanguagesScreen(
         Spacer(Modifier.height(20.dp))
         val activeEntry = catalogueEntryForLocale(course.locale) ?: LANGUAGE_CATALOGUE.first()
         val ordered = LANGUAGE_CATALOGUE.sortedBy { it.englishName.lowercase() }
-        ordered.forEachIndexed { index, entry ->
+        val availableEntries = ordered.filter { it.assetFileName != null }
+        val soonEntries = ordered.filter { it.assetFileName == null }
+        val sectioned = buildList {
+            add("Available now" to availableEntries)
+            add("Coming soon" to soonEntries)
+        }
+        sectioned.forEach { (sectionTitle, sectionEntries) ->
+            Text(
+                text = sectionTitle.uppercase(),
+                color = t.inkMuted,
+                fontSize = 12.sp,
+                fontWeight = FontWeight.Bold,
+                letterSpacing = 1.2.sp,
+                modifier = Modifier.padding(bottom = 10.dp),
+            )
+            sectionEntries.forEachIndexed { index, entry ->
             val isActive = entry.id == activeEntry.id
             val selectable = !isActive && entry.assetFileName != null
             val doneCount = if (entry.assetFileName != null) {
@@ -180,7 +195,9 @@ fun LanguagesScreen(
                 },
                 onClick = if (selectable) ({ onSelectLanguage(entry) }) else null,
             )
-            if (index < ordered.lastIndex) Spacer(Modifier.height(10.dp))
+            if (index < sectionEntries.lastIndex) Spacer(Modifier.height(10.dp))
+            }
+            Spacer(Modifier.height(18.dp))
         }
         Spacer(Modifier.height(14.dp))
         Text(
@@ -333,11 +350,22 @@ fun FirstRunScreen(
         )
         Spacer(Modifier.height(18.dp))
         val orderedCatalogue = LANGUAGE_CATALOGUE.sortedBy { it.englishName.lowercase() }
-        // Icon grid: all 20 languages alphabetical, flag + native
-        // name per cell, no status labels. Only shipped courses
-        // are tappable (accent ring + semibold name); the rest
-        // are muted cells.
-        orderedCatalogue.chunked(4).forEachIndexed { rowIndex, chunk ->
+        // Two sections, each alphabetical on its own: shipped courses
+        // first (tappable), the rest are shown as coming soon.
+        val gateSections = listOf(
+            "Available now" to orderedCatalogue.filter { it.assetFileName != null },
+            "Coming soon" to orderedCatalogue.filter { it.assetFileName == null },
+        )
+        gateSections.forEach { (sectionTitle, sectionEntries) ->
+        Text(
+            text = sectionTitle.uppercase(),
+            color = t.inkMuted,
+            fontSize = 12.sp,
+            fontWeight = FontWeight.Bold,
+            letterSpacing = 1.2.sp,
+            modifier = Modifier.padding(bottom = 8.dp),
+        )
+        sectionEntries.chunked(4).forEachIndexed { rowIndex, chunk ->
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(8.dp),
@@ -395,7 +423,9 @@ fun FirstRunScreen(
                 }
                 repeat(4 - chunk.size) { Spacer(Modifier.weight(1f)) }
             }
-            if (rowIndex < orderedCatalogue.chunked(4).lastIndex) Spacer(Modifier.height(4.dp))
+            if (rowIndex < sectionEntries.chunked(4).lastIndex) Spacer(Modifier.height(4.dp))
+        }
+        Spacer(Modifier.height(18.dp))
         }
         Spacer(Modifier.height(14.dp))
         Text(

@@ -1,278 +1,147 @@
-# German · Unit 15 · Im Hotel
+# German · Unit 15 · Morgens in Eile
 
-**Station A2 · Unit 15 of 60 (+ German plates) · target time 45-50 minutes · 13 new entries**
+**Station A1 · Unit 15 of 60 (+ German plates) · target time 20-25 minutes · Daily Life, Episode 15**
 
-Provenance: every grammar claim below is sourced in `research/25-german-unit15-sources.md`. The
-politeness description is **open** (de.wikipedia *Konjunktiv im Deutschen*, section "Höflichkeitsform");
-the formation rule is **open** (de.wikipedia *Deutsche Grammatik*); the `äu` sound is **open**
-(en.wikipedia *German orthography*); each noun's plural, each verb's present forms and past participle,
-and each meaning were read off its **open** en.wiktionary entry.
+Provenance: original story episode. Every German word below is in Units 1-15, is a person's name, or is
+a placeholder (`{city}`, `{name}`, `{companion}`). `tools/check_unit_vocab.py` fails the build otherwise.
 
-**Authoring rule, unchanged:** every German word that appears here is either in this unit's list, in the
-lists of units 1-14, or a person's name. The checker in `tools/check_unit_vocab.py` fails the build
-otherwise.
+**Authoring rule:** spoken past carries the morning. Apology, reason, plan, in that order.
 
 ---
 
-## Leaf 1 · Sound: `äu` and `eu` spell the same sound
-
-| Word | IPA | Meaning | What the spelling is telling you |
-|---|---|---|---|
-| **die Häuser** | [ˈhɔʏzɐ] | the houses (plural of `das Haus`) | `äu` is [ɔʏ] |
-| **heute** | [ˈhɔʏtə] | today | `eu` is [ɔʏ], the same sound |
-
-**The rule:** en.wikipedia's article on German orthography lists `eu` as the diphthong [ɔʏ] and notes
-that the same sound created by umlaut of `au` is spelled `äu`. So `häuser` and `heute` rhyme in their
-first syllable even though the spelling differs.
-
-**A detail worth knowing:** unit 11's `au` [aʊ] is the un-umlauted partner. The plural of `das Haus`
-takes the umlaut and the new spelling together: `Haus` → `Häuser`. Not every plural does this
-(`die Hotels` in unit 8 kept its vowel).
-
----
-
-## Leaf 2 · Text: An der Rezeption
-
-Listen once with the text covered.
+## Leaf 1 · Scene: overslept
 
 | | German | English |
 |---|---|---|
-| G | Guten Abend! Ich hätte gern ein Doppelzimmer. | Good evening! I would like a double room. |
-| R | Gern. Möchten Sie ein Frühstück? | Gladly. Would you like breakfast? |
-| G | Ja, gern. Könnten Sie mir den Schlüssel geben? | Yes, gladly. Could you give me the key? |
-| R | Ja, gern. Hier ist der Schlüssel. | Yes, gladly. Here is the key. |
-| G | Ich würde gern im Hotel übernachten. | I would gladly stay overnight in the hotel. |
-| R | Die Rechnung ist an der Rezeption. | The bill is at reception. |
-
-**Informal version.** Same requests with `du`:
-
-| | German |
-|---|---|
-| A | Ich hätte gern ein Einzelzimmer. |
-| B | Gern. Hier ist der Schlüssel. |
-| A | Könntest du mir helfen? |
-| B | Ja, gern. |
-
-Look at the three polite shapes: `Ich hätte gern ...` (wanting a thing), `Ich würde gern ... übernachten`
-(wanting to do something), and `Könnten Sie ...?` / `Könntest du ...?` (asking the other person). The
-normal indicative (`ich will`, `Kannst du ...?`) would say the same thing more bluntly.
+| You, breathless | Tut mir leid! Ich habe verschlafen. Mein Wecker war aus. | Sorry! I overslept. My alarm was off. |
+| `{companion}` | Kein Problem. Der Zug war heute auch spät. | No problem. The train was late today too. |
+| You | Ich brauche noch fünf Minuten. Dann gehen wir zusammen. | I still need five minutes. Then we’ll go together. |
+| `{companion}` | Gut. Ich warte unten mit dem Kaffee. | Good. I’ll wait downstairs with coffee. |
+| You, at the door | Danke! Jetzt bin ich bereit. | Thanks! Now I’m ready. |
+| `{companion}` | Der Bus fährt um Viertel vor acht. | The bus leaves at quarter to eight. |
+| You | Viertel vor acht? Dann zur Haltestelle. | Quarter to eight? Then to the bus stop. |
+| `{companion}` | Ja, pünktlich sein ist wichtig. | Yes, being on time matters. |
 
 ---
 
-## Leaf 3 · Notice: six constructions
+## Leaf 2 · Shadow: recovery lines
 
-**1. Konjunktiv II as the politeness form**
-
-de.wikipedia *Konjunktiv im Deutschen* has a section "Höflichkeitsform": "Der Konjunktiv II dient
-außerdem als Höflichkeitsform. Sie wird zum einen verwendet, wenn man Bitten an andere Personen
-richtet", and for oneself it names the pattern with `hätte`/`würde` + `gern` in place of `will`. It
-closes: "Die Möglichkeitsform dient hier dazu, den Wunsch oder den Anspruch auf Erfüllung förmlich
-abzumildern", the form softens the wish or the demand.
-
-| Blunt (indicative) | Polite (Konjunktiv II) |
+| Line | English |
 |---|---|
-| Ich will ein Doppelzimmer. | Ich hätte gern ein Doppelzimmer. |
-| Kannst du mir helfen? | Könntest du mir helfen? |
-| Ich will im Hotel übernachten. | Ich würde gern im Hotel übernachten. |
-
-**2. Where the forms come from**
-
-de.wikipedia *Deutsche Grammatik*: "Der Konjunktiv II wird grundsätzlich vom Präteritum Indikativ des
-Verbs abgeleitet ... wobei eine Umlautung ... hinzukommt", derived from the past-tense stem, with an
-umlaut added for strong verbs. This unit teaches the four ready-made polite forms; the past-tense
-system itself waits.
-
-| Verb (known) | ich | du | er/sie/es | wir | ihr | sie/Sie |
-|---|---|---|---|---|---|---|
-| haben | hätte | hättest | hätte | hätten | hättet | hätten |
-| sein | wäre | wärst | wäre | wären | wärt | wären |
-| können | könnte | könntest | könnte | könnten | könntet | könnten |
-| werden | würde | würdest | würde | würden | würdet | würden |
-
-**3. `Ich hätte gern` + accusative noun**
-
-The source's own pattern sentence is "Ich hätte gerne ein Bier" (with `gern` from unit 5). For the
-hotel:
-
-| German | English |
-|---|---|
-| Ich hätte gern ein Doppelzimmer. | I would like a double room. |
-| Wir hätten gern ein Frühstück. | We would like breakfast. |
-| Hätten Sie einen Schlüssel? | Would you have a key? |
-
-**4. `Ich würde gern` + infinitive**
-
-The source's second pattern is "Ich würde gerne ins Kino gehen", `würde` in position 2, `gern` after
-it, infinitive last, exactly the modal bracket of unit 10:
-
-| German | English |
-|---|---|
-| Ich würde gern im Hotel übernachten. | I would gladly stay overnight in the hotel. |
-| Wir würden gern in Köln bleiben. | We would gladly stay in Cologne. |
-| Würden Sie mir helfen? | Would you help me? |
-
-**5. `Könnten Sie ...?`, the polite question**
-
-The source's example of the pattern is "Könnten Sie das für mich erledigen?" instead of the imperative
-or the plain indicative question. With this unit's verbs:
-
-| German | English |
-|---|---|
-| Könnten Sie mir helfen? | Could you help me? |
-| Könntest du mir den Schlüssel geben? | Could you give me the key? |
-| Könnten wir ein Doppelzimmer haben? | Could we have a double room? |
-
-**6. Hotel words in sentences**
-
-| German | English |
-|---|---|
-| Die Reservierung ist für zwei Nächte. | The reservation is for two nights. |
-| Ich habe ein Einzelzimmer reserviert. | I reserved a single room. |
-| Wir checken heute ein. | We are checking in today. |
-| Der Gast bezahlt mit Kreditkarte. | The guest pays by credit card. |
-| Ein Einzelzimmer ist möglich. | A single room is possible. |
-| Die Rechnung ist an der Rezeption. | The bill is at reception. |
-
-`für` takes the accusative. It is the one member of unit 8's accusative group (`durch, für, gegen,
-ohne`) taught here, in its hotel use "for (a duration)", as in the table's first row above.
-
-`reservieren` and `einchecken` are weak verbs (`reserviert`, `checkt ein`); `übernachten` (weak,
-"to stay overnight") takes `haben` in the Perfekt: "Wir haben im Hotel übernachtet."
-
-**Also in this unit, listed not taught:** Konjunktiv II in reported speech · the full Konjunktiv II of
-every verb (only the four polite helpers are taught) · `Konjunktiv II` of weak verbs where it matches
-the past tense · conditional `wenn`-clauses ("if I had money, I could ...") · `wäre` in wishes
-("Wäre das möglich?" is used, counterfactual wishes are not).
+| Tut mir leid! | Sorry! |
+| Ich habe verschlafen. | I overslept. |
+| Mein Wecker war aus. | My alarm was off. |
+| Ich brauche noch fünf Minuten. | I still need five minutes. |
+| Dann gehen wir zusammen. | Then we’ll go together. |
+| Jetzt bin ich bereit. | Now I’m ready. |
 
 ---
 
-## Leaf 4 · Drill: four ways to move a sentence
-
-**4.1 Substitution.** Replace the thing (`hätte gern` + accusative).
-`Ich hätte gern ein Doppelzimmer.` → ein Einzelzimmer · ein Frühstück · einen Schlüssel
-> Ich hätte gern ein Einzelzimmer. · Ich hätte gern ein Frühstück. · Ich hätte gern einen Schlüssel.
-
-**4.2 Variation.** Blunt → polite.
-
-| Given | Answer |
-|---|---|
-| Ich will ein Doppelzimmer. | Ich hätte gern ein Doppelzimmer. |
-| Kannst du mir helfen? | Könntest du mir helfen? |
-| Ich will im Hotel übernachten. | Ich würde gern im Hotel übernachten. |
-| Wirst du mir helfen? | Würdest du mir helfen? |
-| Wir wollen in Köln bleiben. | Wir würden gern in Köln bleiben. |
-
-**4.3 Response.** You hear the request; answer politely or accept politely.
+## Leaf 3 · Respond: the rushed morning
 
 | Heard | Model answer |
 |---|---|
-| Könnten Sie mir helfen? | Ja, gern. Wie kann ich helfen? |
-| Hätten Sie einen Schlüssel? | Ja, hier ist der Schlüssel. |
-| Möchten Sie ein Frühstück? | Ja, gern. |
-| Könntest du mir den Schlüssel geben? | Ja, hier ist er. |
-| Würden Sie im Hotel übernachten? | Ja, ich würde gern übernachten. |
+| Tut mir leid! | Kein Problem. |
+| Ich habe verschlafen. | Der Zug war heute auch spät. |
+| Ich brauche noch fünf Minuten. | Gut. Ich warte unten. |
+| Bereit? | Ja, jetzt bin ich bereit. |
 
-**4.4 Translation.**
+---
 
-| English | German |
+## Leaf 4 · Notice: one pattern only
+
+**Spoken past:** `haben + participle` at the end.
+
+| German | English |
 |---|---|
-| I would like a double room. | Ich hätte gern ein Doppelzimmer. |
-| Could you help me? | Könnten Sie mir helfen? |
-| I would gladly stay in Cologne. | Ich würde gern in Köln bleiben. |
-| We would like breakfast. | Wir hätten gern ein Frühstück. |
-| The key is at reception. | Der Schlüssel ist an der Rezeption. |
-| The guest pays by credit card. | Der Gast bezahlt mit Kreditkarte. |
-| A single room is possible. | Ein Einzelzimmer ist möglich. |
-| I reserved a double room. | Ich habe ein Doppelzimmer reserviert. |
-| We checked in today. | Wir haben heute eingecheckt. |
-| The reservation is for two nights. | Die Reservierung ist für zwei Nächte. |
+| Ich habe verschlafen. | I overslept. |
+| Ich habe gewartet. | I waited. |
+| Dann gehen wir zusammen. | Then we’ll go together. |
 
-**4.5 Polite forms aloud.** Say the Konjunktiv II with `ich` for each verb.
-`haben · sein · können · werden`
-> ich hätte · ich wäre · ich könnte · ich würde
+Reasons follow with `weil` when asked. Order: sorry, reason, plan.
 
 ---
 
-## Leaf 5 · Speak: eight things to say
+## Leaf 5 · Drill: morning words by ear
 
-1. Say that you would like a double room.
-2. Say that you would gladly stay overnight in the hotel.
-3. Ask politely whether someone could help you. (Use `Könnten Sie ...?` or `Könntest du ...?` according to the person.)
-4. Say that you reserved a single room.
-5. Say that the guest pays by credit card.
-6. Say that a table for two is possible. (One predicative adjective from Notice 6.)
-7. Ask politely for the key.
-8. Say that the bill is at reception.
+**5.1** Hear the rush word, say it back: `Wecker` · `verschlafen` · `Minute` · `Kaffee`
 
-Model answers after the attempt, never before. No score, no accent judgement.
+**5.2** Morning pairs:
 
----
-
-## Leaf 6 · Write: copy, then make it polite
-
-**6.1 Copy.** `Ich hätte gern ein Doppelzimmer.` · `Könnten Sie mir helfen?`
-
-**6.2 Transform.** Rewrite each blunt sentence politely.
-`Ich will ein Einzelzimmer.` · `Kannst du mir helfen?` · `Wir wollen im Hotel übernachten.` · `Ich will den Schlüssel.` · `Wirst du mir die Rechnung geben?`
-> Ich hätte gern ein Einzelzimmer. · Könntest du mir helfen? · Wir würden gern im Hotel übernachten. · Ich hätte gern den Schlüssel. · Würden Sie mir die Rechnung geben?
-
-**6.3 Compose.** A polite check-in in four sentences: greet (`hätte gern` + room), ask whether breakfast
-is possible (`möglich`), ask for the key (`Könnten Sie ...?`), and say you will pay by credit card.
+| Given | Answer |
+|---|---|
+| der Wecker | Wecker |
+| die Minute | Minute |
+| der Kaffee | Kaffee |
+| bereit | bereit |
 
 ---
 
-## Leaf 7 · Listen: no transcript
+## Leaf 6 · Read: door note
 
-> Guten Abend! Ich heiße Max Berger. Ich hätte gern ein Doppelzimmer. Könnten Sie mir den Schlüssel geben? Ich würde gern im Hotel übernachten. Das Frühstück ist möglich. Die Rechnung ist an der Rezeption. Ich bezahle mit Kreditkarte. Danke schön!
+| | German | English |
+|---|---|---|
+| You | Tut mir leid! Ich habe verschlafen. | Sorry! I overslept. |
+| `{companion}` | Kein Problem. Ich warte unten. | No problem. I’ll wait downstairs. |
+| You | Jetzt bin ich bereit. | Now I’m ready. |
 
-1. Was hätte Max gern? → **Ein Doppelzimmer.**
-2. Was braucht Max? → **Den Schlüssel.**
-3. Was möchte Max tun? → **Im Hotel übernachten.**
-4. Was ist möglich? → **Das Frühstück.**
-5. Wie bezahlt Max? → **Mit Kreditkarte.**
-
----
-
-## Leaf 8 · Recombine: a text built from units 1-15
-
-> Guten Abend! Ich heiße Lena Fischer. Ich hätte gern ein Einzelzimmer und ein Frühstück. Könnten Sie mir den Schlüssel geben? Ich würde gern im Hotel übernachten. Die Reservierung ist für eine Nacht. Ich bezahle mit Kreditkarte. Die Rechnung ist an der Rezeption. Tschüss!
-
-**Coverage: 100%, by construction, and checkable** against the vocabulary lists of units 1-15 plus names.
-
-1. Was hätte Lena gern?
-2. Was braucht sie?
-3. Was möchte Lena tun?
-4. Wie bezahlt sie?
-5. Wo ist die Rechnung?
-
-Unit closes on 4 of 5 correct. The drills did not decide it.
+> Zettel an der Tür: Bitte die Tür zuziehen. Schlüssel im Schloss lassen. Danke!
 
 ---
 
-## Vocabulary: 13 new entries
+## Leaf 7 · Write: the apology line
 
-**Nouns (8, article + plural)**: der Schlüssel, - · die Rezeption, -en · die Rechnung, -en · die Reservierung, -en · der Gast, ¨-e · das Doppelzimmer, - · das Einzelzimmer, - · die Kreditkarte, -n
+**Copy:** `Tut mir leid! Ich habe verschlafen.` · `Jetzt bin ich bereit.`
 
-**Verbs (3)**: reservieren *(reserviere, reservierst, reserviert, reservieren, reserviert, reservieren; Perfekt: hat reserviert)* · übernachten *(übernachte, übernachtest, übernachtet, übernachten, übernachtet, übernachten; Perfekt: hat übernachtet)* · einchecken *(checke ein, checkst ein, checkt ein, checken ein, checkt ein, checken ein; Perfekt: hat eingecheckt)*
+**From memory:** write the reason without looking, then check.
 
-**Adjective (1)**: möglich
-
-**Preposition (1)**: für *(with accusative; the rest of its group, `durch`, `gegen`, `ohne`, wait)*
-
-**Konjunktiv II forms (of known verbs; not extra entries)**: hätte · hättest · hätte · hätten · hättet · hätten · wäre · wärst · wäre · wären · wärt · wären · könnte · könntest · könnte · könnten · könntet · könnten · würde · würdest · würde · würden · würdet · würden
-
-**Reused from units 1-14**: the complete vocabulary of units 1-14, not repeated here.
-
-**Proper names:** Anna Weber, Jonas Klein, Lena Fischer, Tom Berger, Jan, Nina Weber, Max.
+> Ich habe verschlafen.
 
 ---
 
-## What this unit does not do
+## Leaf 8 · Live: catch the train
 
-- **No reported speech.** Konjunktiv II for indirect speech is listed, not taught.
-- **No `wenn`-conditionals.** "If I had ..., I could ..." waits for its own lesson.
-- **No Konjunktiv II of every verb.** Only `hätte`, `wäre`, `könnte`, `würde` are taught; other verbs
-  use the `würde` + infinitive pattern.
-- **No past-tense system.** The Präteritum that Konjunktiv II is built from is not taught here.
-- **Only `für` of the accusative prepositions.** `durch`, `gegen` and `ohne` (named in unit 8) are
-  still listed, not taught.
+Out the door together, still five minutes behind, in good humour.
+
+> Bereit? → **Ja, jetzt bin ich bereit.**
+
+1. Warum bist du spät? → **Ich habe verschlafen.**
+2. Wer wartet unten? → **`{companion}`.**
+
+Unit closes on 2 of 2. Daily Life continues in the kitchen.
+
+---
+
+## Vocabulary: Episode 15 words and chunks
+
+**Chunks**: tut mir leid · ich habe verschlafen · mein Wecker war aus ·
+ich brauche noch fünf Minuten · dann gehen wir zusammen ·
+ich warte unten mit dem Kaffee · jetzt bin ich bereit ·
+`{city}` · `{name}` · `{companion}`
+
+**Nouns**: der Wecker, - · die Minute, -n · der Kaffee, -s · die Tür, -en · der Schlüssel, - ·
+der Bus, -e · die Haltestelle, -n · das Viertel, -
+
+**Adjective**: pünktlich
+
+**Verbs**: verschlafen · warten (gewartet) · brauchen · gehen · sein (war) · lassen · zuziehen · fahren (fährt)
+
+**Function words**: vor · wichtig
+
+**Nouns**: der Zettel, - · das Schloss, ¨-er
+
+**Adjective**: spät
+
+**Function words**: noch · heute · auch · zusammen · unten · mit · jetzt · bereit
+
+**Reused from Episodes 1-14**: guten Morgen · kein Problem (Ep 14 family) · vielen Dank · bis morgen
+
+**Proper names:** placeholders resolve from your character creator choices.
+
+---
+
+## What this episode does not do
+
+- **No tense lecture.** Spoken past is heard whole.
+- **No clock lesson.** Five minutes is the only measure that matters.
+- **No fluency claim.** One rushed morning recovered gracefully.

@@ -90,6 +90,9 @@ fun SettingsScreen(
     onOpenPrivacy: () -> Unit,
     onOpenLicences: () -> Unit,
     onResetProgress: () -> Unit,
+    onOpenTranslator: () -> Unit = {},
+    onOpenHeritage: () -> Unit = {},
+    onOpenTravel: () -> Unit = {},
 ) {
     val t = LocalInstrument.current
     val context = LocalContext.current
@@ -186,6 +189,15 @@ fun SettingsScreen(
             GroupNavRow("Language", languageMeta, onOpenLanguage)
             Hairline(t.rule)
             GroupNavRow("Voice & sound", "Rate and voice for spoken words", onOpenVoice)
+        }
+
+        SectionHeader("MORE")
+        SettingsGroupCard {
+            GroupNavRow("Phrase translator", "Search the lines your story taught you", onOpenTranslator)
+            Hairline(t.rule)
+            GroupNavRow("Travel cards", "Big lines to show, tap to hear", onOpenTravel)
+            Hairline(t.rule)
+            GroupNavRow("World Heritage", "Every UNESCO site worldwide, offline", onOpenHeritage)
         }
 
         SectionHeader("APPEARANCE")

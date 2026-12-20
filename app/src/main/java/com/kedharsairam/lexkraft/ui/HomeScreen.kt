@@ -227,7 +227,7 @@ fun HomeScreen(
                             fontWeight = FontWeight.Bold,
                         )
                         Text(
-                            text = "Eight leaves each, in order. You stop where you stop.",
+                            text = "Episodes in order. You stop where you stop.",
                             color = t.inkMuted,
                             fontSize = 12.sp,
                             lineHeight = 16.sp,
@@ -257,6 +257,49 @@ fun HomeScreen(
                         )
                         ArrowRightIcon(18.dp, t.inkMuted)
                     }
+                }
+            }
+            // Continue pill: first unfinished episode, one tap back in.
+            val continueTarget = units.withIndex().firstOrNull { (_, unit) ->
+                (1..unit.leaves.size).any { leaf -> !done.contains("${unit.id}:$leaf") }
+            }
+            if (continueTarget != null) {
+                val (continueIndex, continueUnit) = continueTarget
+                val nextLeaf = (1..continueUnit.leaves.size).firstOrNull { leaf ->
+                    !done.contains("${continueUnit.id}:$leaf")
+                } ?: 1
+                Spacer(Modifier.height(16.dp))
+                val continueInteraction = remember { MutableInteractionSource() }
+                val continuePressed by continueInteraction.collectIsPressedAsState()
+                val continueScale by animateFloatAsState(
+                    targetValue = if (continuePressed) 0.97f else 1f,
+                    animationSpec = spring(dampingRatio = 0.55f, stiffness = 420f),
+                    label = "continuePress",
+                )
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .heightIn(min = 54.dp)
+                        .graphicsLayer {
+                            scaleX = continueScale
+                            scaleY = continueScale
+                        }
+                        .clip(RoundedCornerShape(16.dp))
+                        .background(Brush.horizontalGradient(listOf(t.accent1, t.accent2)))
+                        .clickable(interactionSource = continueInteraction, indication = null) {
+                            onOpenUnit(continueIndex, nextLeaf)
+                        }
+                        .padding(horizontal = 18.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Text(
+                        text = "Continue · Episode ${continueUnit.number}: ${continueUnit.title}",
+                        color = t.paper,
+                        fontSize = 16.sp,
+                        fontWeight = FontWeight.Bold,
+                        modifier = Modifier.weight(1f),
+                    )
+                    ArrowRightIcon(18.dp, t.paper)
                 }
             }
             if (showLanguageHint) {

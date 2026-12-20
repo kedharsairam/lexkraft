@@ -13,12 +13,13 @@ import org.junit.Test
 class NavStateTest {
 
     @Test
-    fun `dest priority is settings then meter then unit then home`() {
+    fun `creator outranks everything, then settings, meter, unit, home`() {
         val all = NavState(settingsSection = "voice", showProgress = true, openUnit = 3)
         assertEquals(Dest.SettingsDest("voice"), all.dest(24, hasReport = true))
         assertEquals(Dest.Meter, all.copy(settingsSection = null).dest(24, hasReport = true))
         assertEquals(Dest.UnitDest(3), all.copy(settingsSection = null, showProgress = false).dest(24, hasReport = true))
         assertEquals(Dest.Home, NavState().dest(24, hasReport = true))
+        assertEquals(Dest.Creator, NavState(showCreator = true, settingsSection = "voice").dest(24, true))
     }
 
     @Test
@@ -41,6 +42,7 @@ class NavStateTest {
         assertEquals(false, NavState(showProgress = true).onBack(24, true).showProgress)
         assertEquals(-1, NavState(openUnit = 5).onBack(24, true).openUnit)
         assertEquals(NavState(), NavState().onBack(24, true))
+        assertEquals(false, NavState(showCreator = true).onBack(24, true).showCreator)
     }
 
     @Test
@@ -58,7 +60,7 @@ class NavStateTest {
 
     @Test
     fun `saver encoding round-trips nav state for process-death restore`() {
-        val original = NavState(settingsSection = "voice", showProgress = true, openUnit = 7)
+        val original = NavState(settingsSection = "voice", showProgress = true, openUnit = 7, showCreator = true)
         assertEquals(original, decodeNavState(original.encode()))
         // Null section survives too (empty-string sentinel).
         assertEquals(NavState(), decodeNavState(NavState().encode()))

@@ -1,6 +1,11 @@
 package com.kedharsairam.lexkraft.ui
 
+import android.os.Handler
+import android.os.Looper
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 
 import androidx.compose.animation.core.animateFloatAsState
@@ -59,6 +64,45 @@ internal fun DialogTable(block: TableBlock, speaker: Speaker?) {
         label = "playPress",
     )
 
+    // Karaoke state: which row is sounding now, and shadow-pause playback.
+    var currentIndex by remember(block) { mutableIntStateOf(-1) }
+    var shadowMode by remember(block) { mutableStateOf(false) }
+    val utteranceIds = remember(block) { mutableMapOf<String, Int>() }
+    var utteranceCounter by remember(block) { mutableIntStateOf(0) }
+    val uiHandler = remember { Handler(Looper.getMainLooper()) }
+
+    fun speakRow(index: Int, queue: Boolean) {
+        val spk = speaker ?: return
+        val row = block.rows.getOrNull(index) ?: return
+        val id = "dlg-$index-${utteranceCounter++}"
+        utteranceIds[id] = index
+        spk.speak(row.getOrNull(targetCol) ?: "", queue = queue, utteranceId = id)
+    }
+
+    DisposableEffect(speaker, block) {
+        speaker?.utteranceListener = { id, started ->
+            val idx = utteranceIds[id]
+            if (idx != null) {
+                if (started) {
+                    currentIndex = idx
+                } else if (shadowMode) {
+                    if (idx < block.rows.lastIndex) {
+                        uiHandler.postDelayed({ speakRow(idx + 1, queue = false) }, 1_200)
+                    } else {
+                        shadowMode = false
+                        currentIndex = -1
+                    }
+                } else if (idx == block.rows.lastIndex) {
+                    currentIndex = -1
+                }
+            }
+        }
+        onDispose {
+            speaker?.utteranceListener = null
+            uiHandler.removeCallbacksAndMessages(null)
+        }
+    }
+
     if (speaker != null && speaker.status == Speaker.Status.Ready) {
         @OptIn(ExperimentalLayoutApi::class)
         FlowRow(
@@ -76,9 +120,8 @@ internal fun DialogTable(block: TableBlock, speaker: Speaker?) {
                     .clip(RoundedCornerShape(999.dp))
                     .background(Brush.horizontalGradient(listOf(t.accent1, t.accent2)))
                     .clickable(interactionSource = playInteraction, indication = null) {
-                        block.rows.forEachIndexed { i, row ->
-                            speaker.speak(row.getOrNull(targetCol) ?: "", queue = i != 0)
-                        }
+                        shadowMode = false
+                        block.rows.indices.forEach { i -> speakRow(i, queue = i != 0) }
                     }
                     .padding(horizontal = 22.dp, vertical = 13.dp),
             ) {
@@ -92,6 +135,44 @@ internal fun DialogTable(block: TableBlock, speaker: Speaker?) {
                         fontWeight = FontWeight.ExtraBold,
                     )
                 }
+            }
+            Box(
+                modifier = Modifier
+                    .heightIn(min = 44.dp)
+                    .clip(RoundedCornerShape(999.dp))
+                    .background(t.card)
+                    .border(1.dp, t.rule, RoundedCornerShape(999.dp))
+                    .clickable {
+                        shadowMode = true
+                        if (block.rows.isNotEmpty()) speakRow(0, queue = false)
+                    }
+                    .padding(horizontal = 16.dp, vertical = 10.dp),
+            ) {
+                Text(
+                    text = "Shadow play",
+                    color = t.ink,
+                    fontSize = 13.sp,
+                    fontWeight = FontWeight.Bold,
+                )
+            }
+            Box(
+                modifier = Modifier
+                    .heightIn(min = 44.dp)
+                    .clip(RoundedCornerShape(999.dp))
+                    .background(t.card)
+                    .border(1.dp, t.rule, RoundedCornerShape(999.dp))
+                    .clickable {
+                        val spk = speaker ?: return@clickable
+                        spk.applyRate(if (spk.rate < 0.9f) 1.0f else 0.75f)
+                    }
+                    .padding(horizontal = 16.dp, vertical = 10.dp),
+            ) {
+                Text(
+                    text = if ((speaker?.rate ?: 1f) < 0.9f) "Normal speed" else "Slow 0.75×",
+                    color = t.ink,
+                    fontSize = 13.sp,
+                    fontWeight = FontWeight.Bold,
+                )
             }
             Text(
                 "tap a line to hear it",
@@ -113,7 +194,8 @@ internal fun DialogTable(block: TableBlock, speaker: Speaker?) {
                     .clip(RoundedCornerShape(18.dp))
                     .then(
                         if (speaker != null) Modifier.clickable {
-                            speaker.speak(row.getOrNull(targetCol) ?: "")
+                            shadowMode = false
+                            speakRow(r, queue = false)
                         } else Modifier
                     ),
                 verticalAlignment = Alignment.Top,
@@ -139,8 +221,14 @@ internal fun DialogTable(block: TableBlock, speaker: Speaker?) {
                     modifier = Modifier
                         .weight(1f)
                         .clip(RoundedCornerShape(topStart = 6.dp, topEnd = 18.dp, bottomEnd = 18.dp, bottomStart = 18.dp))
-                        .background(t.card.copy(alpha = 0.82f))
-                        .border(1.dp, t.rule, RoundedCornerShape(topStart = 6.dp, topEnd = 18.dp, bottomEnd = 18.dp, bottomStart = 18.dp))
+                        .background(
+                            if (r == currentIndex) t.accent1.copy(alpha = 0.30f) else t.card.copy(alpha = 0.82f)
+                        )
+                        .border(
+                            1.dp,
+                            if (r == currentIndex) t.accent1 else t.rule,
+                            RoundedCornerShape(topStart = 6.dp, topEnd = 18.dp, bottomEnd = 18.dp, bottomStart = 18.dp),
+                        )
                         .padding(horizontal = 15.dp, vertical = 12.dp),
                 ) {
                     Text(
