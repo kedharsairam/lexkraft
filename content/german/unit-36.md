@@ -104,7 +104,9 @@ a placeholder (`{city}`, `{name}`, `{companion}`). `tools/check_unit_vocab.py` f
 
 New room key in hand, ticket still valid. Report both in two lines.
 
-> Alles gut jetzt? → **Ja. Neues Zimmer, und das Ticket ist heute gültig.**
+> [1] Alles gut jetzt? → **Ja. Neues Zimmer, und das Ticket ist heute gültig.**
+
+> [2] Alles gut jetzt? → **Ja. Neues Zimmer, und das Ticket ist morgen gültig.**
 
 1. Was stimmt nicht? → **Die Buchung. Das Zimmer ist laut.**
 2. Bis wann ist das Ticket gültig? → **Den ganzen Tag heute.**

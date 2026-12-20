@@ -106,7 +106,9 @@ a placeholder (`{city}`, `{name}`, `{companion}`). `tools/check_unit_vocab.py` f
 
 At the market, {companion} asks again, shorter this time.
 
-> Und? Deine Meinung? → **Laut und teuer, aber lebendig. Ich bleibe gern hier.**
+> [1] Und? Deine Meinung? → **Laut und teuer, aber lebendig. Ich bleibe gern hier.**
+
+> [2] Und? Deine Meinung? → **Laut und teuer. Ich bleibe nicht hier.**
 
 1. Wie ist `{city}` einerseits? → **Laut und teuer.**
 2. Bleibst du gern hier? → **Ja, zusammenfassend gern.**

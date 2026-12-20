@@ -108,7 +108,9 @@ a placeholder (`{city}`, `{name}`, `{companion}`). `tools/check_unit_vocab.py` f
 
 {companion} asks what you arranged. Confirm in two lines.
 
-> Termin? → **Ja, Freitag um zehn Uhr. Ich bringe meine Karte mit.**
+> [1] Termin? → **Ja, Freitag um zehn Uhr. Ich bringe meine Karte mit.**
+
+> [2] Termin? → **Ja, Montag um zehn Uhr. Ich bringe meine Karte mit.**
 
 1. Für wann ist der Termin? → **Freitag um zehn Uhr.**
 2. Was bringst du mit? → **Die Karte.**

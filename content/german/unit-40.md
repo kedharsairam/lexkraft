@@ -108,7 +108,9 @@ The earlier event (<code>hatte geplant</code>) sits inside <code>bevor</code> wi
 
 {companion} leans in. Tell your own last trip in six connected lines.
 
-> Und deine Reise? → **Zuerst … dann … danach … am Ende …**
+> [1] Und deine Reise? → **Zuerst der Leuchtturm am Meer.**
+
+> [2] Und deine Reise? → **Zuerst die Boote am Meer.**
 
 1. Wie seid ihr gereist? → **Mit dem Zug.**
 2. Wie war das Ende? → **Müde, aber glücklich.**

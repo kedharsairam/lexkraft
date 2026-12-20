@@ -12059,7 +12059,12 @@
       },
       {
        "type": "quote",
-       "text": "Geschafft? → **Ja! Jetzt habe ich meinen Ausweis.**",
+       "text": "[1] Geschafft? → **Ja! Jetzt habe ich meinen Ausweis.**",
+       "reveal": true
+      },
+      {
+       "type": "quote",
+       "text": "[2] Geschafft? → **Ja! Jetzt habe ich die Bescheinigung.**",
        "reveal": true
       },
       {
@@ -12433,7 +12438,12 @@
       },
       {
        "type": "quote",
-       "text": "Und? Deine Meinung? → **Laut und teuer, aber lebendig. Ich bleibe gern hier.**",
+       "text": "[1] Und? Deine Meinung? → **Laut und teuer, aber lebendig. Ich bleibe gern hier.**",
+       "reveal": true
+      },
+      {
+       "type": "quote",
+       "text": "[2] Und? Deine Meinung? → **Laut und teuer. Ich bleibe nicht hier.**",
        "reveal": true
       },
       {
@@ -13987,7 +13997,12 @@
       },
       {
        "type": "quote",
-       "text": "Alles gut jetzt? → **Ja. Neues Zimmer, und das Ticket ist heute gültig.**",
+       "text": "[1] Alles gut jetzt? → **Ja. Neues Zimmer, und das Ticket ist heute gültig.**",
+       "reveal": true
+      },
+      {
+       "type": "quote",
+       "text": "[2] Alles gut jetzt? → **Ja. Neues Zimmer, und das Ticket ist morgen gültig.**",
        "reveal": true
       },
       {
@@ -15527,7 +15542,12 @@
       },
       {
        "type": "quote",
-       "text": "Und deine Reise? → **Zuerst … dann … danach … am Ende …**",
+       "text": "[1] Und deine Reise? → **Zuerst der Leuchtturm am Meer.**",
+       "reveal": true
+      },
+      {
+       "type": "quote",
+       "text": "[2] Und deine Reise? → **Zuerst die Boote am Meer.**",
        "reveal": true
       },
       {
@@ -17862,7 +17882,12 @@
       },
       {
        "type": "quote",
-       "text": "Termin? → **Ja, Freitag um zehn Uhr. Ich bringe meine Karte mit.**",
+       "text": "[1] Termin? → **Ja, Freitag um zehn Uhr. Ich bringe meine Karte mit.**",
+       "reveal": true
+      },
+      {
+       "type": "quote",
+       "text": "[2] Termin? → **Ja, Montag um zehn Uhr. Ich bringe meine Karte mit.**",
        "reveal": true
       },
       {

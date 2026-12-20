@@ -111,7 +111,9 @@ a placeholder (`{city}`, `{name}`, `{companion}`). `tools/check_unit_vocab.py` f
 
 Out of the library with card in pocket. Tell {companion} in two lines.
 
-> Geschafft? → **Ja! Jetzt habe ich meinen Ausweis.**
+> [1] Geschafft? → **Ja! Jetzt habe ich meinen Ausweis.**
+
+> [2] Geschafft? → **Ja! Jetzt habe ich die Bescheinigung.**
 
 1. Was brauchst du? → **Eine Bescheinigung.**
 2. Was füllst du aus? → **Das Formular.**
