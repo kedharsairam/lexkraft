@@ -175,6 +175,15 @@ fun VoiceScreen(
                     lineHeight = 19.sp,
                 )
                 Spacer(Modifier.height(12.dp))
+                Text(
+                    text = "Engine: ${speaker.engineName ?: "none detected"} · German voices installed: ${speaker.voices.size}. " +
+                        "LexKraft ships no voice models; packs come from your device engine so the app stays small and offline.",
+                    color = t.ink,
+                    fontSize = 13.sp,
+                    lineHeight = 19.sp,
+                    fontWeight = FontWeight.SemiBold,
+                )
+                Spacer(Modifier.height(12.dp))
                 Box(
                     modifier = Modifier
                         .heightIn(min = 44.dp)

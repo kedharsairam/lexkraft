@@ -57,6 +57,10 @@ class Speaker(
     var selectedVoiceName by mutableStateOf(initialVoiceName)
         private set
 
+    /** The device TTS engine package, once it answers. */
+    var engineName by mutableStateOf<String?>(null)
+        private set
+
     /**
      * Per-character voice choices, keyed by normalised cast key (see
      * [castKey]). Roles without an entry fall back to the selected
@@ -110,6 +114,7 @@ class Speaker(
             status = Status.Unavailable
             return
         }
+        engineName = runCatching { engine.defaultEngine }.getOrNull()
         val result = engine.setLanguage(Locale.forLanguageTag(bcp47))
         if (result == TextToSpeech.LANG_MISSING_DATA || result == TextToSpeech.LANG_NOT_SUPPORTED) {
             status = Status.Unavailable
