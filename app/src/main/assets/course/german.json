@@ -9304,9 +9304,24 @@
          "I’m an engineer. And you?"
         ],
         [
-         "You",
+         "CHOICE A",
          "Ich arbeite im Büro am Projekt.",
          "I work in the office on the project."
+        ],
+        [
+         "CHOICE B",
+         "Ich lerne hier jeden Tag.",
+         "I learn here every day."
+        ],
+        [
+         "Colleague / fellow student",
+         "[1] Gut. Willkommen im Team.",
+         "Good. Welcome to the team."
+        ],
+        [
+         "Colleague / fellow student",
+         "[2] Gut. Willkommen hier.",
+         "Good. Welcome here."
         ],
         [
          "Colleague / fellow student",
@@ -9585,7 +9600,11 @@
     },
     {
      "type": "para",
-     "text": "**Verbs**: arbeiten · studieren · vorstellen · melden · freuen"
+     "text": "**Verbs**: arbeiten · studieren · vorstellen · melden · freuen · lernen"
+    },
+    {
+     "type": "para",
+     "text": "**Adjectives**: jeden"
     },
     {
      "type": "para",
@@ -16189,9 +16208,24 @@
          "Very good. Short and clear. And the closing?"
         ],
         [
-         "You",
+         "CHOICE A",
          "Ich freue mich auf Ihre Antwort. Mit freundlichen Grüßen, `{name}`",
          "I look forward to your reply. With kind regards, `{name}`"
+        ],
+        [
+         "CHOICE B",
+         "Vielen Dank für Ihre Zeit. Mit freundlichen Grüßen, `{name}`",
+         "Thank you very much for your time. With kind regards, `{name}`"
+        ],
+        [
+         "`{companion}`",
+         "[1] Gut. Formell und klar.",
+         "Good. Formal and clear."
+        ],
+        [
+         "`{companion}`",
+         "[2] Gut. Warm und klar.",
+         "Good. Warm and clear."
         ],
         [
          "You",
@@ -16528,6 +16562,21 @@
          "What do the news say today?"
         ],
         [
+         "`{companion}`",
+         "[DE] Die ARD berichtet auch.",
+         "ARD reports too (Germany)."
+        ],
+        [
+         "`{companion}`",
+         "[AT] Der ORF berichtet auch.",
+         "ORF reports too (Austria)."
+        ],
+        [
+         "`{companion}`",
+         "[CH] Das SRF berichtet auch.",
+         "SRF reports too (Switzerland)."
+        ],
+        [
          "You",
          "Es heißt, der Zugverkehr streike morgen. Anna sagt, sie sei heute krank.",
          "They say the trains strike tomorrow. Anna says she is ill today."
@@ -16841,7 +16890,7 @@
     },
     {
      "type": "para",
-     "text": "**Nouns**: die Nachrichten, · die Zeitung, -en · die Schlagzeilen, · die Verspätung, -en · der Bericht, -e · die Mittagsmeldung, -en · der Sport, -s · das Spiel, -e"
+     "text": "**Nouns**: die Nachrichten, · die Zeitung, -en · die Schlagzeilen, · die Verspätung, -en · die ARD, -s · der ORF, -s · das SRF, -s der Bericht, -e · die Mittagsmeldung, -en · der Sport, -s · das Spiel, -e"
     },
     {
      "type": "para",
@@ -16849,7 +16898,7 @@
     },
     {
      "type": "para",
-     "text": "**Verbs**: sagen · schreiben · heißen (heißt heard) · kommen · haben · sein (sei) · fahren · denken · regnen (geregnet)"
+     "text": "**Verbs**: sagen · schreiben · heißen (heißt heard) · kommen · haben · sein (sei) · fahren · denken · regnen (geregnet) · berichten (berichtet)"
     },
     {
      "type": "para",

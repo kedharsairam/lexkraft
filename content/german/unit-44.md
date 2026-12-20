@@ -14,6 +14,9 @@ a placeholder (`{city}`, `{name}`, `{companion}`). `tools/check_unit_vocab.py` f
 | | German | English |
 |---|---|---|
 | `{companion}` | Was sagen die Nachrichten heute? | What do the news say today? |
+| `{companion}` | [DE] Die ARD berichtet auch. | ARD reports too (Germany). |
+| `{companion}` | [AT] Der ORF berichtet auch. | ORF reports too (Austria). |
+| `{companion}` | [CH] Das SRF berichtet auch. | SRF reports too (Switzerland). |
 | You | Es heißt, der Zugverkehr streike morgen. Anna sagt, sie sei heute krank. | They say the trains strike tomorrow. Anna says she is ill today. |
 | `{companion}` | Und Tom? Er habe schon Tickets, sagt er. | And Tom? He is said to already have tickets, he says. |
 | You | Dann wird er wohl morgen fahren. Hoffentlich ohne Verspätung. | Then he will presumably travel tomorrow. Hopefully without delay. |
@@ -127,11 +130,12 @@ die Zeitung schreibt, das Wetter sei morgen gut · ich denke, sie hat recht ·
 `{city}` · `{name}` · `{companion}`
 
 **Nouns**: die Nachrichten, · die Zeitung, -en · die Schlagzeilen, · die Verspätung, -en ·
+die ARD, -s · der ORF, -s · das SRF, -s
 der Bericht, -e · die Mittagsmeldung, -en · der Sport, -s · das Spiel, -e
 
 **Noun**: der Wetterbericht, -e
 
-**Verbs**: sagen · schreiben · heißen (heißt heard) · kommen · haben · sein (sei) · fahren · denken · regnen (geregnet)
+**Verbs**: sagen · schreiben · heißen (heißt heard) · kommen · haben · sein (sei) · fahren · denken · regnen (geregnet) · berichten (berichtet)
 
 **Function words**: heute · morgen · schon · wohl · ohne · dann · wieder
 

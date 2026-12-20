@@ -20,7 +20,10 @@ Every German word below is in Units 1-25, is a person's name, or is a placeholde
 | Colleague / fellow student | Freut mich! Bei Fragen einfach melden. Wir sind ein nettes Team. | Pleased to meet you! Just ask if you have questions. We’re a nice team. |
 | You | Vielen Dank! Ich freue mich auf die Zusammenarbeit. | Thank you very much! I look forward to working together. |
 | Colleague / fellow student | Ich bin Ingenieur. Und du? | I’m an engineer. And you? |
-| You | Ich arbeite im Büro am Projekt. | I work in the office on the project. |
+| CHOICE A | Ich arbeite im Büro am Projekt. | I work in the office on the project. |
+| CHOICE B | Ich lerne hier jeden Tag. | I learn here every day. |
+| Colleague / fellow student | [1] Gut. Willkommen im Team. | Good. Welcome to the team. |
+| Colleague / fellow student | [2] Gut. Willkommen hier. | Good. Welcome here. |
 | Colleague / fellow student | Ich bin Ingenieur. Frau Weber ist Lehrerin. | I’m an engineer. Mrs Weber is a teacher. |
 | You | Und Herr Berger? | And Mr Berger? |
 | Colleague / fellow student | Er ist Arzt im Krankenhaus. | He is a doctor in the hospital. |
@@ -129,7 +132,9 @@ die Abteilung, -en · der Kurs, -e · der Lehrer, - · der Raum, ¨-e · der Wil
 
 **Adjective**: nett
 
-**Verbs**: arbeiten · studieren · vorstellen · melden · freuen
+**Verbs**: arbeiten · studieren · vorstellen · melden · freuen · lernen
+
+**Adjectives**: jeden
 
 **Function words**: kurz · einfach · hier · seit · diesem · als
 

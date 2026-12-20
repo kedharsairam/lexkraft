@@ -17,7 +17,10 @@ a placeholder (`{city}`, `{name}`, `{companion}`). `tools/check_unit_vocab.py` f
 | You | [STUDY] Hiermit bewerbe ich mich um den Studienplatz. | I hereby apply for the study place. |
 | You | Meine Erfahrung ist gut. Ich habe schon in {city} gearbeitet. | My experience is good. I have already worked in {city}. |
 | `{companion}`, checking | Sehr gut. Kurz und klar. Und der Schluss? | Very good. Short and clear. And the closing? |
-| You | Ich freue mich auf Ihre Antwort. Mit freundlichen Grüßen, `{name}` | I look forward to your reply. With kind regards, `{name}` |
+| CHOICE A | Ich freue mich auf Ihre Antwort. Mit freundlichen Grüßen, `{name}` | I look forward to your reply. With kind regards, `{name}` |
+| CHOICE B | Vielen Dank für Ihre Zeit. Mit freundlichen Grüßen, `{name}` | Thank you very much for your time. With kind regards, `{name}` |
+| `{companion}` | [1] Gut. Formell und klar. | Good. Formal and clear. |
+| `{companion}` | [2] Gut. Warm und klar. | Good. Warm and clear. |
 | You | Meine Unterlagen sind bereit: Lebenslauf und Zeugnisse. | My documents are ready: CV and certificates. |
 | `{companion}` | Gut. Dann senden wir alles heute. | Good. Then we’ll send everything today. |
 | `{companion}` | Hast du ein Foto für die Bewerbung? | Do you have a photo for the application? |
