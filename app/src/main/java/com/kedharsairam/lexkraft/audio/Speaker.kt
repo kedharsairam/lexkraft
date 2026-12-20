@@ -125,7 +125,12 @@ class Speaker(
         // installed, so availability is decided by the filtered list,
         // never by defaultVoice alone.
         val lang = Locale.forLanguageTag(bcp47).language
-        voices = engine.voices?.filter { it.locale.language == lang }?.sortedBy { it.name } ?: emptyList()
+        // On-device voices first: they work fully offline (and on
+        // de-Googled systems) where network voices would go silent.
+        voices = engine.voices
+            ?.filter { it.locale.language == lang }
+            ?.sortedWith(compareBy<Voice> { it.isNetworkConnectionRequired }.thenBy { it.name })
+            ?: emptyList()
         if (voices.isEmpty()) {
             status = Status.Unavailable
             return

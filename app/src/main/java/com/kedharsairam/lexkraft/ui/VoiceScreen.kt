@@ -57,6 +57,11 @@ fun VoiceScreen(
 ) {
     val t = LocalInstrument.current
     val setupContext = LocalContext.current
+    val hasGrapheneSpeech = remember {
+        runCatching {
+            setupContext.packageManager.getPackageInfo("app.grapheneos.speechservices", 0)
+        }.isSuccess
+    }
     Column(
         modifier = Modifier
             .fillMaxSize()
@@ -230,6 +235,43 @@ fun VoiceScreen(
                         fontSize = 13.sp,
                         fontWeight = FontWeight.Bold,
                     )
+                }
+                if (hasGrapheneSpeech) {
+                    Spacer(Modifier.height(8.dp))
+                    Box(
+                        modifier = Modifier
+                            .heightIn(min = 44.dp)
+                            .clip(RoundedCornerShape(999.dp))
+                            .background(t.card)
+                            .border(1.dp, t.rule, RoundedCornerShape(999.dp))
+                            .clickable {
+                                val launch = setupContext.packageManager
+                                    .getLaunchIntentForPackage("app.grapheneos.speechservices")
+                                runCatching {
+                                    if (launch != null) {
+                                        setupContext.startActivity(launch)
+                                    } else {
+                                        setupContext.startActivity(
+                                            Intent("android.settings.TTS_SETTINGS")
+                                        )
+                                    }
+                                }.onFailure {
+                                    runCatching {
+                                        setupContext.startActivity(
+                                            Intent("android.settings.TTS_SETTINGS")
+                                        )
+                                    }
+                                }
+                            }
+                            .padding(horizontal = 18.dp, vertical = 10.dp),
+                    ) {
+                        Text(
+                            text = "Open GrapheneOS Speech Services",
+                            color = t.ink,
+                            fontSize = 13.sp,
+                            fontWeight = FontWeight.Bold,
+                        )
+                    }
                 }
             }
             Spacer(Modifier.height(8.dp))
@@ -426,7 +468,7 @@ private fun voiceTitle(voice: Voice): String {
     // The screen is already scoped to the selected language, so
     // rows drop the repeated language prefix: variant code (when
     // the engine names one) plus kind is what distinguishes them.
-    val kind = if (voice.name.contains("network", ignoreCase = true)) "Network" else "On-device"
+    val kind = if (voice.isNetworkConnectionRequired) "Network · needs internet" else "On-device"
     val variant = Regex("x-([a-z]+)-", RegexOption.IGNORE_CASE).find(voice.name)?.groupValues?.get(1)?.uppercase()
     return if (variant != null) "$variant · $kind" else kind
 }
