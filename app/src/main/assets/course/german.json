@@ -8076,13 +8076,23 @@
          "Perfect. And on Sunday? Cinema?"
         ],
         [
-         "You",
+         "CHOICE A",
+         "Ja, Kino am Sonntag.",
+         "Yes, cinema on Sunday."
+        ],
+        [
+         "CHOICE B",
          "Am Sonntag bin ich leider müde. Vielleicht nächste Woche?",
          "On Sunday I’m sadly tired. Maybe next week?"
         ],
         [
          "`{companion}`",
-         "Gut, nächste Woche. Kein Problem.",
+         "[1] Gut. Kino am Sonntag, gern!",
+         "Good. Cinema on Sunday, gladly!"
+        ],
+        [
+         "`{companion}`",
+         "[2] Gut, nächste Woche. Kein Problem.",
          "Good, next week. No problem."
         ],
         [
@@ -9579,9 +9589,24 @@
          "Three parts? Good, I’ll start today."
         ],
         [
-         "You",
+         "CHOICE A",
+         "Ja, gern. Hilf mir bitte.",
+         "Yes, gladly. Help me please."
+        ],
+        [
+         "CHOICE B",
          "Später vielleicht. Danke!",
          "Maybe later. Thanks!"
+        ],
+        [
+         "Colleague / fellow student",
+         "[1] Gern. Wo fange ich an?",
+         "Gladly. Where do I start?"
+        ],
+        [
+         "Colleague / fellow student",
+         "[2] Gut. Ich bin hier.",
+         "Good. I’m here."
         ]
        ],
        "dialog": true
@@ -9845,7 +9870,7 @@
     },
     {
      "type": "para",
-     "text": "**Verbs**: brauchen · schicken · verstehen · versprechen · helfen · laufen (läuft) · anfangen (fange) · haben (hat)"
+     "text": "**Verbs**: brauchen · schicken · verstehen · versprechen · laufen (läuft) · anfangen (fange) · haben (hat) · helfen (hilf)"
     },
     {
      "type": "para",
@@ -11825,9 +11850,24 @@
          "In summary?"
         ],
         [
-         "You",
+         "CHOICE A",
          "Zusammenfassend bleibe ich gern hier.",
          "In summary, I’m glad to stay here."
+        ],
+        [
+         "CHOICE B",
+         "Zusammenfassend bleibe ich nicht hier.",
+         "In summary, I won’t stay here."
+        ],
+        [
+         "`{companion}`",
+         "[1] Gut. Die Stadt ist schön.",
+         "Good. The city is lovely."
+        ],
+        [
+         "`{companion}`",
+         "[2] Gut. Dann viel Glück dort.",
+         "Good. Then good luck there."
         ],
         [
          "`{companion}`",
@@ -17065,9 +17105,29 @@
          "Friday at ten is free. Does that suit?"
         ],
         [
+         "CHOICE A",
+         "Ja, Freitag um zehn Uhr passt gut.",
+         "Yes, Friday at ten suits well."
+        ],
+        [
+         "CHOICE B",
+         "Nein, lieber am Montag, bitte.",
+         "No, rather on Monday, please."
+        ],
+        [
+         "Office",
+         "[1] Gut. Freitag um zehn Uhr.",
+         "Good. Friday at ten."
+        ],
+        [
+         "Office",
+         "[2] Gut. Montag um zehn Uhr.",
+         "Good. Monday at ten."
+        ],
+        [
          "You",
-         "Ja, Freitag um zehn Uhr passt gut. Muss ich etwas mitbringen?",
-         "Yes, Friday at ten suits well. Do I need to bring anything?"
+         "Muss ich etwas mitbringen?",
+         "Do I need to bring anything?"
         ],
         [
          "Office",

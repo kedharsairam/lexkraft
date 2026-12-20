@@ -23,7 +23,10 @@ a placeholder (`{city}`, `{name}`, `{companion}`). `tools/check_unit_vocab.py` f
 | Colleague / fellow student | Brauchst du Hilfe? | Do you need help? |
 | Lead / lecturer | Die Aufgabe hat drei Teile: Text, Zahlen und Bilder. | The task has three parts: text, numbers and pictures. |
 | You | Drei Teile? Gut, ich fange heute an. | Three parts? Good, I’ll start today. |
-| You | Später vielleicht. Danke! | Maybe later. Thanks! |
+| CHOICE A | Ja, gern. Hilf mir bitte. | Yes, gladly. Help me please. |
+| CHOICE B | Später vielleicht. Danke! | Maybe later. Thanks! |
+| Colleague / fellow student | [1] Gern. Wo fange ich an? | Gladly. Where do I start? |
+| Colleague / fellow student | [2] Gut. Ich bin hier. | Good. I’m here. |
 
 ---
 
@@ -128,7 +131,7 @@ der Teil, -e · die Zahl, -en · das Bild, -er · das Papier, -e · der Stift, -
 
 **Verb**: anfangen
 
-**Verbs**: brauchen · schicken · verstehen · versprechen · helfen · laufen (läuft) · anfangen (fange) · haben (hat)
+**Verbs**: brauchen · schicken · verstehen · versprechen · laufen (läuft) · anfangen (fange) · haben (hat) · helfen (hilf)
 
 **Noun**: die Rückmeldung, -en
 

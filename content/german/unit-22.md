@@ -16,8 +16,10 @@ a placeholder (`{city}`, `{name}`, `{companion}`). `tools/check_unit_vocab.py` f
 | `{companion}` | Hast du Lust, am Samstag Fußball zu spielen? | Fancy playing football on Saturday? |
 | You | Gern! Aber am Vormittag muss ich arbeiten. Nachmittags passt gut. | Gladly! But in the morning I have to work. Afternoon suits well. |
 | `{companion}` | Perfekt. Und am Sonntag? Kino? | Perfect. And on Sunday? Cinema? |
-| You | Am Sonntag bin ich leider müde. Vielleicht nächste Woche? | On Sunday I’m sadly tired. Maybe next week? |
-| `{companion}` | Gut, nächste Woche. Kein Problem. | Good, next week. No problem. |
+| CHOICE A | Ja, Kino am Sonntag. | Yes, cinema on Sunday. |
+| CHOICE B | Am Sonntag bin ich leider müde. Vielleicht nächste Woche? | On Sunday I’m sadly tired. Maybe next week? |
+| `{companion}` | [1] Gut. Kino am Sonntag, gern! | Good. Cinema on Sunday, gladly! |
+| `{companion}` | [2] Gut, nächste Woche. Kein Problem. | Good, next week. No problem. |
 | You | Danke! Ich freue mich schon. | Thanks! I’m already looking forward to it. |
 | `{companion}` | Ich spiele gern Gitarre. Und du? | I like playing guitar. And you? |
 | You | Ich zeichne gern. Oder wir gehen ins Kino. | I like drawing. Or we’ll go to the cinema. |

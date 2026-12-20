@@ -18,7 +18,10 @@ a placeholder (`{city}`, `{name}`, `{companion}`). `tools/check_unit_vocab.py` f
 | `{companion}` | Das stimmt. Und der Winter? | True. And winter? |
 | You | Der Winter ist grau, aber die Weihnachtsmärkte sind schön. | Winter is grey, but the Christmas markets are lovely. |
 | `{companion}` | Zusammenfassend? | In summary? |
-| You | Zusammenfassend bleibe ich gern hier. | In summary, I’m glad to stay here. |
+| CHOICE A | Zusammenfassend bleibe ich gern hier. | In summary, I’m glad to stay here. |
+| CHOICE B | Zusammenfassend bleibe ich nicht hier. | In summary, I won’t stay here. |
+| `{companion}` | [1] Gut. Die Stadt ist schön. | Good. The city is lovely. |
+| `{companion}` | [2] Gut. Dann viel Glück dort. | Good. Then good luck there. |
 | `{companion}` | Der Dom ist in der Nähe. | The cathedral is nearby. |
 | You | Und der Fluss ist auch nah. | And the river is close too. |
 | You | Die Straßen, die ich liebe, sind klein und alt. | The streets that I love are small and old. |

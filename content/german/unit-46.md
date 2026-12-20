@@ -16,7 +16,11 @@ a placeholder (`{city}`, `{name}`, `{companion}`). `tools/check_unit_vocab.py` f
 | Office (app voice) | Praxis Weber, guten Tag? | Weber practice, good day? |
 | You | Guten Tag, hier ist `{name}`. Ich brauche einen Termin, bitte. Es geht um meinen Rücken. | Hello, this is `{name}`. I need an appointment, please. It’s about my back. |
 | Office | Am Freitag um zehn Uhr ist frei. Passt das? | Friday at ten is free. Does that suit? |
-| You | Ja, Freitag um zehn Uhr passt gut. Muss ich etwas mitbringen? | Yes, Friday at ten suits well. Do I need to bring anything? |
+| CHOICE A | Ja, Freitag um zehn Uhr passt gut. | Yes, Friday at ten suits well. |
+| CHOICE B | Nein, lieber am Montag, bitte. | No, rather on Monday, please. |
+| Office | [1] Gut. Freitag um zehn Uhr. | Good. Friday at ten. |
+| Office | [2] Gut. Montag um zehn Uhr. | Good. Monday at ten. |
+| You | Muss ich etwas mitbringen? | Do I need to bring anything? |
 | Office | Haben Sie Ihre Versicherungskarte dabei? | Do you have your insurance card with you? |
 | You | Ja, hier. Soll ich sie jetzt zeigen? | Yes, here. Should I show it now? |
 | Office | Nein, später am Empfang. Nur Ihre Karte, bitte. Bis Freitag! | No, later at reception. Only your card, please. See you Friday! |
