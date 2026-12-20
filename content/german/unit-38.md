@@ -18,7 +18,10 @@ a placeholder (`{city}`, `{name}`, `{companion}`). `tools/check_unit_vocab.py` f
 | `{companion}` | Genau. Und der Park ist unser schönster Ort. | Exactly. And the park is our loveliest place. |
 | You | Stimmt. Ohne Auto geht es hier gut. Die Straßen sind kurz. | True. Without a car it works well here. The streets are short. |
 | `{companion}` | Ich fahre fast immer mit dem Rad. | I almost always ride my bike. |
-| You | Ich auch. Morgen fahren wir zusammen zum Markt. | Me too. Tomorrow we’ll ride to the market together. |
+| CHOICE A | Ich auch. Morgen fahren wir zusammen zum Markt. | Me too. Tomorrow we’ll ride to the market together. |
+| CHOICE B | Ich auch. Morgen zu Fuß zum Markt. | Me too. Tomorrow on foot to the market. |
+| `{companion}` | [1] Gut. Mit dem Rad zum Markt. | Good. By bike to the market. |
+| `{companion}` | [2] Gut. Zu Fuß zum Markt. | Good. On foot to the market. |
 | `{companion}` | Die Enten sind am Teich. | The ducks are at the pond. |
 | You | Und die Bäume werden grün. | And the trees are turning green. |
 | `{companion}` | Die Eichhörnchen spielen im Baum. | The squirrels play in the tree. |

@@ -3130,14 +3130,29 @@
          "Good evening! You’re new here, aren’t you?"
         ],
         [
-         "You",
-         "Ja, guten Abend. Ich heiße `{name}`. Ich wohne jetzt hier im dritten Stock.",
-         "Yes, good evening. I’m `{name}`. I live here now on the third floor."
+         "CHOICE A",
+         "Ja, guten Abend. Ich heiße `{name}`.",
+         "Yes, good evening. I’m `{name}`."
+        ],
+        [
+         "CHOICE B",
+         "Ja, guten Abend. Ich wohne jetzt hier im dritten Stock.",
+         "Yes, good evening. I live here now on the third floor."
         ],
         [
          "Neighbour",
-         "Frau Berger. Willkommen im Haus! Ruhig wohnen Sie hier, zum Glück.",
-         "Mrs Berger. Welcome to the house! You live quietly here, thankfully."
+         "[1] Frau Berger. Willkommen im Haus!",
+         "Mrs Berger. Welcome to the house!"
+        ],
+        [
+         "Neighbour",
+         "[2] Frau Berger. Im dritten Stock, gut.",
+         "Mrs Berger. On the third floor, good."
+        ],
+        [
+         "Neighbour",
+         "Ruhig wohnen Sie hier, zum Glück.",
+         "You live quietly here, thankfully."
         ],
         [
          "You",
@@ -7404,9 +7419,24 @@
          "Everything okay?"
         ],
         [
-         "You",
+         "CHOICE A",
          "Ja, alles gut. Ich bin unterwegs.",
          "Yes, all good. I’m on my way."
+        ],
+        [
+         "CHOICE B",
+         "Nein, ich bin spät.",
+         "No, I’m late."
+        ],
+        [
+         "`{companion}`",
+         "[1] Gut. Bis später.",
+         "Good. See you later."
+        ],
+        [
+         "`{companion}`",
+         "[2] Kein Problem. Bis später.",
+         "No problem. See you later."
         ]
        ],
        "dialog": true
@@ -14243,9 +14273,24 @@
          "I almost always ride my bike."
         ],
         [
-         "You",
+         "CHOICE A",
          "Ich auch. Morgen fahren wir zusammen zum Markt.",
          "Me too. Tomorrow we’ll ride to the market together."
+        ],
+        [
+         "CHOICE B",
+         "Ich auch. Morgen zu Fuß zum Markt.",
+         "Me too. Tomorrow on foot to the market."
+        ],
+        [
+         "`{companion}`",
+         "[1] Gut. Mit dem Rad zum Markt.",
+         "Good. By bike to the market."
+        ],
+        [
+         "`{companion}`",
+         "[2] Gut. Zu Fuß zum Markt.",
+         "Good. On foot to the market."
         ],
         [
          "`{companion}`",

@@ -23,7 +23,10 @@ a placeholder (`{city}`, `{name}`, `{companion}`). `tools/check_unit_vocab.py` f
 | Announcement, station speakers | Der Ersatzbus fährt in fünf Minuten ab Gleis vier. | The replacement bus leaves in five minutes from platform four. |
 | You | Gleis vier? Wir nehmen den Bus. | Platform four? We’ll take the bus. |
 | `{companion}`, message later | Alles gut? | Everything okay? |
-| You | Ja, alles gut. Ich bin unterwegs. | Yes, all good. I’m on my way. |
+| CHOICE A | Ja, alles gut. Ich bin unterwegs. | Yes, all good. I’m on my way. |
+| CHOICE B | Nein, ich bin spät. | No, I’m late. |
+| `{companion}` | [1] Gut. Bis später. | Good. See you later. |
+| `{companion}` | [2] Kein Problem. Bis später. | No problem. See you later. |
 
 ---
 

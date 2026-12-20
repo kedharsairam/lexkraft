@@ -14,8 +14,11 @@ a placeholder (`{city}`, `{name}`, `{companion}`). `tools/check_unit_vocab.py` f
 | | German | English |
 |---|---|---|
 | Neighbour | Guten Abend! Sie sind neu hier, oder? | Good evening! You’re new here, aren’t you? |
-| You | Ja, guten Abend. Ich heiße `{name}`. Ich wohne jetzt hier im dritten Stock. | Yes, good evening. I’m `{name}`. I live here now on the third floor. |
-| Neighbour | Frau Berger. Willkommen im Haus! Ruhig wohnen Sie hier, zum Glück. | Mrs Berger. Welcome to the house! You live quietly here, thankfully. |
+| CHOICE A | Ja, guten Abend. Ich heiße `{name}`. | Yes, good evening. I’m `{name}`. |
+| CHOICE B | Ja, guten Abend. Ich wohne jetzt hier im dritten Stock. | Yes, good evening. I live here now on the third floor. |
+| Neighbour | [1] Frau Berger. Willkommen im Haus! | Mrs Berger. Welcome to the house! |
+| Neighbour | [2] Frau Berger. Im dritten Stock, gut. | Mrs Berger. On the third floor, good. |
+| Neighbour | Ruhig wohnen Sie hier, zum Glück. | You live quietly here, thankfully. |
 | You | Das freut mich. Gute Nacht! | That’s good to hear. Good night! |
 | Neighbour, next morning | Guten Morgen! Gut geschlafen? | Good morning! Slept well? |
 | You | Guten Morgen! Ja, sehr gut. Und Sie? | Good morning! Yes, very well. And you? |
