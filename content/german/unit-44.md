@@ -27,7 +27,10 @@ a placeholder (`{city}`, `{name}`, `{companion}`). `tools/check_unit_vocab.py` f
 | `{companion}` | [1] Gut. Morgen ohne Regen. | Good. Tomorrow without rain. |
 | `{companion}` | [2] Gut. Dann nehmen wir einen Schirm mit. | Good. Then we’ll take an umbrella along. |
 | `{companion}` | Und der Sport heute? | And sport today? |
-| You | Fußball um achtzehn Uhr. Die Zeitung schreibt, das Spiel sei heute Abend. | Football at six. The newspaper writes the match is this evening. |
+| CHOICE A | Fußball um achtzehn Uhr. Die Zeitung schreibt, das Spiel sei heute Abend. | Football at six. The newspaper writes the match is this evening. |
+| CHOICE B | Heute kein Fußball, danke. | No football today, thanks. |
+| `{companion}` | [1] Gut. Fußball heute Abend. | Good. Football this evening. |
+| `{companion}` | [2] Gut. Dann Nachrichten heute Abend. | Good. Then the news this evening. |
 
 ---
 

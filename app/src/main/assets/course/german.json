@@ -5126,9 +5126,24 @@
          "There’s also cake for dessert."
         ],
         [
-         "You",
+         "CHOICE A",
          "Gern! Ich liebe Kuchen.",
          "Gladly! I love cake."
+        ],
+        [
+         "CHOICE B",
+         "Nein, danke. Alles war gut.",
+         "No thanks. Everything was good."
+        ],
+        [
+         "`{companion}`",
+         "[1] Gut. Kuchen für dich.",
+         "Good. Cake for you."
+        ],
+        [
+         "`{companion}`",
+         "[2] Gut. Vielleicht später.",
+         "Good. Maybe later."
         ]
        ],
        "dialog": true
@@ -5385,6 +5400,10 @@
     {
      "type": "para",
      "text": "**Verbs**: sitzen · geben · schmecken · danken · mögen (magst) · nehmen (nimm) · setzen · lieben"
+    },
+    {
+     "type": "para",
+     "text": "**Adverbs**: vielleicht"
     },
     {
      "type": "para",
@@ -6992,7 +7011,12 @@
        ],
        "rows": [
         [
-         "You",
+         "CHOICE A",
+         "Guten Tag. Ich möchte ein Girokonto eröffnen.",
+         "Hello. I’d like to open a current account."
+        ],
+        [
+         "CHOICE B",
          "Guten Tag. Ich möchte ein Konto eröffnen.",
          "Hello. I’d like to open an account."
         ],
@@ -7013,7 +7037,12 @@
         ],
         [
          "Bank clerk",
-         "Gern. Das Konto ist kostenlos. Die Karte kommt in einer Woche.",
+         "[1] Gern. Das Girokonto ist kostenlos. Die Karte kommt in einer Woche.",
+         "Of course. The current account is free. The card arrives in a week."
+        ],
+        [
+         "Bank clerk",
+         "[2] Gern. Das Konto ist kostenlos. Die Karte kommt in einer Woche.",
          "Of course. The account is free. The card arrives in a week."
         ],
         [
@@ -7307,7 +7336,7 @@
    "vocabulary": [
     {
      "type": "para",
-     "text": "**Chunks**: ich möchte ein Konto eröffnen · die Karte kommt in einer Woche · keine Gebühr · Bargeld abheben · am Automaten · muss ich die Karte aktivieren? · Willkommen bei der Sparkasse · Raiffeisen · ihre PIN kommt per Post · `{city}` · `{name}` · `{companion}`"
+     "text": "**Chunks**: ich möchte ein Konto eröffnen · ein Girokonto eröffnen · die Karte kommt in einer Woche · keine Gebühr · Bargeld abheben · am Automaten · muss ich die Karte aktivieren? · Willkommen bei der Sparkasse · Raiffeisen · ihre PIN kommt per Post · `{city}` · `{name}` · `{companion}`"
     },
     {
      "type": "para",
@@ -16647,9 +16676,24 @@
          "And sport today?"
         ],
         [
-         "You",
+         "CHOICE A",
          "Fußball um achtzehn Uhr. Die Zeitung schreibt, das Spiel sei heute Abend.",
          "Football at six. The newspaper writes the match is this evening."
+        ],
+        [
+         "CHOICE B",
+         "Heute kein Fußball, danke.",
+         "No football today, thanks."
+        ],
+        [
+         "`{companion}`",
+         "[1] Gut. Fußball heute Abend.",
+         "Good. Football this evening."
+        ],
+        [
+         "`{companion}`",
+         "[2] Gut. Dann Nachrichten heute Abend.",
+         "Good. Then the news this evening."
         ]
        ],
        "dialog": true

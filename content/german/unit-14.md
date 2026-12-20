@@ -23,7 +23,10 @@ person's name, or is a placeholder (`{city}`, `{name}`, `{companion}`).
 | `{companion}` | [2] Gern. Hier ist dein Kaffee. | Gladly. Here is your coffee. |
 | You | Vielen Dank für alles. Es war ein schöner Abend. | Thank you for everything. It was a lovely evening. |
 | `{companion}` | Es gibt auch Kuchen zum Nachtisch. | There’s also cake for dessert. |
-| You | Gern! Ich liebe Kuchen. | Gladly! I love cake. |
+| CHOICE A | Gern! Ich liebe Kuchen. | Gladly! I love cake. |
+| CHOICE B | Nein, danke. Alles war gut. | No thanks. Everything was good. |
+| `{companion}` | [1] Gut. Kuchen für dich. | Good. Cake for you. |
+| `{companion}` | [2] Gut. Vielleicht später. | Good. Maybe later. |
 
 ---
 
@@ -124,6 +127,8 @@ vielen Dank für alles · es war ein schöner Abend · `{city}` · `{name}` · `
 der Abend, -e
 
 **Verbs**: sitzen · geben · schmecken · danken · mögen (magst) · nehmen (nimm) · setzen · lieben
+
+**Adverbs**: vielleicht
 
 **Noun**: der Nachtisch, -e
 
