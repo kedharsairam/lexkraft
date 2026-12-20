@@ -248,6 +248,10 @@ class MainActivity : ComponentActivity() {
                                     onVoiceChange = { vm.saveVoiceName(it) },
                                     castAssignments = vm.castAssignments,
                                     onCastChange = { key, voiceName -> vm.setCast(key, voiceName) },
+                                    packEnabled = vm.packEnabled,
+                                    packCastAssignments = vm.packCastAssignments,
+                                    onPackCastChange = { key, voiceId -> vm.applyPackCast(key, voiceId) },
+                                    onPackEnabledChange = { vm.applyPackEnabled(it) },
                                 )
                                 else -> {
                                     val exportContext = LocalContext.current
