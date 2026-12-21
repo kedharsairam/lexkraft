@@ -22,7 +22,7 @@ German ships today as a 48-episode story course from first arrival to independen
 
 **Audio-led player.** Karaoke line highlight, Shadow play, Slow 0.75x, Repeat x3, a sleep timer, long-press a word for its episode meaning, and report-a-line by email. Speech is the device synthetic voice, labelled synthetic everywhere.
 
-**Character voices.** Two bundled offline German voices (Thorsten and Kerstin, sherpa-onnx Piper) ship inside the APK and work with no system TTS at all, including de-Googled phones. Cast installed system voices per role as well, with previews, gentle pitch fallbacks, and a guided German voice install flow for phones that ship without one.
+**Character voices.** The device text-to-speech voices do the talking. Cast a voice per recurring role in Settings, with previews, gender and age pitch profiles (protagonist and companion follow your creator choices), distinct-voice auto-assignment where the phone allows it, and a guided German voice install flow for phones that ship without one.
 
 **Practice by ear.** Spaced review with a real schedule (Again in 10 minutes, Good at 1/3/7/16/35/90 days), dictation over story lines, hear-first number drills to 9999, letter tracing (a to z, ä ö ü ß, digraphs), a pattern shelf, a searchable word dictionary, and a ten-question level check that suggests a starting episode.
 
