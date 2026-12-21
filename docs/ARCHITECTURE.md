@@ -10,8 +10,8 @@ only through the system share sheet or a mailto intent the learner taps.
 
 | Package | Owns | Rules |
 |---|---|---|
-| `ui/` | Screens, shared components (Blocks, Tables, DialogTable, Icons), theme (`Instrument`, palettes) | Talks to `LexViewModel` state and callbacks; screens may open intents and read bundled assets, but never write stores directly |
-| `core/content/` | `CourseModel` (the unit/leaf/block schema), `CourseRepository` (asset decode + creator templating), `VocabParsing` (vocabulary groups + finished-units form counting) | Pure Kotlin except the repository's AssetManager read |
+| `ui/` | Screens, shared components (Blocks, Tables, DialogTable/DialogParts, Icons), theme (`Instrument`, palettes), `AppRoot` composition/routing | Talks to `LexViewModel` state and callbacks; screens may open intents, but never read assets or construct stores directly (repositories in core own both) |
+| `core/content/` | `CourseModel` (the unit/leaf/block schema), `CourseRepository` (course asset decode + creator templating), `HeritageRepository` (UNESCO dataset), `VocabParsing` (vocabulary groups + finished-units form counting) | Pure Kotlin except the repositories' AssetManager reads |
 | `core/coverage/` | `CoverageCurve`, `Meter`, `CefrBand`, `CoverageRepository` | Pure Kotlin, no Android imports, the unit-tested evidence engine |
 | `core/progress/` | Stores over SharedPreferences: per-language progress, language, palette (+ text scale), voice (+ per-character cast), creator profile, review schedule, story choices, mission checkmarks | Every write is a synchronous `commit()`: a leaf mark, grade, choice or checkmark must survive an immediate process kill |
 | `audio/` | `Speaker` (on-device TextToSpeech, per-locale voice filtering with fallback, per-character casting with pitch fallbacks) | No microphone, no permissions; TTS state is Compose snapshot state |
@@ -28,7 +28,7 @@ surface; failures land on a distinct load-failure screen with retry.
 Derived facts (country from creator city, job/study from creator
 reason) are computed properties of the profile, never stored twice.
 
-Navigation lives in `NavState` (saveable): Home, Unit leaf, Meter,
+Navigation lives in `NavState` (saveable) routed by `ui/AppRoot.kt` (MainActivity only creates the ViewModel and calls setContent): Home, Unit leaf, Meter,
 Settings root plus sections, Creator, Review, Phrases, Session.
 `openUnitAt` deliberately clears settings and tab destinations,
 because Settings outrank units in destination priority and opening
