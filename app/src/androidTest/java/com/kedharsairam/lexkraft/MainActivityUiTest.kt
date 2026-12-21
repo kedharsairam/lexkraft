@@ -103,8 +103,10 @@ class MainActivityUiTest {
     @Test
     fun a02_markingLeafDone_showsOnUnits() {
         goHome()
-        composeRule.waitUntil(timeoutMillis = 15_000) { textExists("Ankunft") }
-        composeRule.onNodeWithText("Ankunft").performScrollTo().performClick()
+        // Episode 2, not 1: a manual persistence check may already
+        // have marked Episode 1 Leaf 1 done on this device.
+        composeRule.waitUntil(timeoutMillis = 15_000) { textExists("Das erste Ticket") }
+        composeRule.onNodeWithText("Das erste Ticket").performScrollTo().performClick()
         // Fresh runs show "Done · next leaf"; re-runs (already done) "Next leaf".
         composeRule.waitUntil(timeoutMillis = 15_000) {
             textExists("Done · next leaf") || textExists("Next leaf")
