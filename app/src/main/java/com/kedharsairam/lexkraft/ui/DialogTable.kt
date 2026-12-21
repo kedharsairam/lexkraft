@@ -445,7 +445,12 @@ internal fun DialogTable(
                         contentAlignment = Alignment.Center,
                     ) {
                         Text(
-                            text = speakerLabel,
+                            text = speakerLabel
+                                .split(Regex("[^A-Za-zÄÖÜäöüß]+"))
+                                .filter { it.isNotEmpty() }
+                                .take(2)
+                                .joinToString("") { it.first().uppercase() }
+                                .ifBlank { "?" },
                             color = t.onAccent,
                             fontSize = 13.sp,
                             fontWeight = FontWeight.ExtraBold,

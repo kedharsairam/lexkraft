@@ -356,6 +356,8 @@ fun FirstRunScreen(
             "Available now" to orderedCatalogue.filter { it.assetFileName != null },
             "Coming soon" to orderedCatalogue.filter { it.assetFileName == null },
         )
+        val gateFontScale = androidx.compose.ui.platform.LocalDensity.current.fontScale
+        val gateColumns = if (gateFontScale >= 1.5f) 2 else 4
         gateSections.forEach { (sectionTitle, sectionEntries) ->
         Text(
             text = sectionTitle.uppercase(),
@@ -365,7 +367,7 @@ fun FirstRunScreen(
             letterSpacing = 1.2.sp,
             modifier = Modifier.padding(bottom = 8.dp),
         )
-        sectionEntries.chunked(4).forEachIndexed { rowIndex, chunk ->
+        sectionEntries.chunked(gateColumns).forEachIndexed { rowIndex, chunk ->
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(8.dp),
@@ -405,7 +407,7 @@ fun FirstRunScreen(
                         // has identical pitch whether its labels
                         // wrap to one line or two.
                         Box(
-                            Modifier.height(30.dp),
+                            Modifier.height((30 * gateFontScale.coerceAtMost(2f)).dp),
                             contentAlignment = Alignment.Center,
                         ) {
                             Text(
@@ -421,9 +423,9 @@ fun FirstRunScreen(
                         }
                     }
                 }
-                repeat(4 - chunk.size) { Spacer(Modifier.weight(1f)) }
+                repeat(gateColumns - chunk.size) { Spacer(Modifier.weight(1f)) }
             }
-            if (rowIndex < sectionEntries.chunked(4).lastIndex) Spacer(Modifier.height(4.dp))
+            if (rowIndex < sectionEntries.chunked(gateColumns).lastIndex) Spacer(Modifier.height(4.dp))
         }
         Spacer(Modifier.height(18.dp))
         }

@@ -159,7 +159,7 @@ fun PlateHeader(
                     text = subtitle,
                     color = t.ink,
                     fontSize = 13.sp,
-                    maxLines = 1,
+                    maxLines = 2,
                     overflow = TextOverflow.Ellipsis,
                 )
             }

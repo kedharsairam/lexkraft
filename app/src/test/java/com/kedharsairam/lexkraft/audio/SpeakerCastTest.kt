@@ -53,6 +53,14 @@ class SpeakerCastTest {
     }
 
     @Test
+    fun `pitch profile pairs protagonist and companion by gender`() {
+        assertEquals(1.12f to 0.88f, Speaker.pitchProfileForGender("Female"))
+        assertEquals(0.88f to 1.12f, Speaker.pitchProfileForGender("Male"))
+        assertEquals(1.0f to 1.05f, Speaker.pitchProfileForGender("Non-binary"))
+        assertEquals(1.0f to 1.05f, Speaker.pitchProfileForGender(null))
+    }
+
+    @Test
     fun `creator pitch profile drives protagonist and companion`() {
         assertEquals(1.12f, Speaker.pitchForKey("You", protagonistPitch = 1.12f, companionPitch = 0.88f))
         assertEquals(0.88f, Speaker.pitchForKey("Companion", protagonistPitch = 1.12f, companionPitch = 0.88f))

@@ -121,14 +121,8 @@ class LexViewModel(application: Application) : AndroidViewModel(application) {
     /** Pitch profile from a creator gender: female protagonist
      * higher with a lower companion, male the reverse, anything
      * else the neutral pair. */
-    private fun pitchProfileFor(gender: String?): Pair<Float, Float> {
-        val g = gender?.lowercase().orEmpty()
-        return when {
-            g.contains("fem") -> 1.12f to 0.88f
-            g.contains("male") -> 0.88f to 1.12f
-            else -> 1.0f to 1.05f
-        }
-    }
+    private fun pitchProfileFor(gender: String?): Pair<Float, Float> =
+        com.kedharsairam.lexkraft.audio.Speaker.pitchProfileForGender(gender)
 
     fun saveCreator(profile: CreatorProfile) {
         creatorStore.save(profile)

@@ -297,6 +297,20 @@ class Speaker(
         }
 
         /**
+         * Creator pitch profile: protagonist and companion pitches
+         * paired by chosen gender (female protagonist higher with a
+         * lower companion, male the reverse, anything else neutral).
+         */
+        fun pitchProfileForGender(gender: String?): Pair<Float, Float> {
+            val g = gender?.lowercase().orEmpty()
+            return when {
+                g.contains("fem") -> 1.12f to 0.88f
+                g.contains("male") -> 0.88f to 1.12f
+                else -> 1.0f to 1.05f
+            }
+        }
+
+        /**
          * Per-role pitch used when no voice is cast. Protagonist and
          * companion follow the creator pitch profile (gender);
          * announcement, neighbour and newcomer carry age character;
