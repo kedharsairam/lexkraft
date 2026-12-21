@@ -42,6 +42,10 @@ class LexViewModel(application: Application) : AndroidViewModel(application) {
     private val voiceStore = VoiceStore(appContext)
     private val creatorStore = CreatorStore(appContext)
     private val reviewStore = com.kedharsairam.lexkraft.core.progress.ReviewStore(appContext)
+
+    /** Mission checkmarks store, owned here so screens never
+     * construct stores themselves. */
+    val missionStore = com.kedharsairam.lexkraft.core.progress.MissionStore(appContext)
     private val choiceStore = com.kedharsairam.lexkraft.core.progress.ChoiceStore(appContext)
 
     /** Story identity; null until the learner finishes character setup. */

@@ -238,7 +238,7 @@ fun AppRoot(vm: LexViewModel) {
                                 "companion" -> CompanionScreen(course = course, speaker = speaker, onBack = { nav = nav.openSettings("root") })
                                 "culture" -> CultureScreen(course = course, speaker = speaker, onBack = { nav = nav.openSettings("root") })
                                 "recaps" -> RecapsScreen(course = course, speaker = speaker, onBack = { nav = nav.openSettings("root") })
-                                "missions" -> MissionsScreen(course = course, speaker = speaker, onBack = { nav = nav.openSettings("root") })
+                                "missions" -> MissionsScreen(course = course, speaker = speaker, store = vm.missionStore, onBack = { nav = nav.openSettings("root") })
                                 "passplay" -> PassPlayScreen(course = course, speaker = speaker, onBack = { nav = nav.openSettings("root") })
                                 "postcredits" -> PostCreditsScreen(course = course, speaker = speaker, onBack = { nav = nav.openSettings("root") })
                                 "storymap" -> StoryMapScreen(course = course, done = done, onOpenUnit = { nav = nav.openUnitAt(it) }, onBack = { nav = nav.openSettings("root") })

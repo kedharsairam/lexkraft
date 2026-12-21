@@ -27,11 +27,11 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.kedharsairam.lexkraft.audio.Speaker
+import com.kedharsairam.lexkraft.core.content.HeritageRepository
 import com.kedharsairam.lexkraft.core.content.CourseDoc
 import com.kedharsairam.lexkraft.core.content.TableBlock
 import com.kedharsairam.lexkraft.ui.theme.LocalInstrument
 import com.kedharsairam.lexkraft.ui.theme.Space
-import org.json.JSONObject
 
 private data class HeritagePlace(val germanName: String, val officialName: String, val meta: String)
 
@@ -69,25 +69,16 @@ fun PlacesScreen(course: CourseDoc, speaker: Speaker?, homeCity: String?, onBack
         }
     }
     val heritagePlaces = remember {
-        runCatching {
-            val raw = context.assets.open("data/unesco.json").bufferedReader().use { it.readText() }
-            val arr = JSONObject(raw).getJSONArray("sites")
-            buildList {
-                for (i in 0 until arr.length()) {
-                    val o = arr.getJSONObject(i)
-                    val germanName = o.optString("germanName")
-                    if (germanName.isNotBlank()) {
-                        add(
-                            HeritagePlace(
-                                germanName = germanName,
-                                officialName = o.optString("name"),
-                                meta = "${o.optString("countries")} · ${o.optInt("year")}",
-                            )
-                        )
-                    }
-                }
+        runCatching { HeritageRepository.loadAll(context.assets) }
+            .getOrDefault(emptyList())
+            .filter { it.germanName.isNotBlank() }
+            .map { site ->
+                HeritagePlace(
+                    germanName = site.germanName,
+                    officialName = site.name,
+                    meta = "${site.countries} \u00b7 ${site.year}",
+                )
             }
-        }.getOrDefault(emptyList())
     }
 
     Column(

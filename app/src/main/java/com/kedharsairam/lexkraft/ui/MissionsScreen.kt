@@ -28,7 +28,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -52,10 +51,13 @@ private val MISSION_TEMPLATES = listOf(
  * have genuinely done it. Checkmarks stay on this device.
  */
 @Composable
-fun MissionsScreen(course: CourseDoc, speaker: Speaker?, onBack: () -> Unit) {
+fun MissionsScreen(
+    course: CourseDoc,
+    speaker: Speaker?,
+    store: MissionStore,
+    onBack: () -> Unit,
+) {
     val t = LocalInstrument.current
-    val context = LocalContext.current
-    val store = remember { MissionStore(context) }
     var done by remember { mutableStateOf(store.loadDone()) }
 
     Column(

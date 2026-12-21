@@ -36,26 +36,11 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.kedharsairam.lexkraft.audio.Speaker
+import com.kedharsairam.lexkraft.core.content.HeritageRepository
 import com.kedharsairam.lexkraft.ui.theme.LocalInstrument
 import com.kedharsairam.lexkraft.ui.theme.Space
 import java.text.NumberFormat
 import java.util.Locale
-import org.json.JSONObject
-
-private data class HeritageSite(
-    val id: Int,
-    val name: String,
-    val germanName: String,
-    val countries: String,
-    val codes: List<String>,
-    val region: String,
-    val year: Int,
-    val category: String,
-    val danger: Boolean,
-    val note: String,
-) {
-    val displayName: String get() = germanName.ifBlank { name }
-}
 
 /**
  * The full UNESCO World Heritage list, bundled offline as
@@ -69,35 +54,7 @@ fun HeritageScreen(speaker: Speaker?, onBack: () -> Unit) {
     val t = LocalInstrument.current
     val context = LocalContext.current
     val sites = remember {
-        runCatching {
-            val raw = context.assets.open("data/unesco.json").bufferedReader().use { it.readText() }
-            val arr = JSONObject(raw).getJSONArray("sites")
-            buildList {
-                for (i in 0 until arr.length()) {
-                    val o = arr.getJSONObject(i)
-                    val codesArr = o.optJSONArray("codes")
-                    val codes = buildList {
-                        if (codesArr != null) {
-                            for (j in 0 until codesArr.length()) add(codesArr.optString(j))
-                        }
-                    }
-                    add(
-                        HeritageSite(
-                            id = o.optInt("id"),
-                            name = o.optString("name"),
-                            germanName = o.optString("germanName"),
-                            countries = o.optString("countries"),
-                            codes = codes,
-                            region = o.optString("region"),
-                            year = o.optInt("year"),
-                            category = o.optString("category"),
-                            danger = o.optBoolean("danger"),
-                            note = o.optString("note"),
-                        )
-                    )
-                }
-            }
-        }.getOrDefault(emptyList())
+        runCatching { HeritageRepository.loadAll(context.assets) }.getOrDefault(emptyList())
     }
     var query by remember { mutableStateOf("") }
     var filter by remember { mutableStateOf("") }
