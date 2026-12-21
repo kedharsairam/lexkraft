@@ -1,8 +1,11 @@
 # LexKraft, releasing
 
-Status: **0.2.0 is published.** The GitHub repo is public and CI is
-green on every push. Releases from 0.2.1 onward are signed with the
-dedicated production keystore at `~/.keystores/lexkraft-release.jks`
+Status: **0.2.1 is published:** the first production-signed release
+(GitHub release `v0.2.1`, `lexkraft-0.2.1.apk` SHA-256
+`800ec3a6595fbf8318f90025e3667eb4f31d455d4cff76713889712b6cba779b`).
+The GitHub repo is public and CI is green on every push. Releases
+from 0.2.1 onward are signed with the dedicated production keystore
+at `~/.keystores/lexkraft-release.jks`
 (alias `lexkraft`, cert SHA-256
 `ea789bdd93425822842dbecf1ed4466448704ec7f8bc7a3fa3e8bd615748bde3`),
 wired through `~/.gradle/lexkraft-signing.properties`
@@ -10,9 +13,10 @@ wired through `~/.gradle/lexkraft-signing.properties`
 signing config only when that properties file exists, so CI builds
 stay unsigned and green. **Losing the keystore or its password files
 means no compatible update can ever be signed again: back both files
-up offline.** The 0.2.0 release itself was signed with the previous
-stable local debug key, so the first production-signed release needs
-a clean install (signature change).
+up offline.** The earlier 0.2.0 release was signed with the previous
+stable local debug key, so moving from 0.2.0 to 0.2.1 needed a clean
+install (signature change); releases from 0.2.1 onward share the
+production signature and update normally.
 
 ## Checklist for a preview release
 
