@@ -15,7 +15,6 @@ import androidx.compose.animation.core.spring
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.background
-import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
@@ -37,9 +36,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.input.pointer.pointerInput
-import androidx.compose.ui.text.AnnotatedString
-import androidx.compose.ui.text.TextLayoutResult
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
@@ -368,58 +364,18 @@ internal fun DialogTable(
             val branch = branchIndex(row.getOrNull(targetCol) ?: "")
             val chosenChoice = chosenFor(rowGroups[r])
             if (choiceOption != null) {
-                val isChosen = chosenChoice == choiceOption
-                Column(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(vertical = 6.dp)
-                        .clip(RoundedCornerShape(18.dp))
-                        .background(if (isChosen) t.accent1.copy(alpha = 0.18f) else t.card.copy(alpha = 0.82f))
-                        .border(1.dp, if (isChosen) t.accent1 else t.rule, RoundedCornerShape(18.dp))
-                        .clickable {
-                            if (choiceScope.isNotBlank()) {
-                                onChoiceMade("$choiceScope#${rowGroups[r]}", choiceOption)
-                            }
-                            speaker?.speakAs("You", stripBranch(row.getOrNull(targetCol) ?: ""))
+                ChoiceOptionCard(
+                    t = t,
+                    germanRaw = row.getOrNull(targetCol) ?: "",
+                    gloss = row.getOrNull(glossCol),
+                    isChosen = chosenChoice == choiceOption,
+                    onPick = {
+                        if (choiceScope.isNotBlank()) {
+                            onChoiceMade("$choiceScope#${rowGroups[r]}", choiceOption)
                         }
-                        .padding(horizontal = 15.dp, vertical = 12.dp),
-                ) {
-                    Text(
-                        text = "YOUR CHOICE · TAP ONE",
-                        color = t.accent1,
-                        fontSize = 11.sp,
-                        fontWeight = FontWeight.Bold,
-                        letterSpacing = 1.sp,
-                    )
-                    Text(
-                        text = inlineMarkdown(row.getOrNull(targetCol) ?: ""),
-                        color = t.ink,
-                        fontSize = 16.sp,
-                        lineHeight = 22.sp,
-                        fontWeight = FontWeight.SemiBold,
-                        fontFamily = FontFamily.SansSerif,
-                        modifier = Modifier.padding(top = 4.dp),
-                    )
-                    val optionGloss = row.getOrNull(glossCol)
-                    if (!optionGloss.isNullOrBlank()) {
-                        Text(
-                            text = inlineMarkdown(optionGloss, codeFamily = FontFamily.SansSerif),
-                            color = t.inkMuted,
-                            fontSize = 12.5.sp,
-                            lineHeight = 17.sp,
-                            modifier = Modifier.padding(top = 3.dp),
-                        )
-                    }
-                    if (isChosen) {
-                        Text(
-                            text = "Chosen. The story continues this way.",
-                            color = t.accent1,
-                            fontSize = 12.sp,
-                            fontWeight = FontWeight.Bold,
-                            modifier = Modifier.padding(top = 6.dp),
-                        )
-                    }
-                }
+                        speaker?.speakAs("You", stripBranch(row.getOrNull(targetCol) ?: ""))
+                    },
+                )
             } else if ((branch == null || branch == chosenChoice) &&
                 isLineVisible(row.getOrNull(targetCol) ?: "", chosenChoice, countryCode, reasonCode)
             ) {
@@ -472,57 +428,27 @@ internal fun DialogTable(
                         )
                         .padding(horizontal = 15.dp, vertical = 12.dp),
                 ) {
-                    val plainAnnotated = inlineMarkdown(stripBranch(row.getOrNull(targetCol) ?: ""))
-                    val wordAnnotated = remember(plainAnnotated.text) {
-                        val builder = AnnotatedString.Builder(plainAnnotated)
-                        Regex("[A-Za-zÄÖÜäöüß]+").findAll(plainAnnotated.text).forEach { match ->
-                            if (match.value.length >= 2) {
-                                builder.addStringAnnotation("WORD", match.value, match.range.first, match.range.last + 1)
+                    WordTapText(
+                        t = t,
+                        rawText = stripBranch(row.getOrNull(targetCol) ?: ""),
+                        rowKey = r,
+                        onTap = {
+                            shadowMode = false
+                            speakRowRepeated(r)
+                        },
+                        onWord = { word ->
+                            val meaning = wordMeanings[word]
+                                ?: wordMeanings[word.lowercase()]
+                                ?: wordMeanings.entries
+                                    .firstOrNull { it.key.lowercase() == word.lowercase() }
+                                    ?.value
+                                ?: ""
+                            tappedWord = word to meaning
+                            if (hasSpeakerCol) {
+                                speaker?.speakAs(speakerLabel, word)
+                            } else {
+                                speaker?.speak(word)
                             }
-                        }
-                        builder.toAnnotatedString()
-                    }
-                    val layoutState = remember(r) { mutableStateOf<TextLayoutResult?>(null) }
-                    Text(
-                        text = wordAnnotated,
-                        color = t.ink,
-                        fontSize = 17.sp,
-                        lineHeight = 24.sp,
-                        fontWeight = FontWeight.SemiBold,
-                        fontFamily = FontFamily.SansSerif,
-                        onTextLayout = { layoutState.value = it },
-                        modifier = Modifier.pointerInput(r, wordAnnotated) {
-                            detectTapGestures(
-                                onTap = {
-                                    // The word detector would otherwise swallow
-                                    // the tap before the row's clickable sees it.
-                                    shadowMode = false
-                                    speakRowRepeated(r)
-                                },
-                                onLongPress = { offset ->
-                                    val layout = layoutState.value
-                                    if (layout != null) {
-                                        val position = layout.getOffsetForPosition(offset)
-                                        val word = wordAnnotated
-                                            .getStringAnnotations("WORD", position, position)
-                                            .firstOrNull()?.item
-                                        if (word != null) {
-                                            val meaning = wordMeanings[word]
-                                                ?: wordMeanings[word.lowercase()]
-                                                ?: wordMeanings.entries
-                                                    .firstOrNull { it.key.lowercase() == word.lowercase() }
-                                                    ?.value
-                                                ?: ""
-                                            tappedWord = word to meaning
-                                            if (hasSpeakerCol) {
-                                                speaker?.speakAs(speakerLabel, word)
-                                            } else {
-                                                speaker?.speak(word)
-                                            }
-                                        }
-                                    }
-                                },
-                            )
                         },
                     )
                     val gloss = row.getOrNull(glossCol)
