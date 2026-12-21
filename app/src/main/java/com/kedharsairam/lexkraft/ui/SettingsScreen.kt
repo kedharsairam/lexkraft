@@ -252,103 +252,13 @@ fun SettingsScreen(
             GroupNavRow("Place discoveries", "Real places your story visits", onOpenPlaces)
         }
 
-        SectionHeader("APPEARANCE")
-        // Palette capsules: 2x2 grid, tap applies instantly. No
-        // names, the selected capsule carries the accent ring.
-        LexPalettes.all.chunked(2).forEachIndexed { rowIndex, chunk ->
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(12.dp),
-            ) {
-                chunk.forEach { palette ->
-                    val isSelected = palette.id == selectedPalette.id
-                    val capInteraction = remember { MutableInteractionSource() }
-                    val capPressed by capInteraction.collectIsPressedAsState()
-                    val capScale by animateFloatAsState(
-                        targetValue = if (capPressed) 0.97f else 1f,
-                        animationSpec = spring(dampingRatio = 0.55f, stiffness = 420f),
-                        label = "paletteCapsulePress",
-                    )
-                    Box(
-                        modifier = Modifier
-                            .weight(1f)
-                            .height(56.dp)
-                            .graphicsLayer {
-                                scaleX = capScale
-                                scaleY = capScale
-                            }
-                            .semantics { contentDescription = palette.displayName }
-                            .clip(RoundedCornerShape(999.dp))
-                            .background(t.card.copy(alpha = 0.82f))
-                            .border(
-                                if (isSelected) 2.dp else 1.dp,
-                                if (isSelected) t.accent1 else t.rule,
-                                RoundedCornerShape(999.dp),
-                            )
-                            .selectable(
-                                selected = isSelected,
-                                interactionSource = capInteraction,
-                                indication = null,
-                                role = Role.RadioButton,
-                            ) { onSelectPalette(palette) },
-                        contentAlignment = Alignment.Center,
-                    ) {
-                        // Colour dots inside the pill, as on the
-                        // picker rows: bg + the three accents.
-                        Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                            listOf(palette.bg, palette.accent1, palette.accent2, palette.accent3)
-                                .forEach { dot ->
-                                    Box(
-                                        modifier = Modifier
-                                            .size(18.dp)
-                                            .clip(CircleShape)
-                                            .background(dot)
-                                            .border(1.dp, t.rule, CircleShape),
-                                    )
-                                }
-                        }
-                    }
-                }
-                if (chunk.size < 2) Spacer(Modifier.weight(1f))
-            }
-            if (rowIndex < LexPalettes.all.chunked(2).lastIndex) Spacer(Modifier.height(12.dp))
-        }
-        Spacer(Modifier.height(18.dp))
-        Text(
-            text = "TEXT SIZE",
-            color = t.inkMuted,
-            fontSize = 12.sp,
-            fontWeight = FontWeight.Bold,
-            letterSpacing = 1.2.sp,
+        AppearanceSection(
+            t = t,
+            selectedPalette = selectedPalette,
+            onSelectPalette = onSelectPalette,
+            textScale = textScale,
+            onSelectTextScale = onSelectTextScale,
         )
-        Spacer(Modifier.height(10.dp))
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.spacedBy(10.dp),
-        ) {
-            listOf(1f to "Standard", 1.15f to "Large", 1.3f to "Extra large").forEach { (scale, label) ->
-                val selected = textScale == scale
-                Box(
-                    modifier = Modifier
-                        .weight(1f)
-                        .heightIn(min = 48.dp)
-                        .semantics { contentDescription = label }
-                        .clip(RoundedCornerShape(999.dp))
-                        .background(if (selected) t.accent1 else t.card)
-                        .border(1.dp, if (selected) t.accent1 else t.rule, RoundedCornerShape(999.dp))
-                        .clickable { onSelectTextScale(scale) },
-                    contentAlignment = Alignment.Center,
-                ) {
-                    Text(
-                        text = label,
-                        color = if (selected) t.paper else t.inkMuted,
-                        fontSize = 13.sp,
-                        fontWeight = FontWeight.Bold,
-                        modifier = Modifier.padding(horizontal = 8.dp, vertical = 12.dp),
-                    )
-                }
-            }
-        }
 
         SectionHeader("SUPPORT")
         SettingsGroupCard {
