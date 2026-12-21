@@ -135,3 +135,12 @@ internal fun WordTapText(
         },
     )
 }
+
+/** Short monogram for a speaker avatar: first letters of the first
+ * two words, so full labels never clip the circle at large fonts. */
+internal fun avatarInitials(label: String): String =
+    label.split(Regex("[^A-Za-zÄÖÜäöüß]+"))
+        .filter { it.isNotEmpty() }
+        .take(2)
+        .joinToString("") { it.first().uppercase() }
+        .ifBlank { "?" }
