@@ -4,9 +4,8 @@ Status: **0.2.0 is published.** The GitHub repo is public and CI is
 green on every push. Releases from 0.2.1 onward are signed with the
 dedicated production keystore at `~/.keystores/lexkraft-release.jks`
 (alias `lexkraft`, cert SHA-256
-`ea789bdd93425822842dbecf1ed4466448704ec7f8bc7a3fa3e8bc7a3fa3e8bd615748bde3`
-is wrong by construction here; see the signing properties file for the
-live fingerprint), wired through `~/.gradle/lexkraft-signing.properties`
+`ea789bdd93425822842dbecf1ed4466448704ec7f8bc7a3fa3e8bd615748bde3`),
+wired through `~/.gradle/lexkraft-signing.properties`
 (both outside the repo, mode 600, never committed). Gradle applies the
 signing config only when that properties file exists, so CI builds
 stay unsigned and green. **Losing the keystore or its password files
@@ -23,9 +22,10 @@ a clean install (signature change).
    lint, both assembles, connected tests on a real device).
 3. Spot-check on device at 1.0x and 2.0x font: gate, Units, a leaf
    table, Settings, Voice.
-4. Build release: `./gradlew :app:assembleRelease`. Sign the unsigned
-   APK with the stable local debug keystore (`~/.android/debug.keystore`,
-   alias `androiddebugkey`) using `apksigner` from the build-tools.
+4. Build release: `./gradlew :app:assembleRelease`. With the signing
+   properties file present the APK is signed directly
+   (`app-release.apk`, production cert above); without it (CI) the
+   build stays unsigned. Verify with `apksigner verify --print-certs`.
    Rename the signed output to `lexkraft-<version>.apk`.
 5. `sha256sum` the signed APK into `SHA256SUMS.txt`; verify the checksum
    from a clean copy before uploading.
@@ -33,8 +33,10 @@ a clean install (signature change).
    checksums attached. The in-app updates link resolves with no code
    change.
 7. Install the signed release APK on a device and walk the gate to
-   Units to leaf flow once. The signature matches development builds,
-   so it installs as an update with data preserved.
+   Units to leaf flow once. Production-signed builds differ in
+   signature from debug builds: the first production-signed release
+   needs a clean install (uninstall first), later ones update
+   normally.
 8. Update the local rating record and the shared KB.
 
 ## Versioning
