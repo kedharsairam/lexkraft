@@ -1,11 +1,19 @@
 # LexKraft, releasing
 
-Status: **0.1.0 is published.** The GitHub repo is public and CI is
-green on every push. Preview releases are signed with the stable local
-debug key (the same key as development builds on this machine), so
-preview APKs install and update normally. A dedicated release keystore
-remains a future decision before any wide distribution; until then,
-preview releases stay labelled as developer-signed.
+Status: **0.2.0 is published.** The GitHub repo is public and CI is
+green on every push. Releases from 0.2.1 onward are signed with the
+dedicated production keystore at `~/.keystores/lexkraft-release.jks`
+(alias `lexkraft`, cert SHA-256
+`ea789bdd93425822842dbecf1ed4466448704ec7f8bc7a3fa3e8bc7a3fa3e8bd615748bde3`
+is wrong by construction here; see the signing properties file for the
+live fingerprint), wired through `~/.gradle/lexkraft-signing.properties`
+(both outside the repo, mode 600, never committed). Gradle applies the
+signing config only when that properties file exists, so CI builds
+stay unsigned and green. **Losing the keystore or its password files
+means no compatible update can ever be signed again: back both files
+up offline.** The 0.2.0 release itself was signed with the previous
+stable local debug key, so the first production-signed release needs
+a clean install (signature change).
 
 ## Checklist for a preview release
 
